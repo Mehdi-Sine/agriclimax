@@ -15,3 +15,5 @@ Chaque notice du [référentiel](../../../apps/web/features/seasonality/registry
 | Contexte météo et apports hydriques | INRAE AgroClim, bilans de campagne et AgroMetInfo. AGRO-06 précise les sources, unités et limites des indices utilisés. [AgroClim](https://agroclim.inrae.fr/actualites/bilan-campagne-agroclimatique-2025) · [AGRO-06](../AGRO-06/SCIENCE.md) |
 
 Les liens techniques ci-dessus ont fait l’objet d’un contrôle HTTP. Les DOI BBCH et GFV atteignent respectivement une page de contrôle et un refus de lecture automatisée. Le lien de l’éditeur pour l’article sur le THI a expiré lors du contrôle. L’activation de méthodes de stade ou de THI sur cette base est différée. Les bulletins de santé du végétal, Agreste, FranceAgriMer et ASTREDHOR restent à instruire pour les zones et filières insuffisamment couvertes.
+
+L’itération AGRO-07B ajoute les classeurs PHETEC, le supplément des vendanges de Daux et al. et des références techniques par production. Les licences, versions, sources différées et modalités d’accès figurent dans [Sources de données](SOURCES-DONNEES.md) et [Acquisitions](ACQUISITIONS.md).

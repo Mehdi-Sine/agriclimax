@@ -1,3 +1,4 @@
+import history from "./history.json";
 import { SeasonMapLink } from "./panel";
 import { inSeason, seasonalContext, windows } from "./model";
 import { SEASON_VERSION, sources, type ProductionSeason } from "./registry";
@@ -12,27 +13,48 @@ export function SeasonDetail({ production, month }: { production: ProductionSeas
   const context = seasonalContext(production, month);
   const periods = production.maturity === "A" ? production.periods ?? [] : [];
   const rules = windows.filter(window => window.productions.includes(production.id));
+  const historical = history[production.id as keyof typeof history];
   return (
     <section className="unified-method season-detail" aria-labelledby="season-title">
       <h2 id="season-title">{production.label} au fil de l’année</h2>
       <p>{context.level === 1
-        ? `Calendrier indicatif pour ${months[month - 1]} – ${context.periods.map(period => period.label).join(", ")}.`
+        ? `Calendrier habituel pour ${months[month - 1]} – ${context.periods.map(period => period.label).join(", ")}.`
         : context.level === 4 ? context.reason : null}</p>
-      <p>Stade estimé et stade observé indisponibles. {production.gaps}</p>
+
       {periods.length > 0 && <>
         <table className="season-calendar">
-          <caption>Périodes indicatives documentées</caption>
+          <caption>Calendrier habituel · repères indicatifs</caption>
           <thead><tr><th scope="col">Période</th>{months.map((label, i) => <th key={label} scope="col" aria-current={i + 1 === month ? "date" : undefined}>{label}</th>)}</tr></thead>
           <tbody>{periods.map(period => <tr key={period.label}>
             <th scope="row">{period.label}</th>
             {months.map((label, i) => <td key={label} data-active={inSeason(period, i + 1)}>{inSeason(period, i + 1) ? <span aria-label="Période indicative">●</span> : "·"}</td>)}
           </tr>)}</tbody>
         </table>
-        <ul>{periods.map(period => <li key={period.label}>{period.label} · {period.scope}</li>)}</ul>
+        <ul>{periods.map(period => <li key={period.label}>{period.label} · {period.scope} <a href={sources[period.reference].url}>{sources[period.reference].organization}</a></li>)}</ul>
       </>}
+      <section aria-labelledby="season-history">
+        <h3 id="season-history">{production.id === "vine" ? "Statistiques historiques de bassin" : "Observations datées"}</h3>
+        {historical?.length ? <>
+          <p>{production.id === "vine"
+            ? "Indice composite publié de vendanges. Les valeurs sont exprimées en jours après le 31 août. Une valeur négative situe l’indice avant cette date."
+            : "Relevés historiques par site, à l’échelle du dispositif. Le nombre de plants examinés est inconnu."}</p>
+          {historical.map(series => <details key={series.zone}>
+            <summary>{series.zone} · {series.label} · {series.entries.length} {series.entries.length === 1 ? "campagne" : "campagnes"}</summary>
+            {series.entries.length > 1 && <p>Médiane des relevés {series.median} · Étendue {series.interval}</p>}
+            <table className="season-history">
+              <thead><tr><th scope="col">Campagne</th><th scope="col">{production.id === "vine" ? "Indice (jours)" : "Date ou intervalle"}</th><th scope="col">Relevés</th></tr></thead>
+              <tbody>{series.entries.map(entry => <tr key={entry.year}>
+                <th scope="row">{entry.year}</th><td>{entry.display}</td><td>{entry.count}</td>
+              </tr>)}</tbody>
+            </table>
+            <p><a href={series.source}>{production.id === "vine" ? "Daux et al. · CC BY 3.0" : "INRAE PHETEC · Licence Ouverte 2.0"}</a></p>
+          </details>)}
+        </> : <p>Série datée indisponible dans le référentiel.</p>}
+      </section>
+      <p><strong>Estimation expérimentale</strong> · Indisponible. {production.gaps}</p>
       {rules.filter(rule => rule.maturity === "A").map(rule => <section key={rule.id}>
         <h3>{rule.hazard} · {rule.period}</h3>
-        <p>{rule.limits} {rule.needs}</p>
+        <p>{rule.limits} {rule.needs} <a href={sources[rule.reference].url}>{sources[rule.reference].organization}</a></p>
         <SeasonMapLink path="/analyse" params={{ production: rule.view, agro: rule.indicator }} label="Voir l’indicateur météo" />
       </section>)}
       {production.presence ? <p><SeasonMapLink path="/productions"

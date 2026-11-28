@@ -65,3 +65,20 @@
     display: block;
   }
 }
+
+.season-history {
+  width: 100%;
+  max-width: 34rem;
+  border-collapse: collapse;
+  margin-block: 0.5rem;
+}
+
+.season-history th,
+.season-history td {
+  padding: 0.35rem;
+  text-align: start;
+}
+
+.season-history thead {
+  background: var(--surface-raised);
+}

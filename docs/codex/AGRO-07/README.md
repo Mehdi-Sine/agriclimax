@@ -16,3 +16,26 @@ Base de travail `aa1264c`, fusion d’OPTI-01B. Analyse propose une entrée « S
 | AGRO-08 | Prioriser des observations datées et les règles de transférabilité, voir [Roadmap](ROADMAP.md) |
 
 L’[inventaire](INVENTAIRE.md), les [références](REFERENCES.md), le [contrat de connaissance](PHENOLOGIE.md), la [matrice](SENSIBILITE.md), la [territorialisation](TERRITORIALISATION.md) et la [recette UX](UX.md) détaillent le périmètre.
+
+## AGRO-07B · Bilan de consolidation
+
+| Indicateur | AGRO-07 | AGRO-07B |
+| --- | ---: | ---: |
+| Productions recensées / avec au moins une référence | 30 / 25 | 30 / 25 |
+| Calendriers accessibles | 5 | 10, dont deux repères de site |
+| Associations de sensibilité documentées / liens descriptifs proposés | 5 / 2 | 12 / 6 |
+| Observations acquises / statistiques régionales publiées | 0 / 0 | 329 / 19 |
+| Campagnes et zones d’observation | — | 1997–2021 selon culture et site, 2002–2006 pour le corpus de vendanges. Deux sites et quatre bassins composites. |
+| Pilotes étudiés sur les entrées disponibles / effectivement validables | — | 3 / 0 |
+| Coûts | 0 appel OpenAI, 0 lecture Supabase supplémentaire | 0 appel OpenAI, 0 lecture Supabase supplémentaire. Trois téléchargements agricoles, environ 0,80 Mo d’origine et 0,14 Mo pour le CSV et le résumé statique. |
+
+Analyse présente les calendriers habituels, les séries datées et les statistiques de bassin dans des sections distinctes. L’estimation expérimentale est affichée comme indisponible. Les liens aux cartes existantes gardent l’agrégation du RPG. L’inventaire des données, le corpus et les comparaisons sont consultables dans [Sources de données](SOURCES-DONNEES.md), [Acquisitions](ACQUISITIONS.md), [Observations](OBSERVATIONS.md) et [Comparaisons](COMPARAISONS.md). Les arbitrages portent sur les périodes et leur transférabilité, les incohérences du fichier Versailles, les stades de référence et les biais de collecte. [Grille de revue humaine](REVUE-AGRONOMIQUE.md)
+
+| Décision | Verdict |
+| --- | --- |
+| Technique | GO local sous réserve des contrôles de l’itération dans la PR. [Recette](VALIDATION.md) |
+| Fonctionnalités descriptives | GO pour la recette et la revue sur les domaines indiqués. Publication soumise à la validation des repères et du support par un agronome. |
+| Modèles phénologiques | NO-GO. Entrées appariées insuffisantes, validation indépendante et erreurs à établir. |
+| Exploitation éditoriale | NO-GO pour la mise en service. Le [démonstrateur AGRO-08](DEMONSTRATEUR-AGRO-08.md) prépare une rubrique contextualisée et l’arbitrage humain sur les règles d’abstention. |
+
+La PR #121 reste en brouillon pour revue.

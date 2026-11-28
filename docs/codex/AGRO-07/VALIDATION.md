@@ -27,3 +27,9 @@ La présence des céréales d’hiver, du colza, des légumes et des récoltes t
 ## Contrôles d’intégration locaux
 
 La suite web a compté 862 tests réussis et 16 ignorés. Les trois tests saisonniers repassent après les ajustements de navigation. Le build de production, la vérification TypeScript intégrée, la garde du bundle navigateur, la garde des secrets et le contrôle de l’inventaire des migrations ont réussi. Les deux captures proviennent de Chromium après la vérification responsive. Les résultats complets de Quality et Security audits figurent dans les contrôles de la PR.
+
+## Recette AGRO-07B
+
+- Les tests de saisonnalité couvrent les repères superposés, les seuils de mois, l’abstention, les références aux cartes existantes et les supports des séries. La recette locale de l’interface vérifie les dates du blé par site et la série de bassin de la vigne. [Captures](UX.md)
+- Le script régénère le CSV et le résumé à partir de fichiers à empreintes contrôlées. Les comparaisons sont descriptives et l’[arbitrage agronomique](REVUE-AGRONOMIQUE.md) reste ouvert.
+- La PR #121 est l’unique support de revue. Vérifier ses contrôles Quality, Security audits et Vercel au commit de l’itération. La Preview Vercel est protégée par authentification.

@@ -42,3 +42,5 @@ L’application expose un sous-ensemble de catégorie A. Une référence de voca
 | Volailles | C | À instruire | Référence propre à la filière et présence à la maille PRA. |
 | Légumes d’hiver | C | vegetables, harvest | Identifier espèces, cultures de plein champ ou sous abri et périodes de récolte. |
 | Horticulture | C | À instruire | Espèce, conduite et protection. Cycles à caractériser par production. |
+
+AGRO-07B propose aussi en classe A l’orge d’hiver, le maïs grain, le tournesol, la betterave sucrière et la pomme de terre. Le scope de chaque période figure dans le référentiel versionné. L’[arbitrage par entrée](REVUE-AGRONOMIQUE.md) actualise les classes du tableau AGRO-07 ci-dessus.

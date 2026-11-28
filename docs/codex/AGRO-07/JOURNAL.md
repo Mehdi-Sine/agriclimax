@@ -19,3 +19,5 @@ Dans le Charollais, le minimum prévu atteint −3,5 °C. Les prairies permanent
 La réanalyse s’arrête au 21 novembre. Pour la semaine qui précède cette date, elle compte sept journées humides en Vallée de la Saône, dans l’Ain. Là où un semis de céréales est envisagé, la répétition des pluies invite à vérifier le ressuyage des parcelles. Le calendrier indicatif, les surfaces déclarées et l’historique météo laissent l’état des cultures et d’éventuels dégâts à documenter.
 
 *Exemple de rédaction avec assistance IA, établi à partir d’archives publiques. Aucun appel OpenAI payant lié au rejeu.*
+
+Le [démonstrateur AGRO-08](DEMONSTRATEUR-AGRO-08.md) documente le rapprochement explicite des domaines de sensibilité avec ces trois exemples et fournit une proposition de rubrique « Regard agricole ».

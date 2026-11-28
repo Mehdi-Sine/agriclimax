@@ -17,3 +17,5 @@ Comparaison de `main` à `aa1264c` et de la branche AGRO-07, avec Next.js 16.4.6
 | AGRO-07 · lien direct vers le blé tendre | 356 758 o | 22 580 o | 6 437 o | 17,2 ms |
 
 Le panneau fermé ajoute 669 octets de JS, 480 octets de CSS et 1 938 octets de HTML après compression. Analyse passe d’une page pré-rendue à un rendu à la demande pour la lecture du mois et de l’URL. Cette mesure locale inclut la nouvelle charge de rendu, qui demande une observation sur les accès réels avant d’en chiffrer le coût d’hébergement. Les autres pages produit restent pré-rendues.
+
+AGRO-07B ajoute 801 863 octets de fichiers agricoles récupérés pour la normalisation, environ 128 ko de CSV et 10 ko de résumé statique versionnés. Aucun nouvel appel OpenAI, aucune lecture Supabase supplémentaire et aucun transfert vers Supabase pour l’acquisition. La recette Chromium du panneau n’a déclenché aucune requête externe. [Acquisitions](ACQUISITIONS.md)

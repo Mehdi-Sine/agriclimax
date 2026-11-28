@@ -5,3 +5,5 @@ La navigation renvoie vers les cartes et fiches des 713 PRA, y compris les six P
 Les repères indiquent le domaine agronomique de leur référence, par exemple les plaines herbagères ou la viticulture d’Occitanie. L’interface n’affecte pas automatiquement un calendrier local à une PRA. Une correction par latitude ou altitude demanderait des observations indépendantes dans les zones d’application. Les contrastes d’archives entre Littoral et Alpes niçoises, puis entre Littoral et Montagne corses, illustrent l’importance de cette validation. [Rejeu](evidence/rejeu.json)
 
 Les cartes météo gardent les masques et règles de couverture existants. Dans le rejeu, le support natif complet peut coexister avec un masque terrestre inconnu. Le minimum échantillonné conserve ces limites, en particulier sur le littoral.
+
+Dans AGRO-07B, les liens ajoutés pour l’orge et le maïs préservent les catégories RPG « Orge » et « Maïs grain et ensilage ». Le tournesol dispose également de sa carte. Les séries de Versailles et Lusignan et les composites de vendanges restent au support d’origine. Le code de PRA de la carte ne filtre pas les relevés historiques. [Observations](OBSERVATIONS.md)
