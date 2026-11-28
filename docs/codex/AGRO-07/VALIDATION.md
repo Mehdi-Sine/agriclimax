@@ -23,3 +23,7 @@ La présence des céréales d’hiver, du colza, des légumes et des récoltes t
 - Le rejeu conserve les chiffres des archives de prévision et de réanalyse. Il contrôle date, nature, variable et support des extraits. L’interface ne calcule aucun nouveau modèle phénologique à valider numériquement.
 - Les observations anciennes et les calendriers contradictoires restent des cas d’admissibilité à traiter avec des jeux de données indépendants. Cette recette ne constitue pas une validation au champ. Aucun niveau 2 ou 3 n’est produit.
 - La recette Chromium couvre les dimensions 1440 × 1050 et 390 × 844. [Parcours et captures](UX.md)
+
+## Contrôles d’intégration locaux
+
+La suite web a compté 862 tests réussis et 16 ignorés. Les trois tests saisonniers repassent après les ajustements de navigation. Le build de production, la vérification TypeScript intégrée, la garde du bundle navigateur, la garde des secrets et le contrôle de l’inventaire des migrations ont réussi. Les deux captures proviennent de Chromium après la vérification responsive. Les résultats complets de Quality et Security audits figurent dans les contrôles de la PR.
