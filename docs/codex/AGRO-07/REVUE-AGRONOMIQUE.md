@@ -11,7 +11,7 @@ Statuts proposés le 28 novembre 2026. **A** signifie descriptif documenté prop
 | Tournesol | A | Valider la lecture semis, levée et fin du cycle au seul site de Lusignan. |
 | Betterave sucrière | A | Confirmer les mois de chantier selon région, conditions du sol et planning de livraison. |
 | Pomme de terre | A | Valider la séparation entre plantation des Hauts-de-France et arrachage de conservation. |
-| Vigne | A | Confirmer la portée du guide Occitanie, la variabilité des cépages et la présentation des composites de vendange comme statistiques de bassin. |
+| Vigne | A | Confirmer la portée du guide Occitanie, la variabilité des cépages et la présentation des composites de vendange comme statistiques de bassin. Instruire l’inversion BBCH 65/85 du Pinot noir à Bergheim en 2002 et le protocole du stade 85. |
 | Prairies permanente et temporaire | A | Vérifier les repères de plaine selon système, altitude, flore, pousse et portance, ainsi que le chevauchement entre pâturage et fauche. |
 | Pommier, bovins lait | B | Obtenir les données de cultivar et de froid horaire pour le pommier. Pour les bovins lait, vérifier humidité et température synchrones au bâtiment, ventilation et domaine du THI. |
 | Blé dur, orge de printemps, maïs fourrage, pois, soja | C | Identifier des séries correspondant au cycle, au semis, au stade et au débouché. Distinguer maturité grain et matière sèche de la plante entière. |

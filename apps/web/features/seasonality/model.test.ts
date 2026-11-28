@@ -26,6 +26,10 @@ describe("référentiel saisonnier", () => {
       ["Lusignan", 11], ["Versailles", 17],
     ]);
     expect(history.wheat.flatMap(series => series.entries).map(entry => entry.display)).not.toContain("2010-10-25");
+    const bergheimPinot = history["vine-observed"].find(series =>
+      series.zone === "Bergheim" && series.label === "Mi-floraison · BBCH 65 · Pinot noir"
+    );
+    expect(bergheimPinot?.entries.map(entry => entry.year)).toEqual([2000, 2001, 2003, 2004]);
     expect(history.vine.find(series => series.zone === "Alsace")?.entries.map(entry => entry.year)).toEqual([
       2002, 2003, 2004, 2005,
     ]);

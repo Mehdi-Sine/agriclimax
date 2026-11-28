@@ -24,10 +24,10 @@ L’[inventaire](INVENTAIRE.md), les [références](REFERENCES.md), le [contrat 
 | Productions recensées / avec au moins une référence | 30 / 25 | 30 / 25 |
 | Calendriers accessibles | 5 | 10, dont deux repères de site |
 | Associations de sensibilité documentées / liens descriptifs proposés | 5 / 2 | 12 / 6 |
-| Observations acquises / statistiques régionales publiées | 0 / 0 | 329 / 19 |
-| Campagnes et zones d’observation | — | 1997–2021 selon culture et site, 2002–2006 pour le corpus de vendanges. Deux sites et quatre bassins composites. |
+| Observations acquises / statistiques régionales publiées | 0 / 0 | 365 / 19 |
+| Campagnes et zones d’observation | — | 1997–2021 selon culture et site, 2002–2006 pour le corpus de vendanges. Deux sites de grandes cultures, deux sites viticoles (2000–2004) et quatre bassins composites. |
 | Pilotes étudiés sur les entrées disponibles / effectivement validables | — | 3 / 0 |
-| Coûts | 0 appel OpenAI, 0 lecture Supabase supplémentaire | 0 appel OpenAI, 0 lecture Supabase supplémentaire. Trois téléchargements agricoles, environ 0,80 Mo d’origine et 0,14 Mo pour le CSV et le résumé statique. |
+| Coûts | 0 appel OpenAI, 0 lecture Supabase supplémentaire | 0 appel OpenAI, 0 lecture Supabase supplémentaire. Cinq téléchargements agricoles, environ 0,81 Mo d’origine et 0,16 Mo pour le CSV et le résumé statique. |
 
 Analyse présente les calendriers habituels, les séries datées et les statistiques de bassin dans des sections distinctes. L’estimation expérimentale est affichée comme indisponible. Les liens aux cartes existantes gardent l’agrégation du RPG. L’inventaire des données, le corpus et les comparaisons sont consultables dans [Sources de données](SOURCES-DONNEES.md), [Acquisitions](ACQUISITIONS.md), [Observations](OBSERVATIONS.md) et [Comparaisons](COMPARAISONS.md). Les arbitrages portent sur les périodes et leur transférabilité, les incohérences du fichier Versailles, les stades de référence et les biais de collecte. [Grille de revue humaine](REVUE-AGRONOMIQUE.md)
 

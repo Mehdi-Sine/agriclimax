@@ -13,4 +13,4 @@
 - Soumettre chaque cas à une revue agronomique. Les observations, estimations, niveaux de couverture et constats d’impact exigent des libellés vérifiables avant exploitation éditoriale.
 - Mesurer le poids des preuves, les coûts de génération et l’effet sur le Journal avant toute publication automatisée.
 
-AGRO-07B apporte deux sites historiques PHETEC et quatre séries composites de vendanges. Pour AGRO-08, les priorités de données sont un extrait régional de Céré’Obs aux droits vérifiés, des dates indépendantes de 50 % floraison et de 50 % véraison et les relevés de pousse et de portance rattachés à leur protocole. [Démonstrateur](DEMONSTRATEUR-AGRO-08.md)
+AGRO-07B apporte deux sites historiques PHETEC, deux sites PHENOCLIM et quatre séries composites de vendanges. Pour AGRO-08, les priorités de données sont un extrait régional de Céré’Obs aux droits vérifiés, des dates indépendantes de 50 % floraison et de 50 % véraison et les relevés de pousse et de portance rattachés à leur protocole. [Démonstrateur](DEMONSTRATEUR-AGRO-08.md)

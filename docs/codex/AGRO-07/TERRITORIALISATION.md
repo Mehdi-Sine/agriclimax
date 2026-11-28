@@ -6,4 +6,4 @@ Les repères indiquent le domaine agronomique de leur référence, par exemple l
 
 Les cartes météo gardent les masques et règles de couverture existants. Dans le rejeu, le support natif complet peut coexister avec un masque terrestre inconnu. Le minimum échantillonné conserve ces limites, en particulier sur le littoral.
 
-Dans AGRO-07B, les liens ajoutés pour l’orge et le maïs préservent les catégories RPG « Orge » et « Maïs grain et ensilage ». Le tournesol dispose également de sa carte. Les séries de Versailles et Lusignan et les composites de vendanges restent au support d’origine. Le code de PRA de la carte ne filtre pas les relevés historiques. [Observations](OBSERVATIONS.md)
+Dans AGRO-07B, les liens ajoutés pour l’orge et le maïs préservent les catégories RPG « Orge » et « Maïs grain et ensilage ». Le tournesol dispose également de sa carte. Les séries de Versailles, Lusignan, Bergheim et Vassal ainsi que les composites de vendanges restent au support d’origine. Le code de PRA de la carte ne filtre pas les relevés historiques. [Observations](OBSERVATIONS.md)

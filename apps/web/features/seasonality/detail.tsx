@@ -13,7 +13,23 @@ export function SeasonDetail({ production, month }: { production: ProductionSeas
   const context = seasonalContext(production, month);
   const periods = production.maturity === "A" ? production.periods ?? [] : [];
   const rules = windows.filter(window => window.productions.includes(production.id));
-  const historical = history[production.id as keyof typeof history];
+  const vine = production.id === "vine";
+  const historical = [{
+    id: "season-history",
+    title: "Observations datées",
+    series: vine ? history["vine-observed"] : history[production.id as keyof typeof history],
+    description: "Relevés historiques par site. Le nombre de plants examinés est inconnu.",
+    valueLabel: "Date ou intervalle",
+    sourceLabel: vine ? "INRAE PHENOCLIM via TEMPO · Licence Ouverte 2.0" : "INRAE PHETEC · Licence Ouverte 2.0",
+  }];
+  if (vine) historical.push({
+    id: "season-history-basin",
+    title: "Statistiques historiques de bassin",
+    series: history.vine,
+    description: "Indice composite publié de vendanges. Une valeur négative situe l’indice avant le 31 août.",
+    valueLabel: "Indice (jours après le 31 août)",
+    sourceLabel: "Daux et al. · CC BY 3.0",
+  });
   return (
     <section className="unified-method season-detail" aria-labelledby="season-title">
       <h2 id="season-title">{production.label} au fil de l’année</h2>
@@ -32,25 +48,25 @@ export function SeasonDetail({ production, month }: { production: ProductionSeas
         </table>
         <ul>{periods.map(period => <li key={period.label}>{period.label} · {period.scope} <a href={sources[period.reference].url}>{sources[period.reference].organization}</a></li>)}</ul>
       </>}
-      <section aria-labelledby="season-history">
-        <h3 id="season-history">{production.id === "vine" ? "Statistiques historiques de bassin" : "Observations datées"}</h3>
-        {historical?.length ? <>
-          <p>{production.id === "vine"
-            ? "Indice composite publié de vendanges. Les valeurs sont exprimées en jours après le 31 août. Une valeur négative situe l’indice avant cette date."
-            : "Relevés historiques par site, à l’échelle du dispositif. Le nombre de plants examinés est inconnu."}</p>
-          {historical.map(series => <details key={series.zone}>
+      {historical.map(({ id, title, series: seriesList, description, valueLabel, sourceLabel }) => <section
+        key={id} aria-labelledby={id}>
+        <h3 id={id}>{title}</h3>
+        {seriesList?.length ? <>
+          <p>{description}</p>
+          {vine && id === "season-history" && <p>Le stade de maturation BBCH 85 suit la définition de TEMPO. La chronologie de deux relevés de Bergheim reste à vérifier.</p>}
+          {seriesList.map(series => <details key={series.zone + series.label}>
             <summary>{series.zone} · {series.label} · {series.entries.length} {series.entries.length === 1 ? "campagne" : "campagnes"}</summary>
             {series.entries.length > 1 && <p>Médiane des relevés {series.median} · Étendue {series.interval}</p>}
             <table className="season-history">
-              <thead><tr><th scope="col">Campagne</th><th scope="col">{production.id === "vine" ? "Indice (jours)" : "Date ou intervalle"}</th><th scope="col">Relevés</th></tr></thead>
+              <thead><tr><th scope="col">Campagne</th><th scope="col">{valueLabel}</th><th scope="col">Relevés</th></tr></thead>
               <tbody>{series.entries.map(entry => <tr key={entry.year}>
                 <th scope="row">{entry.year}</th><td>{entry.display}</td><td>{entry.count}</td>
               </tr>)}</tbody>
             </table>
-            <p><a href={series.source}>{production.id === "vine" ? "Daux et al. · CC BY 3.0" : "INRAE PHETEC · Licence Ouverte 2.0"}</a></p>
+            <p><a href={series.source}>{sourceLabel}</a></p>
           </details>)}
         </> : <p>Série datée indisponible dans le référentiel.</p>}
-      </section>
+      </section>)}
       <p><strong>Estimation expérimentale</strong> · Indisponible. {production.gaps}</p>
       {rules.filter(rule => rule.maturity === "A").map(rule => <section key={rule.id}>
         <h3>{rule.hazard} · {rule.period}</h3>

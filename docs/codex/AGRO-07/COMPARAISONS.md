@@ -26,3 +26,16 @@ Les dates de semis du blé dans les fichiers vont du 1ᵉʳ au 23 octobre à Ver
 Le repère des vendanges d’août à octobre du guide d’Occitanie recouvre les indices du sous-échantillon Languedoc. Le rapprochement porte sur les ordres de grandeur, avec une série composite historique d’un côté et un repère de travaux de l’autre. Les autres bassins conservent leurs séries propres. Les différences entre bassins incorporent les cépages, les pratiques et les ajustements du composite.
 
 Les prairies, la betterave et la pomme de terre disposent de repères techniques, avec comparaison statistique différée. Les domaines hors des sites historiques pour le blé, le colza, l’orge et le tournesol requièrent une vérification régionale. Les périodes peuvent se chevaucher au sein d’un bassin selon dates d’implantation, précocités et systèmes, notamment floraison et activité végétative de la vigne en mai et mise à l’herbe et première fauche en mai.
+
+## Floraison et maturation de la vigne par site et cépage
+
+Les deux stades TEMPO sont comparés séparément. Les intervalles sont des dates de relevés, avec un relevé par site, stade, cépage et campagne admissible. La paire Pinot noir 2002 de Bergheim est conservée au corpus et écartée des deux résumés en raison de l’inversion des dates.
+
+| Site et cépage | Campagnes retenues | BBCH 65, médiane et étendue | BBCH 85, médiane et étendue |
+| --- | ---: | --- | --- |
+| Bergheim, Chasselas | 3 | 20 juin, 8–23 juin | 12 août, 9–14 août |
+| Bergheim, Pinot noir | 4 | 11 juin, 3–20 juin | 14 août, 30 juillet–21 août |
+| Domaine de Vassal, Chasselas | 5 | 27 mai, 24 mai–3 juin | 18 juillet, 7–28 juillet |
+| Domaine de Vassal, Pinot noir | 5 | 23 mai, 22 mai–2 juin | 23 juillet, 22–28 juillet |
+
+Les dix dates de mi-floraison de Vassal recouvrent le repère mai–juin du guide d’Occitanie. Les sept dates de Bergheim se situent en juin dans les campagnes retenues. Les médianes de Chasselas et Pinot noir sont respectivement 24 et 19 jours plus tardives à Bergheim, sur des campagnes et dispositifs partiellement différents. Le code 85 décrit la maturité dans le vocabulaire TEMPO. Il reste à établir si les protocoles des deux sites qualifient la mi-véraison selon GFV. [TEMPO](https://data.pheno.fr/api/pheno/stage?id=103&id=104)
