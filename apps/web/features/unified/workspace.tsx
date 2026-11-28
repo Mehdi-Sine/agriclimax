@@ -5,7 +5,7 @@ import {semanticPalette} from '../cartography/registry';
 import {usePaletteColors} from '../cartography/use-palette';
 import {SemanticLegend} from '../cartography/legend';
 import { ComplementNotice } from "../agroclimatic/complement";
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import {MapPresentation} from '../cartography/presentation';
@@ -27,10 +27,10 @@ function valueLabel(value: number | null | undefined): string { return value == 
 const TITLES={climat:'Climat des territoires agricoles',productions:'Les productions, dans leur territoire',analyse:'Comprendre les aléas agroclimatiques'};
 const DESCRIPTIONS={climat:'Explorer les valeurs ERA5-Land, leurs normales et leurs écarts à l’échelle des PRA.',productions:'Surfaces, rendements et volumes : une lecture agricole à la maille de la source.',analyse:'Des indicateurs climatiques descriptifs pour le blé tendre, sans score d’impact implicite.'};
 const STATUS={available:'Disponible',partial:'Partiel',unavailable:'Indisponible',not_applicable:'Non applicable',source_error:'Erreur source'};
-export function UnifiedWorkspace() {
-  return <HistoricalWorkspace/>;
+export function UnifiedWorkspace({ children }: { children?: ReactNode }) {
+  return <HistoricalWorkspace>{children}</HistoricalWorkspace>;
 }
-function HistoricalWorkspace() {
+function HistoricalWorkspace({ children }: { children?: ReactNode }) {
   const pathname=usePathname(),search=useSearchParams();
   const geometry=useResource<PraCollection>(`/maps/pra-national.geojson?reference=${NATIONAL.reference}`,true);
   const collection=geometry.data?.type==='FeatureCollection'&&geometry.data.features.length===713?geometry.data:null;
@@ -143,6 +143,7 @@ function HistoricalWorkspace() {
       {isAgriculturalJournalReturn(search.get('retour')) && <p><Link href={search.get('retour')!}>Revenir au regard agricole du Journal</Link></p>}
       {isTerritorialJournalReturn(search.get('retour')) && <p><Link href={search.get('retour')!}>Revenir aux productions sous surveillance</Link></p>}
       {search.get('retour')?.startsWith('/veille?')&&<p><Link href={search.get('retour')!}>← Revenir à la veille nationale</Link></p>}
+      {children}
       {climateBody}
     </main>
   </div>;

@@ -1,0 +1,14 @@
+# Niveaux de connaissance et méthodes
+
+| Niveau | Contrat | Éligibilité |
+| --- | --- | --- |
+| 1 · Indication saisonnière | Étiquette, mois civil, domaine documenté, référence et confiance indicative | Repère de catégorie A applicable au mois européen de Paris |
+| 2 · Estimation | Intervalle ou stades, méthode, hypothèses et incertitude | Variété, date de semis ou de plantation et entrées exigées par la méthode. Prévoir une validation indépendante par campagne et zone |
+| 3 · Observation | Stade, date, localisation, support et source | Vérifier représentativité et fraîcheur pour la question posée. Une observation ponctuelle conserve son support |
+| 4 · Abstention | Motif explicite | Pas de repère applicable, données absentes, méthode non qualifiée ou références incompatibles |
+
+Le [contrat TypeScript](../../../apps/web/features/seasonality/model.ts) sépare connaissance saisonnière, stade, aléa, présence, sensibilité et impact. La résolution actuelle produit uniquement les niveaux 1 ou 4. Les échelles BBCH ou IFV servent de vocabulaire pour les stades, selon la production. Les périodes d’élevage décrivent la conduite ou le confort thermique.
+
+Les sommes de températures existantes décrivent la chaleur accumulée. Une estimation céréalière demande une date de départ, la précocité et, selon la phase, une prise en compte documentée de la vernalisation et de la photopériode. GFV traite floraison et véraison de la vigne. Le besoin en froid des arbres dépend du cultivar et de la méthode, avec données horaires à comparer aux observations. L’aptitude à la mise à l’herbe dépend aussi de la portance et de l’état de la prairie. [AGRO-06](../AGRO-06/SCIENCE.md)
+
+En cas de calendriers contradictoires, documenter leurs domaines de validité. Sans arbitrage local justifié, garder l’abstention. Chaque date de calendrier exprime un repère mensuel de travail et n’attribue aucun stade à une PRA.

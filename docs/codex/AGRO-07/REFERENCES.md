@@ -1,0 +1,17 @@
+# Corpus et portée
+
+Chaque notice du [référentiel](../../../apps/web/features/seasonality/registry.ts) contient organisme, titre, date si établie, URL ou DOI et portée. Les notices avec date inconnue portent `null`. Le projet cite les publications et reformule les repères. Les guides, figures et textes externes ne sont pas redistribués.
+
+| Objet | Référence et portée |
+| --- | --- |
+| Semis, portance et excès d’eau | ARVALIS pour le blé tendre et les céréales. Date de semis dépendante de la région et de la variété. L’excès d’eau exige de connaître la parcelle. [Semis](https://www.arvalis.fr/infos-techniques/ble-tendre-bien-demarrer-la-prochaine-campagne) · [Excès d’eau](https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau) |
+| Implantation du colza | Terres Inovia, conduite du colza. L’implantation n’est qualifiée que dans les bassins documentés. [Fiche technique](https://www.terresinovia.fr/fr/informations-techniques/colza) |
+| Betterave | ITB, suivi des semis et levées. Effet campagne à documenter avant activation. [ITB](https://www.itbfr.org/tous-les-articles/article/news/point-sur-les-semis-et-les-levees-1) |
+| Stades | Monographie BBCH (2018), classification par espèce, et planche IFV pour la vigne. [BBCH](https://doi.org/10.5073/20180906-074619) · [IFV](https://www.vignevin.com/wp-content/uploads/2019/05/Poster-stades-ph%C3%A9nologiques-de-la-vigne.pdf) |
+| Calendrier de la vigne | Guide IRQUALIM, 2025, Occitanie. Les repères de ce guide demandent une vérification dans les autres bassins. [Guide](https://www.irqualim.fr/wp-content/uploads/2025/05/250407_guide_vins_IRQUALIM_A4_Web-1.pdf) |
+| Modèles de la vigne et des arbres | Parker et al. (2011), GFV pour floraison et véraison. Luedeling et Brown (2011), comparabilité des modèles de froid. CTIFL, besoins variétaux du pommier. [GFV](https://doi.org/10.1111/j.1755-0238.2011.00140.x) · [Froid hivernal](https://doi.org/10.1007/s00484-010-0352-y) · [Pommier](https://www.ctifl.fr/pomme-evolution-des-stades-phenologiques-et-evaluation-des-besoins-en-froid-varietaux) |
+| Prairies et élevage | Idele, gestion de l’herbe. Bohmanova et al. (2007), indices thermohygrométriques des bovins laitiers dans deux climats américains. [Idele](https://idele.fr/fileadmin/medias/Documents/Reperes_et_outils_d_aide_a_la_gestion_de_l_herbe_1.pdf) · [Article](https://doi.org/10.3168/jds.2006-513) |
+| Spécialisées | CTIFL sur les cultures sous abri et le calendrier commercial, France Travail sur les périodes indicatives de travail. [CTIFL](https://argumentaire-vente.ctifl.fr/fiche/generalites/culture-sous-serre-et-saisonnalite) · [Travaux agricoles](https://www.francetravail.fr/actualites/le-dossier/emplois-saisonniers/les-travaux-agricoles.html) |
+| Contexte météo et apports hydriques | INRAE AgroClim, bilans de campagne et AgroMetInfo. AGRO-06 précise les sources, unités et limites des indices utilisés. [AgroClim](https://agroclim.inrae.fr/actualites/bilan-campagne-agroclimatique-2025) · [AGRO-06](../AGRO-06/SCIENCE.md) |
+
+Les liens techniques ci-dessus ont fait l’objet d’un contrôle HTTP. Les DOI BBCH et GFV atteignent respectivement une page de contrôle et un refus de lecture automatisée. Le lien de l’éditeur pour l’article sur le THI a expiré lors du contrôle. L’activation de méthodes de stade ou de THI sur cette base est différée. Les bulletins de santé du végétal, Agreste, FranceAgriMer et ASTREDHOR restent à instruire pour les zones et filières insuffisamment couvertes.

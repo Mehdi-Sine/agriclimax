@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import { ANALYSIS_RULES } from "../agroclimatic/analysis-catalogue";
+import rpg from "../../data/agriculture/rpg-manifest.json";
+import { seasonalContext, windows } from "./model";
+import { productions, sources } from "./registry";
+
+describe("référentiel saisonnier", () => {
+  it("garde des identifiants uniques et des liens vers le catalogue existant", () => {
+    expect(new Set(productions.map(production => production.id)).size).toBe(productions.length);
+    for (const production of productions) {
+      for (const ref of production.references) expect(sources[ref].url).toMatch(/^https:\/\//);
+      const presence = production.presence;
+      if (presence) expect(rpg.indicators.some(item => item.production === presence.indicator && item.scale === "pra")).toBe(true);
+      if (production.maturity === "A") expect(production.periods?.length).toBeGreaterThan(0);
+    }
+    for (const window of windows) {
+      expect(ANALYSIS_RULES.some(rule => rule.id === window.indicator && rule.production === window.view)).toBe(true);
+      expect(window.productions.every(id => productions.some(production => production.id === id))).toBe(true);
+      expect(sources[window.reference].url).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("traite les bornes des fenêtres et le passage d’année", () => {
+    const vine = productions.find(production => production.id === "vine")!;
+    for (const month of [12, 1, 2]) {
+      expect(seasonalContext(vine, month)).toMatchObject({ level: 1, periods: [{ label: "Repos hivernal et taille" }] });
+    }
+    expect(seasonalContext(vine, 3)).toMatchObject({ level: 1, periods: [{ label: expect.stringMatching(/printemps/) }] });
+    for (const month of [0, 6, 11, 13, NaN]) expect(seasonalContext(vine, month).level).toBe(4);
+  });
+
+  it("s’abstient sans calendrier applicable ou avec une fenêtre expérimentale", () => {
+    const beet = productions.find(production => production.id === "sugar-beet")!;
+    const wheat = productions.find(production => production.id === "wheat")!;
+    expect(seasonalContext(beet, 3).level).toBe(4);
+    expect(seasonalContext(wheat, 10).level).toBe(1);
+    expect(seasonalContext(wheat, 11).level).toBe(1);
+    expect(seasonalContext(wheat, 12).level).toBe(4);
+  });
+});

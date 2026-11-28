@@ -1,0 +1,25 @@
+# Recette et niveaux de validation
+
+## Rejeu réel
+
+`python scripts/agro07_replay.py` relit quatre éditions et neuf couples PRA–échéance publiés. Le [reçu](evidence/rejeu.json) conserve URL, taille, empreintes, sources, fenêtres et renseignements de couverture. Il présente des extraits des éditions. Le script conserve plus de faits dans son dossier de travail.
+
+| Édition | Fin de réanalyse | Prévision archivée | Gel en Auvergne-Rhône-Alpes | Maximum de la séquence sèche historique sur PRA évaluable |
+| --- | --- | --- | --- | --- |
+| 25 novembre 2026 | 18 nov. | 25 nov. au 1ᵉʳ déc. | 112/112 PRA | 5 j |
+| 26 novembre | 19 nov. | 26 nov. au 2 déc. | 110/112 PRA | 5 j |
+| 27 novembre | 20 nov. | 26 nov. au 2 déc. | 110/112 PRA | 4 j |
+| 28 novembre | 21 nov. | 28 nov. au 4 déc. | 112/112 PRA | 3 j |
+
+Les numérateurs correspondent aux PRA évaluables qui franchissent Tmin < 0 °C dans la fenêtre prévisionnelle. Les quatre maxima de séquence sèche concernent quatre fenêtres glissantes antérieures avec 645 PRA évaluables sur 713. Une baisse de ces maxima n’établit pas une évolution du stress hydrique. Dans l’édition du 28 novembre, 282 PRA évaluables atteignent sept jours humides du 15 au 21 novembre, dont Dombes et Vallée de la Saône dans l’Ain. Les éditions du 26 et du 27 reproduisent la même fenêtre prévisionnelle.
+
+Pour la seule journée du 28 novembre UTC, le cycle sélectionné du 27 à 18 h prévoit −0,6 °C en Beauce, −3,5 °C en Charollais et +1,4 °C aux Côtes du Bordelais. Les contrastes à même échéance opposent +1,4 °C dans le Littoral niçois à −14,2 °C dans les Alpes niçoises, et +2,2 °C dans le Littoral corse à −8,9 °C dans la Montagne corse. La Maurienne atteint −17,8 °C et Crozon +8,7 °C. Les minima échantillonnés par PRA restent sensibles au relief et à la représentation des terres et cellules côtières.
+
+La présence des céréales d’hiver, du colza, des légumes et des récoltes tardives en novembre demande une vérification de campagne. L’humidité passée donne un contexte d’intervention. Pour le colza, semis et biomasse manquent. Pour les légumes, l’espèce et la protection sont inconnues. Pour les pérennes, la dormance et les besoins de froid ne se déduisent pas des Tmin. Les prairies exigent des données de portance et de conduite. Pour la betterave et le maïs grain, vérifier l’état des chantiers et leur localisation avant de contextualiser des récoltes encore possibles.
+
+## Contrôles
+
+- Les tests logiciels couvrent la résolution calendaire, les bornes, l’hiver à cheval sur deux années, les entrées invalides et l’abstention. Ils vérifient les identifiants, les sources, les recettes et les cartes RPG référencées.
+- Le rejeu conserve les chiffres des archives de prévision et de réanalyse. Il contrôle date, nature, variable et support des extraits. L’interface ne calcule aucun nouveau modèle phénologique à valider numériquement.
+- Les observations anciennes et les calendriers contradictoires restent des cas d’admissibilité à traiter avec des jeux de données indépendants. Cette recette ne constitue pas une validation au champ. Aucun niveau 2 ou 3 n’est produit.
+- La recette Chromium couvre les dimensions 1440 × 1050 et 390 × 844. [Parcours et captures](UX.md)

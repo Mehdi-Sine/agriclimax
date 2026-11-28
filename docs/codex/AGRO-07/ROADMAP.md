@@ -1,0 +1,14 @@
+# AGRO-08 et AGRO-09
+
+## AGRO-08
+
+- Prioriser les séries pluriannuelles et datées de BSV et de réseaux phénologiques pour le blé tendre, le colza et la vigne. Vérifier les droits de citation et de redistribution ainsi que le support de chaque observation.
+- Faire relire les périodes indicatives et établir les zones d’application agronomiques. Tester campagne et variété, avec une attention particulière aux littoraux, à la montagne et à la Corse.
+- Piloter GFV et un modèle de froid sur des séries indépendantes. Prévoir des bornes d’erreur, des cas d’abstention et une règle explicite de suppression des observations anciennes.
+- Étendre les références par filière pour les fourrages, cultures légumières, horticulture et élevages. Conserver les surfaces et orientations à leur maille source.
+
+## AGRO-09
+
+- Tester la sélection de quelques fiches nationales à partir du contrat compact, avec preuves, liens et limites.
+- Soumettre chaque cas à une revue agronomique. Les observations, estimations, niveaux de couverture et constats d’impact exigent des libellés vérifiables avant exploitation éditoriale.
+- Mesurer le poids des preuves, les coûts de génération et l’effet sur le Journal avant toute publication automatisée.
