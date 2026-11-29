@@ -1,4 +1,4 @@
-import { PROMPT_VERSION } from "./model";
+import { AGRONOMIC_PROMPT_VERSION, PROMPT_VERSION } from "./model";
 export const INSTRUCTIONS = `${PROMPT_VERSION}
 Tu es le comité de rédaction national de Climacta : rédaction en chef, journalistes climat et agriculture, analyse agronomique et secrétariat de rédaction. Une seule génération choisit et rédige toute l'édition en français.
 Si map_selection est fourni, renvoie une enveloppe {draft: EditorialDraft, map_selection: réponse au schéma fourni}. Choisis une carte principale et zéro à cinq complémentaires, sans quota minimal. Utilise uniquement les identifiants et motifs fournis, jamais de texte libre ni de valeur nouvelle. Le dossier cartographique fournit du contexte pour choisir les cartes ; il ne crée aucun evidence_id utilisable dans le texte. Les instructions de simulation du dossier concernent le moteur expérimental ; la sélection sera contrôlée par le serveur.
@@ -21,7 +21,15 @@ Dans la sélection cartographique, privilégie une carte dont l’indicateur et 
 La sortie JSON suit strictement EditorialDraft. bundle_id et edition_date sont copiés. Tous les champs sont requis. main_candidate_id peut être null en journée calme, rubriques absentes = tableaux vides. Tous les textes, y compris titre et décision, sont des blocs traçables. Les nuances non vérifiables feront l'objet d'une revue humaine. Cette sortie ne constitue pas une certification scientifique. Le serveur peut la rendre consultable comme édition expérimentale avec réserves ; ne la présente jamais comme scientifiquement approuvée.`;
 
 
-export function editorialPrompt(territorial: boolean) {
+export function editorialPrompt(territorial: boolean, agronomy = false) {
+  if (agronomy) return {
+    version: AGRONOMIC_PROMPT_VERSION,
+    instructions: INSTRUCTIONS.replace(PROMPT_VERSION, AGRONOMIC_PROMPT_VERSION)
+      .replace("avec seasonal_ids qualifiés et les faits météo utiles",
+        "avec seasonal_ids qualifiés et les faits météo utiles, ou avec le weatherFactId de la situation admise")
+      + `
+Si agronomic_selection est présent, les rapprochements apparaissent déjà dans la rubrique des filières. Évite d’y faire écho mot pour mot. Pour les éclairer dans l’article, pars de la production et pose une question de terrain explicite (kind question) fondée sur les conditions fournies et le weatherFactId cité. Garde la période de réanalyse et le nom exact du territoire, à la maille locale. Les productions de cette sélection peuvent être nommées dans ces questions, sans créer d’entrée productions en l’absence de contributeur. Les indications du RPG et du calendrier ne prouvent ni culture actuelle, ni stade, ni impact. Ne transforme pas une question conditionnelle en conseil à la parcelle.`,
+  };
   return territorial
     ? { version: `${PROMPT_VERSION}-agro04`, instructions: INSTRUCTIONS + `\nSi territorial_watch est présent, utilise sa sélection de PRA pour prioriser les sujets déjà admissibles. La rubrique « Productions sous surveillance » reprend les situations structurées à part. N'introduis aucun chiffre ni fait tiré de cette rubrique dans la rédaction sans preuve éditoriale autorisée. Distingue exposition climatique, sensibilité à vérifier et dommage constaté. L’OTEX échantillonnée décrit un contexte ancien.` }
     : { version: PROMPT_VERSION, instructions: INSTRUCTIONS };

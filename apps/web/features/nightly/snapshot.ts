@@ -49,6 +49,11 @@ export function selectCycles(cycles: Cycle[], date: string, cutoff: string, requ
   }
   return {sources:[] as Cycle[],quality:"insufficient" as Quality};
 }
+export type AgronomyDiagnostics =
+  | { status: "unavailable"; reason: string; elapsed_ms: number }
+  | { status: "selected" | "no_subject" | "budget_exceeded"; evaluated: number; eligible: number;
+      exclusions: Record<string, number>; compatibleFacts: number; selected: number; selection_bytes: number; elapsed_ms: number };
+
 export interface DailyEditorialSnapshot {
   version: "daily-editorial-snapshot-1"; id: string; edition_date: string;
   cutoff_at: string; frozen_at: string; quality: Quality; policy_version: string;
@@ -56,6 +61,7 @@ export interface DailyEditorialSnapshot {
   sources: Cycle[]; briefing: EditorialBriefingBundle | null;
   limitations: string[];
   data_quality?: HistoryQuality;
+  agronomy?: AgronomyDiagnostics;
   input_cutoff_at?: string;
   test_only?: true;
 }

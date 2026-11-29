@@ -44,6 +44,9 @@ export function validateDraft(
     d.alternatives.some((a) => !candidates.has(a.candidate_id))
   )
     errors.push("CANDIDATE_REFERENCE");
+  const citedForecast = (ids: string[]) => b.candidates.some(candidate =>
+    candidate.nature === "forecast" && candidate.evidence_ids.some(id => ids.includes(id)));
+  const agronomicFacts = new Map((b.agronomic_selection?.situations ?? []).map(row => [row.weatherFactId, row]));
   const eligibleNews = new Set(
     selected.flatMap((id) => candidates.get(id)?.news_ids ?? []),
   );
@@ -77,6 +80,7 @@ export function validateDraft(
   for (const f of d.key_figures) {
     const source = facts.get(f.fact_id),
       related = b.candidates.filter((c) => c.evidence_ids.includes(f.fact_id));
+    if (agronomicFacts.has(f.fact_id)) errors.push("AGRONOMIC_FIGURE_SCOPE");
     if (
       !source ||
       f.value !== source.value ||
@@ -124,6 +128,12 @@ export function validateDraft(
     if (!b.candidates.some(c=>c.nature==="forecast") && block.kind==="fact" &&
       /(?:pr[eé]vu|pr[eé]vision|demain|prochains? jours?|attendu|devrait|sera|seront)/i.test(block.text))
       errors.push("FORECAST_WITHOUT_EVIDENCE");
+    const agronomic = block.evidence_ids.flatMap(id => agronomicFacts.get(id) ?? []);
+    if (agronomic.length && (block.kind !== "question" || !block.text.trimEnd().endsWith("?") ||
+      agronomic.some(row => !block.text.includes(row.territoryLabel)) ||
+      /(?:aujourd.hui|actuellement|en ce moment|pr[eé]visions?|demain|prochains? jours?)/i.test(block.text) ||
+      unqualifiedAssertion(block.text, /(?:sont|est|ont [ée]t[ée])\s+(?:en cours de (?:tallag|semis|lev[ée]e|floraison)|en (?:tallage|floraison|[ée]piaison)|achev|d[ée]truit|implant[ée]|sem[ée]|affect[ée]|endommag[ée])/i) ||
+      citedForecast(block.evidence_ids))) errors.push("AGRONOMIC_QUESTION_SCOPE");
     if (fs.some((f) => f?.text === block.text)) continue;
     const text = block.text,
       normalized = text.replace(/,/g, ".");
@@ -139,7 +149,7 @@ export function validateDraft(
     const citedCandidates = b.candidates.filter((c) =>
       c.evidence_ids.some((id) => block.evidence_ids.includes(id)),
     );
-    const allowedRegions = new Set(citedCandidates.flatMap((c) => c.regions));
+    const allowedRegions = new Set([...citedCandidates.flatMap((c) => c.regions), ...agronomic.map(row => row.region)]);
     for (const r of regions)
       if (text.includes(r) && !allowedRegions.has(r))
         errors.push("TEXT_REGION");

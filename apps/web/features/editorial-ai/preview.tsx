@@ -54,6 +54,7 @@ export function EditorialPreview({
   const takeaways = d?.article.filter(block => block !== seasonal && block.kind === "fact").slice(0, 3) ?? [];
   const remaining = d?.article.filter(block => block !== seasonal && !takeaways.includes(block));
 
+  const agronomicSituations = a?.briefing.agronomic_selection?.situations ?? [];
   const agroField = [...(a?.briefing.agro_field ?? [])];
   const cycles=[...new Set(a?.briefing.national.facts.flatMap(f=>{try{const cycle=new URL(f.href,"https://agriclimax.invalid").searchParams.get("cycle");return cycle&&Number.isFinite(Date.parse(cycle))?[cycle]:[];}catch{return [];}})??[])];
   const base=personalStatus?"/journal/personnel":published?"/journal":"/journal/preview";
@@ -161,6 +162,20 @@ export function EditorialPreview({
                 </article>
               ))}
             </div>}
+            {agronomicSituations.length > 0 && <div className="edition-field">
+              {agronomicSituations.map(situation => {
+                const fact = a.briefing.national.facts.find(item => item.id === situation.weatherFactId);
+                if (!fact) return null;
+                return <article key={situation.id}>
+                  <h3>{PRODUCTIONS.find(production => production.id === situation.production)?.label ?? situation.cropScope} · {situation.territoryLabel}</h3>
+                  <p>{fact.text} {frenchPeriod(fact.period[0], fact.period[1])}.</p>
+                  <p>{situation.wording}</p>
+                  <p>Présence documentée dans les déclarations historiques du RPG {situation.rpgYear}. {situation.conditions} Le stade et les effets au champ restent à confirmer.</p>
+                  {situation.context && <p>Repère saisonnier indicatif · {situation.context.label}</p>}
+                  <p><Link prefetch={false} href={fact.href}>Voir l’indicateur et la méthode</Link> · <a href={situation.source}>Source agronomique</a></p>
+                </article>;
+              })}
+            </div>}
             {agroField.length ? (
               <div className="edition-field">
                 <p>ERA5-Land · Réanalyse {frenchPeriod(agroField[0].period.start, agroField[0].period.end)}. Les productions citées proviennent des déclarations historiques au RPG 2025.</p>
@@ -187,7 +202,7 @@ export function EditorialPreview({
                   return i === 0 ? content : <details key={summary.indicator}><summary>{summary.label}</summary>{content}</details>;
                 })}
               </div>
-            ) : !d.productions.length && (
+            ) : !d.productions.length && !agronomicSituations.length && (
               <p>Aucun éclairage de filière suffisamment documenté.</p>
             )}
           </section>

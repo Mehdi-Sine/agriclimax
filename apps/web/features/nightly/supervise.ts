@@ -32,6 +32,7 @@ export async function supervise(editionDate?:string) {
   if(pageStatus!=="verified") alerts.push("PAGE_"+pageStatus.toUpperCase());
   if(!edition&&report.runs.some(r=>r.state==="outcome_unknown")) alerts.push("OPENAI_ATTEMPT_FAILED");
   const result={observed_at:now,date,quality:today?.quality??"insufficient",sources:today?.sources??[],
+    agronomy:today?.agronomy??null,
     acquisitions:report.acquisitions.filter(a=>a.edition_date===date),
     generated:report.runs.filter(r=>r.edition_date===date),publication:publication??null,page_status:pageStatus,
     alerts,

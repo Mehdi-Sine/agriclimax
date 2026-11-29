@@ -368,6 +368,59 @@
               "href": {
                 "type": "string",
                 "minLength": 1
+              },
+              "weather_support": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "pra",
+                  "indicator",
+                  "nature",
+                  "cycle",
+                  "threshold",
+                  "operator",
+                  "support_id",
+                  "coverage"
+                ],
+                "properties": {
+                  "pra": {
+                    "type": "string",
+                    "pattern": "^pra:[0-9A-Z]{5}$"
+                  },
+                  "indicator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "nature": {
+                    "enum": [
+                      "reanalysis",
+                      "observation",
+                      "forecast"
+                    ]
+                  },
+                  "cycle": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "threshold": {
+                    "type": "number"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "support_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "coverage": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1.0001
+                  }
+                }
               }
             },
             "required": [
@@ -1426,7 +1479,11 @@
       "type": "array",
       "maxItems": 16,
       "uniqueItems": true,
-      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      }
     },
     "agro_field": {
       "type": "array",
@@ -1474,7 +1531,10 @@
             ]
           },
           "rule_version": {
-            "enum": ["agro-field-1.0.0", "agro-analysis-1.0.0"]
+            "enum": [
+              "agro-field-1.0.0",
+              "agro-analysis-1.0.0"
+            ]
           },
           "label": {
             "type": "string"
@@ -1650,6 +1710,9 @@
         "minLength": 1
       },
       "maxItems": 100
+    },
+    "agronomic_selection": {
+      "type": "object"
     }
   },
   "required": [

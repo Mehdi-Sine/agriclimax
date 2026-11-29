@@ -1,3 +1,5 @@
+import type { AgronomicSelection } from "../agronomic-situations/editorial";
+import type { SupportedFact } from "../agronomic-situations/briefing";
 import type { EditorialFieldSummary } from "../../lib/server/editorial-field";
 import type { Situation } from "../agro-territorial/situations";
 import type { JournalEdition, EditorialFact } from "../journal/model";
@@ -367,7 +369,7 @@ export function buildBriefing(input: BriefingInput) {
       data_freshness: cutoffAge > 2 ? "stale" : "fresh",
     },
     national: {
-      facts: bundleFacts,
+      facts: bundleFacts as SupportedFact[],
       comparisons: comparisonSummary,
       horizon_diagnostics: ([3, 7, 14, 30] as const).map((horizon) => ({
         horizon,
@@ -485,7 +487,8 @@ export function buildBriefing(input: BriefingInput) {
         : []),
     ],
   };
+  const briefing: typeof result & { agronomic_selection?: AgronomicSelection } = result;
   result.bundle_id = hash({ ...result, bundle_id: undefined });
-  return result;
+  return briefing;
 }
 export type EditorialBriefingBundle = ReturnType<typeof buildBriefing>;

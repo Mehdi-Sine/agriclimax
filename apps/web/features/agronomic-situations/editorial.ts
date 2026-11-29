@@ -16,15 +16,28 @@ export interface WeatherFactSupport {
   nature: Hazard["nature"];
   cycle: string | null;
   threshold: number;
+  operator: string;
+  support_id: string;
+  coverage: number;
 }
 
-function supports(row: Situation, support: WeatherFactSupport, fact: EditorialFact) {
+export function supports(row: Situation, support: WeatherFactSupport, fact: EditorialFact) {
   const hazard = row.brief.hazard;
   return hazard && support.pra === row.brief.territory.pra && support.indicator === hazard.id &&
     support.nature === hazard.nature && support.cycle === row.cycle && support.threshold === row.threshold &&
+    support.operator === row.weather_operator && support.support_id === row.weather_support_id &&
+    support.coverage === row.spatial_coverage && fact.source === row.weather_source_version &&
     /^fact-[0-9a-f]+$/.test(fact.id) && fact.period[0] === hazard.start && fact.period[1] === hazard.end &&
     fact.unit === hazard.unit && fact.value === hazard.value && fact.rule_version === row.weather_version &&
-    fact.provenance.length > 0 && fact.provenance.every(ref => row.weather_provenance.includes(ref));
+    fact.provenance.length > 0 && fact.provenance.every(ref => row.weather_provenance.includes(ref)) &&
+    row.weather_provenance.every(ref => fact.provenance.includes(ref));
+}
+
+export function agronomicMapPath(view: string, indicator: string, period: readonly [string, string], pra: string, threshold: number) {
+  return "/analyse?" + new URLSearchParams({
+    production: view, agro: indicator, agro_start: period[0], agro_end: period[1],
+    pra, agro_threshold: String(threshold),
+  });
 }
 
 export function editorialSelection(
@@ -44,10 +57,6 @@ export function editorialSelection(
       const rule = windows.find(item => item.id === association?.associationId);
       if (!binding || !presence || !association || !rule) continue;
       const context = row.brief.evidence.find(item => item.kind === "seasonal_context");
-      const params = new URLSearchParams({
-        production: rule.view, agro: hazard.id, agro_start: hazard.start, agro_end: hazard.end,
-        pra: row.brief.territory.pra, agro_threshold: String(row.threshold),
-      });
       return [{
         id: [rule.id, row.brief.production, binding.id, binding.pra, row.brief.rule_version].join("/"),
         rule: rule.id, production: row.brief.production, region: row.region, pra: binding.pra,
@@ -58,7 +67,8 @@ export function editorialSelection(
         context: context ? { label: context.period.label, reference: context.provenance[0] } : null,
         source: association.provenance[0], conditions: association.conditions,
         wording: rule.limits, rulesVersion: row.brief.rule_version,
-        map: hazard.nature === "reanalysis" ? "/analyse?" + params : null,
+        map: hazard.nature === "reanalysis" && row.threshold !== null
+          ? agronomicMapPath(rule.view, hazard.id, [hazard.start, hazard.end], binding.pra, row.threshold) : null,
         duration: hazard.value, coverage: row.spatial_coverage ?? 0,
       }];
     }
@@ -85,3 +95,5 @@ export function editorialSelection(
   }
   return output;
 }
+
+export type AgronomicSelection = ReturnType<typeof editorialSelection>;

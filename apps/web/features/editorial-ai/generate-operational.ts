@@ -6,8 +6,8 @@ import type {EditorialBriefingBundle} from "../editorial/briefing";
 import type {Run} from "./archive";
 import {sealArchive} from "./archive";
 import type {Archive} from "./model";
-import {ENGINE,PROMPT_VERSION,CONFIG_VERSION} from "./model";
-import {INSTRUCTIONS} from "./prompt";
+import {ENGINE,CONFIG_VERSION} from "./model";
+import {editorialPrompt} from "./prompt";
 import {validateDraft,assertDraft} from "./validate";
 import {editorialPayload} from "./budget";
 import {readConfig,cost,type AIConfig} from "./config";
@@ -114,6 +114,23 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
   }
   assertDraft(result.draft);
   let draft=result.draft;
+  // Remove optional agronomic questions only if the remaining draft passes every existing check.
+  const agriculturalIds = new Set(b.agronomic_selection?.situations.map(row => row.weatherFactId) ?? []);
+  if (validation.status === "rejected" && agriculturalIds.size) {
+    const article = draft.article.filter(block => !block.evidence_ids.some(id => agriculturalIds.has(id)));
+    if (article.length < draft.article.length) {
+      const candidate = { ...draft, article };
+      const checked = validateDraft(candidate, b, []);
+      if (checked.status !== "rejected") {
+        await o.store.diagnostic(hash([run.id,"agronomic-edit"]), {
+          kind: "localized_editorial_edit", run_id: run.id, section: "article",
+          reason: "AGRONOMIC_QUESTION_VALIDATION", validation: checked,
+        });
+        draft = candidate;
+        validation = checked;
+      }
+    }
+  }
   // An optional context paragraph can be discarded without paraphrasing its
   // unsupported claim. The provider response remains in the immutable diagnostics.
   if(validation.errors.length===1&&validation.errors[0]==="REGIONAL_EXTRAPOLATION"&&draft.article.filter(block=>block.kind==="fact").length>=3){
@@ -129,12 +146,13 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
     break;
    }
   }
+  const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
   const estimate=result.usage?cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing):null;
   const archive=sealArchive({version:"editorial-archive-1",edition_id:run.id,revision:1,supersedes:null,date:b.edition_date,generated_at:now,
    ...(o.mapSelection?{map_selection:o.mapSelection}:{}),
-   engine:ENGINE,prompt_version:PROMPT_VERSION,config_version:CONFIG_VERSION,mode:"live",status:validation.status,draft,briefing:b,illustrations:[],validation,
+   engine:ENGINE,prompt_version:prompt.version,config_version:CONFIG_VERSION,mode:"live",status:validation.status,draft,briefing:b,illustrations:[],validation,
    receipt:{model:result.model,response_id:result.response_id,usage:result.usage,cost_eur:estimate,duration_ms:o.durationMs,pricing_version:c.pricing.version},
-   prompt_sha256:hash(INSTRUCTIONS),parameters:{model:c.model,max_output_tokens:c.max_output_tokens,request_profile:c.request_profile}});
+   prompt_sha256:hash(prompt.instructions),parameters:{model:c.model,max_output_tokens:c.max_output_tokens,request_profile:c.request_profile}});
   await o.store.save(archive);
   return archive;
 }
@@ -142,9 +160,10 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
 /** A provider failure has no prior archive: reuse its existing attempt FK, never create a paid attempt. */
 export async function archiveProviderFactualFallback(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;runId:string;generatedAt:string;mapSelection?:DailySelection;standaloneReason?:string}) {
  const b=o.briefing,c=o.config,draft=fallbackDraft(b),validation=validateDraft(draft,b);
+ const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
  const archive=sealArchive({version:"editorial-archive-1",edition_id:o.runId,revision:1,supersedes:null,date:b.edition_date,generated_at:o.generatedAt,
-  engine:ENGINE,prompt_version:PROMPT_VERSION,config_version:CONFIG_VERSION,mode:"fallback",status:validation.status,draft,briefing:b,illustrations:[],validation,receipt:null,
-  ...(o.mapSelection?{map_selection:chooseDaily(o.mapSelection.ranking,o.mapSelection.maps_sha256)}:{}),prompt_sha256:hash(INSTRUCTIONS),parameters:{model:c.model,max_output_tokens:c.max_output_tokens}});
+  engine:ENGINE,prompt_version:prompt.version,config_version:CONFIG_VERSION,mode:"fallback",status:validation.status,draft,briefing:b,illustrations:[],validation,receipt:null,
+  ...(o.mapSelection?{map_selection:chooseDaily(o.mapSelection.ranking,o.mapSelection.maps_sha256)}:{}),prompt_sha256:hash(prompt.instructions),parameters:{model:c.model,max_output_tokens:c.max_output_tokens}});
  consultableEdition(archive);
  if(o.standaloneReason) {
   if(!o.store.saveStandaloneFallback)throw Error("STANDALONE_FALLBACK_STORE_REQUIRED");
