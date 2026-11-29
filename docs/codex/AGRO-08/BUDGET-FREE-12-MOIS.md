@@ -4,13 +4,15 @@ Les offres consultées le 29 novembre 2026 indiquent pour Supabase Free 500 Mo d
 
 | Poste | Référence connue | Objectif | Projection et marge |
 | --- | ---: | ---: | --- |
-| PostgreSQL | 201,42 Mo au relevé OPTI-01A | < 400 Mo | Marge initiale 198,58 Mo. Pour rester sous la cible, croissance moyenne < 16,55 Mo/mois. Flux annuel réel à mesurer. |
-| Storage | 823,46 Mo au relevé OPTI-01A | < 750 Mo | Déficit initial 73,46 Mo. À 131 Ko par jour, la seule projection légère ajoute 47,82 Mo/an, soit 871,28 Mo avant croissance des autres archives. Il resterait 128,72 Mo au plafond Free. |
+| PostgreSQL | 203,64 Mo mesurés le 29 novembre | < 400 Mo | Marge initiale 196,36 Mo. Pour rester sous la cible, croissance moyenne < 16,36 Mo/mois. Flux annuel réel à mesurer. |
+| Storage | 825,09 Mo mesurés le 29 novembre | < 750 Mo | Déficit initial 75,09 Mo. À 131 Ko par jour, la seule projection légère ajoute 47,82 Mo/an, soit 872,91 Mo avant croissance des autres archives. Il resterait 127,09 Mo au plafond Free. |
 | Egress cached | Alerte historique 13,44 Go | < 3 Go/mois | Mesurer le cumul après OPTI-01B sur une période complète et au niveau de l’organisation. |
 | Egress uncached | 20,47 Mo de réponses Storage MISS sur une journée mesurée avant optimisation | < 3 Go/mois | Un agrégat mensuel facturé reste nécessaire. |
 | Patrimoine logique GitHub | 45 148 o | < 10 Mo | Marge > 9,95 Mo. Le référentiel candidat ajoute 2,5 Ko versionnés. |
 | GitHub Actions | Dépôt public, runners standard | < 75 % des enveloppes applicables | Aucun job quotidien AGRO-08. Mesurer séparément les autres activités et les artefacts. |
 | Vercel | Quotas de compte à relever | < 75 % de chaque quota applicable | Requêtes agricoles marginales modélisées ci-dessous. Collecter invocations, transferts, CPU et mémoire au niveau du compte. |
+
+Le relevé du 29 novembre compte 1 458 objets Storage totalisant 825 090 239 octets, dont 6 objets de projection du Journal pour 258 256 octets. PostgreSQL totalise 203 642 547 octets. Le relevé en lecture seule agrège les métadonnées des objets du projet et les tailles PostgreSQL. Les métriques de facturation de l’organisation restent à rapprocher.
 
 Scénarios sur 30 jours, une visite/jour/personne. Simulation à froid avec un jeu RPG de 41 Ko gzip par visite. La colonne Journal illustre une projection de 131 Ko par visite. Les deux colonnes excluent les cartes, les autres projets et les réutilisations par cache.
 
