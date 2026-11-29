@@ -1,7 +1,7 @@
 /** Reuse the exact offline preparation and simulate the editorial response and publication locally. */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { buildEditionMaps } from "./int01_map_builder";
 import { buildCatalogue } from "../apps/web/features/editorial-map-selection/catalogue";
@@ -15,6 +15,7 @@ import { sealArchive, verifyArchive } from "../apps/web/features/editorial-ai/ar
 import { fallbackDraft } from "../apps/web/features/editorial-ai/fallback";
 import { CONFIG_VERSION, ENGINE, type Archive, type Block } from "../apps/web/features/editorial-ai/model";
 import { editorialPrompt } from "../apps/web/features/editorial-ai/prompt";
+import { assertBriefing } from "../apps/web/features/editorial/validate";
 import { validateDraft } from "../apps/web/features/editorial-ai/validate";
 import { editorialPayload } from "../apps/web/features/editorial-ai/budget";
 import { inputTokenBound } from "../apps/web/features/editorial-ai/provider";
@@ -22,7 +23,7 @@ import { cost } from "../apps/web/features/editorial-ai/config";
 import { operationalConfig, operationalPayload } from "../apps/web/features/editorial-ai/generate-operational";
 import { hash } from "../apps/web/features/editorial/temporal";
 import { localJournalStore } from "../apps/web/lib/server/journal-local-storage";
-import { readJournalPublication, readJournalThumbnail } from "../apps/web/lib/server/journal-publication";
+import { journalIndexPath, readJournalPublication, readJournalThumbnail } from "../apps/web/lib/server/journal-publication";
 
 async function main() {
   const directory = resolve(process.argv[2] ?? "work/agro09/offline");
@@ -42,6 +43,10 @@ async function main() {
   const briefing = snapshot.briefing;
   assert.ok(briefing?.agronomic_selection?.situations.length);
   const situation = briefing.agronomic_selection.situations[0];
+  const unadmitted = structuredClone(briefing);
+  Object.assign(unadmitted.agronomic_selection!.situations[0], { rule: "prairie-candidate" });
+  unadmitted.bundle_id = hash({ ...unadmitted, bundle_id: undefined });
+  assert.throws(() => assertBriefing(unadmitted), /EDITORIAL_AGRONOMIC_SELECTION/);
   const draft = fallbackDraft(briefing);
   const question: Block = {
     kind: "question",
@@ -117,6 +122,9 @@ async function main() {
   assert.ok(providerRequest.payload);
   const dispatchedBound = inputTokenBound(providerRequest.payload, config);
   assert.ok(upperCost(dispatchedBound) <= config.max_edition_eur);
+  assert.equal(providerRequest.map_request_included, false);
+  assert.equal(operationalPayload(briefing, { ...config, max_edition_eur: 0.01 }, edition.map_selection).payload, null);
+  assert.equal(operationalPayload(briefing, operationalConfig("gpt-6-luna"), edition.map_selection).map_request_included, true);
   const metrics = {
     snapshot_id: snapshot.id, input_bytes: compressed.length, edition_id: edition.edition_id, date: edition.date, validation,
     before_bytes: Buffer.byteLength(JSON.stringify(baseline)), after_bytes: Buffer.byteLength(JSON.stringify(briefing)),
@@ -128,7 +136,7 @@ async function main() {
     archive_bytes_before: Buffer.byteLength(JSON.stringify(reference.archive)),
     archive_bytes_after: Buffer.byteLength(JSON.stringify(edition)),
     index_bytes_before: "index_bytes" in baselineIndex ? baselineIndex.index_bytes : null,
-    index_bytes_after: reread ? Buffer.byteLength(JSON.stringify(reread)) : null, index,
+    index_bytes_after: statSync(join(directory, "projection", journalIndexPath(edition.edition_id))).size, index,
     openai_calls: 0, remote_writes: 0,
   };
   writeFileSync(join(directory, "recipe.json"), JSON.stringify(metrics, null, 2) + "\n");

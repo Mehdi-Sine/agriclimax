@@ -9,7 +9,7 @@ La réponse simulée, avec une question conditionnelle, a été acceptée avec l
 - [Mesures et empreintes de la recette](evidence/recette.json)
 - [Contrôles GitHub et Preview Vercel](https://github.com/Mehdi-Sine/agriclimax/pull/123/checks)
 
-Les tests ciblés couvrent le fait absent, la réutilisation ou la construction stable, les écarts de PRA, indicateur, valeur, date, cycle et support, l’octet UTF-8, la sélection vide et la panne de l’évaluateur. Les tests historiques restent nécessaires pour les archives et le comportement par défaut.
+Les tests ciblés couvrent le fait absent, la réutilisation ou la construction stable, les écarts de PRA, indicateur, valeur, date, cycle et support, l’octet UTF-8, l’association non admise, la sélection vide et la panne de l’évaluateur. Les tests historiques restent nécessaires pour les archives et le comportement par défaut.
 
 ## Reproduction isolée
 
@@ -22,4 +22,4 @@ NODE_OPTIONS=--conditions=react-server apps/web/node_modules/.bin/tsx \
 
 Démarrer le web local avec `AGRICLIMAX_AI_PREVIEW_ARCHIVE_DIR` pointant sur le chemin absolu de `work/agro09/final-offline`. Lancer `node tests/e2e/agro09.mjs` avec `AGRO09_BROWSER_ORIGIN` et `AGRO09_RECIPE_EDITION_ID` correspondant au reçu. `AGRO09_CHROMIUM` permet de cibler un binaire Chromium installé.
 
-Les écritures de recette sont locales. La première réponse OpenAI réelle et son coût doivent être observés séparément.
+Les cas budgétaires vérifient la conservation des cartes déterministes avec Terra, la possibilité d’inclure le dossier cartographique avec Luna et le secours sans appel lorsque le plafond est trop bas. Les écritures de recette sont locales. La première réponse OpenAI réelle et son coût doivent être observés séparément.

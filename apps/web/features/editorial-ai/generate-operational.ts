@@ -80,7 +80,8 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
   archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store):original;
   consultableEdition(archive);
  } catch(error) {
-  run.error=error instanceof ProviderFailure?error.code:`GENERATION_${phase}_FAILED`;
+  run.error=error instanceof ProviderFailure?error.code:
+    error instanceof Error&&error.message==="AGRO09_EDITION_COST_BOUND"?error.message:`GENERATION_${phase}_FAILED`;
   if(error instanceof ProviderFailure) {
    await o.store.diagnostic(hash([run.id,"error"]),{kind:"provider_error",run_id:run.id,code:error.code,diagnostic:error.diagnostic??null,evidence:error.evidence??null})
     .catch(()=>console.warn("PROVIDER_ERROR_DIAGNOSTIC_FAILED"));
