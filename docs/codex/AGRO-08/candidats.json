@@ -1,0 +1,46 @@
+{
+  "version": "agronomic-candidates-1.0.0",
+  "status": "candidate",
+  "sources": {
+    "fao56": {
+      "authors": "Allen, Pereira, Raes et Smith",
+      "title": "Crop evapotranspiration. Guidelines for computing crop water requirements",
+      "year": 1998,
+      "locator": "FAO Irrigation and Drainage Paper 56, chapitre 6, tableau 12 et notes",
+      "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
+      "consulted": "2026-11-29",
+      "reuse": "Référence et synthèse originale. Aucun tableau, coefficient ou calendrier reproduit."
+    }
+  },
+  "methods": [
+    {
+      "id": "fao56-standard-etc",
+      "source": "fao56",
+      "indicator": "Évapotranspiration de la culture en conditions standard, ETc = Kc × ET0",
+      "unit": "mm/j",
+      "domain": "Cultures bien conduites sans stress. Les coefficients tabulés de mi-cycle et de fin de cycle ont un climat de référence subhumide.",
+      "inputs": ["ET0 FAO Penman–Monteith qualifiée", "Stade et conduite", "Coefficient de culture approprié", "Ajustements de climat et de mouillage selon les conditions"],
+      "abstain": ["Stade ou couvert inconnu", "ET0 ou coefficient inadapté", "État hydrique réel non documenté pour toute conclusion de stress"],
+      "allowed": "Besoins en eau estimés pour la culture de référence et les conditions explicitées.",
+      "forbidden": "Stress, besoin d’irrigation réel ou perte de rendement déduits de la seule ETc standard.",
+      "threshold": null,
+      "productionGroups": {
+        "Blé tendre, lignes blé de printemps et d’hiver": ["wheat"],
+        "Orge, cycle à distinguer localement": ["winter-barley", "spring-barley"],
+        "Maïs grain": ["grain-maize"],
+        "Colza": ["oilseed-rape"],
+        "Tournesol": ["sunflower"],
+        "Betterave sucrière": ["sugar-beet"],
+        "Pomme de terre": ["potato"],
+        "Pois, type à vérifier": ["pea"],
+        "Soja": ["soy"],
+        "Vigne, distinguer table et vin": ["vine"],
+        "Pommier, cerisier, poirier, préciser le couvert du sol": ["apple", "cherry", "pear"],
+        "Abricotier, pêcher et fruits à noyau, préciser le couvert du sol": ["apricot", "peach"],
+        "Olivier, domaine de couverture du couvert spécifique": ["olive"],
+        "Prairies pâturées, correspondance à vérifier selon la conduite et le couvert": ["permanent-grassland", "temporary-grassland"],
+        "Luzerne pour foin, tenir compte des coupes": ["alfalfa"]
+      }
+    }
+  ]
+}

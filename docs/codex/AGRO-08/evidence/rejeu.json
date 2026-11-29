@@ -1,0 +1,2834 @@
+{
+  "kind": "replay-from-public-archives",
+  "agriculture": [
+    {
+      "production": "wheat",
+      "sha256": "b5b0d897900c1d4c40d87d6bf5bd5513807ceb8d6674d1ac06ff20163236dc92",
+      "bytes": 227575,
+      "gzipBytes": 40818
+    },
+    {
+      "production": "winter-barley",
+      "sha256": "0277bad38e2f011eecba148c47cc41674c49ae7f3afb107f9fd263176e17a32c",
+      "bytes": 227561,
+      "gzipBytes": 40808
+    }
+  ],
+  "reports": [
+    {
+      "date": "2026-11-25",
+      "period": {
+        "start": "2026-11-12",
+        "end": "2026-11-18"
+      },
+      "weatherReceipt": {
+        "bytes": 2596034,
+        "gzipBytes": 306348,
+        "sha256": "035ffef21f76d579f47590a6ff391003ae2a4ee42afbd71173cb777b11f6ca7b"
+      },
+      "counts": {
+        "conditional": 1250,
+        "no_signal": 0,
+        "presence_unqualified": 40,
+        "weather_unqualified": 136
+      },
+      "calculationMs": 170,
+      "examples": [
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:15163",
+              "label": "BASSIN D AURILLAC - 15"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:15163",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 424.986361492927,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-12",
+              "end": "2026-11-18",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/ac35c9c603c59d51492dd41683f1d2e8186929fd30f9481876203fc85d6fe38a",
+              "era5land-national-20260919-20261018-v1/pra-native-1/8a057632a8b39289784670b015ac119cdb975dde1be8d7bfad5d70778555af1c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/6cb82e723aa8b13982b9183562d7faff2274896732871c5af79034b281926302",
+              "era5land-national-20260919-20261018-v1/pra-native-1/b5ad0cadb5ee87599e802cea6821d9122b463691fa56f98b92a77c06a074169b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ec43c39b2f0d3b17607fb88bdd97593480ed2f737e09fe2aeae36d23855d0d10",
+              "era5land-national-20260919-20261018-v1/pra-native-1/78e0f2fdf873cdb005305b4049096c3e62959251e907db624d4df4a8cf16748b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/1e67b26a92ca5b6bfc043671eb86477579816e1a014c6459d8621043b3bc423f",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-12; calculated 2026-11-19T03:19:07.826604+00:00",
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.862781+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.779708+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.642719+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.171506+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.862992+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.431012+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "32df64602096fea9439101c6cd29d4915f6ad362017b8d84616c281cb2f06a32",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "winter-barley",
+            "territory": {
+              "pra": "pra:15163",
+              "label": "BASSIN D AURILLAC - 15"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:15163",
+                "sourceYear": 2025,
+                "cropScope": "group",
+                "hectares": 74.17250320566984,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-12",
+              "end": "2026-11-18",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/ac35c9c603c59d51492dd41683f1d2e8186929fd30f9481876203fc85d6fe38a",
+              "era5land-national-20260919-20261018-v1/pra-native-1/8a057632a8b39289784670b015ac119cdb975dde1be8d7bfad5d70778555af1c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/6cb82e723aa8b13982b9183562d7faff2274896732871c5af79034b281926302",
+              "era5land-national-20260919-20261018-v1/pra-native-1/b5ad0cadb5ee87599e802cea6821d9122b463691fa56f98b92a77c06a074169b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ec43c39b2f0d3b17607fb88bdd97593480ed2f737e09fe2aeae36d23855d0d10",
+              "era5land-national-20260919-20261018-v1/pra-native-1/78e0f2fdf873cdb005305b4049096c3e62959251e907db624d4df4a8cf16748b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/1e67b26a92ca5b6bfc043671eb86477579816e1a014c6459d8621043b3bc423f",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-12; calculated 2026-11-19T03:19:07.826604+00:00",
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.862781+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.779708+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.642719+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.171506+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.862992+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.431012+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "32df64602096fea9439101c6cd29d4915f6ad362017b8d84616c281cb2f06a32",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:19394",
+              "label": "CAUSSES - 19"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:19394",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 6.0670503742284385,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-12",
+              "end": "2026-11-18",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/572f3945c05afcbcf30a87699255c94b613e6feba3c220ed5df61c2c91f33591",
+              "era5land-national-20260919-20261018-v1/pra-native-1/882847b18e740250d7bce7afc573d68729ac66199295fbea60a69755ab6d8147",
+              "era5land-national-20260919-20261018-v1/pra-native-1/63708005816283069bbc3553aecad11422d408be2937843f0732166efdc51dae",
+              "era5land-national-20260919-20261018-v1/pra-native-1/986ef0218798c436dbae6186dfd6d246a47918a190bafec10328490582d942d3",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ee4898f14e033b84b32b4574a791258c00d83ec381e4a9c2944cfe9833f69b0b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/70c9cc0fc178da1a5cec6cd402ccf25ced0969f8ef126def50194eab48a6efe6",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ea260bc65fe83b0b292458b91c906a440527cb1b328a18446037c5256afcb44e",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-12; calculated 2026-11-19T03:19:07.920566+00:00",
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.948885+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.918875+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.753576+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.313002+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.997815+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.528539+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Nouvelle-Aquitaine",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "32df64602096fea9439101c6cd29d4915f6ad362017b8d84616c281cb2f06a32",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        }
+      ],
+      "saone": {
+        "state": "conditional",
+        "brief": {
+          "rule_version": "seasonality-1.2.0",
+          "production": "wheat",
+          "territory": {
+            "pra": "pra:01195",
+            "label": "VALLEE DE LA SAONE - 01"
+          },
+          "evidence": [
+            {
+              "kind": "agricultural_presence",
+              "pra": "pra:01195",
+              "sourceYear": 2025,
+              "cropScope": "species",
+              "hectares": 4162.756504588713,
+              "data_freshness": "2025",
+              "provenance": [
+                "rpg-2025",
+                "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+              ],
+              "quality_flags": [
+                "historical_rpg_declaration"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "context",
+              "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "documented_sensitivity",
+              "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+              "associationId": "cereal-wet-sowing",
+              "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+              "weatherIndicator": "wet_sequence1",
+              "data_freshness": "",
+              "provenance": [
+                "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+              ],
+              "quality_flags": [
+                "field_conditions_unverified"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "current_stage",
+              "reason": "Stade ou pratique contemporaine à vérifier.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "estimate",
+              "reason": "Aucune estimation phénologique admise disponible.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "impact",
+              "reason": "Aucun constat d’impact associé.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            }
+          ],
+          "hazard": {
+            "id": "wet_sequence1",
+            "nature": "reanalysis",
+            "start": "2026-11-12",
+            "end": "2026-11-18",
+            "value": 5,
+            "unit": "jours"
+          },
+          "provenance": [
+            "era5land-national-20260919-20261018-v1/pra-native-1/60c5e9d0e06c0bc56f64a5680c8eed7120fc85aca19a69180754c53d0591f710",
+            "era5land-national-20260919-20261018-v1/pra-native-1/35a322bea0457525db8822e894bca3a699c185443c06ef01be7171d03bd84cd5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/cfa095dfb334138fae7bada1543e33c0d1929a05602524dbe66a85e49b7649da",
+            "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+            "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+            "rpg-2025",
+            "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+            "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+          ],
+          "data_freshness": [
+            "source 2026-11-12; calculated 2026-11-19T03:19:07.546966+00:00",
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+            "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+            "2025"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "exploratory",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "coastal_representativeness_not_guaranteed",
+            "historical_rpg_declaration",
+            "field_conditions_unverified"
+          ]
+        },
+        "region": "Auvergne-Rhône-Alpes",
+        "association": "cereal-wet-sowing",
+        "engine_version": "agronomic-situations-1.0.0",
+        "weather_source_version": "32df64602096fea9439101c6cd29d4915f6ad362017b8d84616c281cb2f06a32",
+        "weather_version": "agro-analysis-1.0.0",
+        "cycle": null,
+        "spatial_coverage": 1,
+        "threshold": 1
+      },
+      "selection": {
+        "version": "agronomic-selection-1.0.0",
+        "situations": [
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:15163",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-12&end=2026-11-18&pra=pra%3A15163",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "winter-barley",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:15163",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-12&end=2026-11-18&pra=pra%3A15163",
+            "rpgYear": 2025,
+            "cropScope": "group",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Nouvelle-Aquitaine",
+            "pra": "pra:19394",
+            "matchedPra": 100,
+            "weatherEvaluablePra": 103,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-12&end=2026-11-18&pra=pra%3A19394",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          }
+        ],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 1667
+    },
+    {
+      "date": "2026-11-26",
+      "period": {
+        "start": "2026-11-13",
+        "end": "2026-11-19"
+      },
+      "weatherReceipt": {
+        "bytes": 2596033,
+        "gzipBytes": 306337,
+        "sha256": "493af7b1ad06a677a6e78ddd908beb57a9516603b853ef59a2045859afbef788"
+      },
+      "counts": {
+        "conditional": 1250,
+        "no_signal": 0,
+        "presence_unqualified": 40,
+        "weather_unqualified": 136
+      },
+      "calculationMs": 234,
+      "examples": [
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:15163",
+              "label": "BASSIN D AURILLAC - 15"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:15163",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 424.986361492927,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-13",
+              "end": "2026-11-19",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/8a057632a8b39289784670b015ac119cdb975dde1be8d7bfad5d70778555af1c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/6cb82e723aa8b13982b9183562d7faff2274896732871c5af79034b281926302",
+              "era5land-national-20260919-20261018-v1/pra-native-1/b5ad0cadb5ee87599e802cea6821d9122b463691fa56f98b92a77c06a074169b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ec43c39b2f0d3b17607fb88bdd97593480ed2f737e09fe2aeae36d23855d0d10",
+              "era5land-national-20260919-20261018-v1/pra-native-1/78e0f2fdf873cdb005305b4049096c3e62959251e907db624d4df4a8cf16748b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/1e67b26a92ca5b6bfc043671eb86477579816e1a014c6459d8621043b3bc423f",
+              "era5land-national-20260919-20261018-v1/pra-native-1/31aae548fe23b3497984eac71c73a4c598d95e7857226b7a06150baf573c4e7a",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.862781+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.779708+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.642719+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.171506+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.862992+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.431012+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.294705+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "197280307d0c5fd0a29ea8851ddb01fc6a17fef3b123eb38d77704874598347a",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "winter-barley",
+            "territory": {
+              "pra": "pra:15163",
+              "label": "BASSIN D AURILLAC - 15"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:15163",
+                "sourceYear": 2025,
+                "cropScope": "group",
+                "hectares": 74.17250320566984,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-13",
+              "end": "2026-11-19",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/8a057632a8b39289784670b015ac119cdb975dde1be8d7bfad5d70778555af1c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/6cb82e723aa8b13982b9183562d7faff2274896732871c5af79034b281926302",
+              "era5land-national-20260919-20261018-v1/pra-native-1/b5ad0cadb5ee87599e802cea6821d9122b463691fa56f98b92a77c06a074169b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ec43c39b2f0d3b17607fb88bdd97593480ed2f737e09fe2aeae36d23855d0d10",
+              "era5land-national-20260919-20261018-v1/pra-native-1/78e0f2fdf873cdb005305b4049096c3e62959251e907db624d4df4a8cf16748b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/1e67b26a92ca5b6bfc043671eb86477579816e1a014c6459d8621043b3bc423f",
+              "era5land-national-20260919-20261018-v1/pra-native-1/31aae548fe23b3497984eac71c73a4c598d95e7857226b7a06150baf573c4e7a",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.862781+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.779708+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.642719+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.171506+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.862992+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.431012+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.294705+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "197280307d0c5fd0a29ea8851ddb01fc6a17fef3b123eb38d77704874598347a",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:19394",
+              "label": "CAUSSES - 19"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:19394",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 6.0670503742284385,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-13",
+              "end": "2026-11-19",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/882847b18e740250d7bce7afc573d68729ac66199295fbea60a69755ab6d8147",
+              "era5land-national-20260919-20261018-v1/pra-native-1/63708005816283069bbc3553aecad11422d408be2937843f0732166efdc51dae",
+              "era5land-national-20260919-20261018-v1/pra-native-1/986ef0218798c436dbae6186dfd6d246a47918a190bafec10328490582d942d3",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ee4898f14e033b84b32b4574a791258c00d83ec381e4a9c2944cfe9833f69b0b",
+              "era5land-national-20260919-20261018-v1/pra-native-1/70c9cc0fc178da1a5cec6cd402ccf25ced0969f8ef126def50194eab48a6efe6",
+              "era5land-national-20260919-20261018-v1/pra-native-1/ea260bc65fe83b0b292458b91c906a440527cb1b328a18446037c5256afcb44e",
+              "era5land-national-20260919-20261018-v1/pra-native-1/110182961702cd86f947786e5ee861ed72f3db31ad7895a2f7e2c1272033e80f",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-13; calculated 2026-11-20T03:07:56.948885+00:00",
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.918875+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.753576+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.313002+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.997815+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.528539+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.427680+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Nouvelle-Aquitaine",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "197280307d0c5fd0a29ea8851ddb01fc6a17fef3b123eb38d77704874598347a",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        }
+      ],
+      "saone": {
+        "state": "conditional",
+        "brief": {
+          "rule_version": "seasonality-1.2.0",
+          "production": "wheat",
+          "territory": {
+            "pra": "pra:01195",
+            "label": "VALLEE DE LA SAONE - 01"
+          },
+          "evidence": [
+            {
+              "kind": "agricultural_presence",
+              "pra": "pra:01195",
+              "sourceYear": 2025,
+              "cropScope": "species",
+              "hectares": 4162.756504588713,
+              "data_freshness": "2025",
+              "provenance": [
+                "rpg-2025",
+                "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+              ],
+              "quality_flags": [
+                "historical_rpg_declaration"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "context",
+              "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "documented_sensitivity",
+              "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+              "associationId": "cereal-wet-sowing",
+              "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+              "weatherIndicator": "wet_sequence1",
+              "data_freshness": "",
+              "provenance": [
+                "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+              ],
+              "quality_flags": [
+                "field_conditions_unverified"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "current_stage",
+              "reason": "Stade ou pratique contemporaine à vérifier.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "estimate",
+              "reason": "Aucune estimation phénologique admise disponible.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "impact",
+              "reason": "Aucun constat d’impact associé.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            }
+          ],
+          "hazard": {
+            "id": "wet_sequence1",
+            "nature": "reanalysis",
+            "start": "2026-11-13",
+            "end": "2026-11-19",
+            "value": 6,
+            "unit": "jours"
+          },
+          "provenance": [
+            "era5land-national-20260919-20261018-v1/pra-native-1/35a322bea0457525db8822e894bca3a699c185443c06ef01be7171d03bd84cd5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/cfa095dfb334138fae7bada1543e33c0d1929a05602524dbe66a85e49b7649da",
+            "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+            "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+            "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+            "rpg-2025",
+            "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+            "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+          ],
+          "data_freshness": [
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+            "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+            "2025"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "exploratory",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "coastal_representativeness_not_guaranteed",
+            "historical_rpg_declaration",
+            "field_conditions_unverified"
+          ]
+        },
+        "region": "Auvergne-Rhône-Alpes",
+        "association": "cereal-wet-sowing",
+        "engine_version": "agronomic-situations-1.0.0",
+        "weather_source_version": "197280307d0c5fd0a29ea8851ddb01fc6a17fef3b123eb38d77704874598347a",
+        "weather_version": "agro-analysis-1.0.0",
+        "cycle": null,
+        "spatial_coverage": 1,
+        "threshold": 1
+      },
+      "selection": {
+        "version": "agronomic-selection-1.0.0",
+        "situations": [
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:15163",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-13&end=2026-11-19&pra=pra%3A15163",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "winter-barley",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:15163",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-13&end=2026-11-19&pra=pra%3A15163",
+            "rpgYear": 2025,
+            "cropScope": "group",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Nouvelle-Aquitaine",
+            "pra": "pra:19394",
+            "matchedPra": 100,
+            "weatherEvaluablePra": 103,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-13&end=2026-11-19&pra=pra%3A19394",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          }
+        ],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 1667
+    },
+    {
+      "date": "2026-11-27",
+      "period": {
+        "start": "2026-11-14",
+        "end": "2026-11-20"
+      },
+      "weatherReceipt": {
+        "bytes": 2596034,
+        "gzipBytes": 306377,
+        "sha256": "41dd9ea90ad723f9a7028ac96f3b6b9ef712674b11d745948bb24a124aca59b9"
+      },
+      "counts": {
+        "conditional": 1250,
+        "no_signal": 0,
+        "presence_unqualified": 40,
+        "weather_unqualified": 136
+      },
+      "calculationMs": 146,
+      "examples": [
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 4162.756504588713,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-14",
+              "end": "2026-11-20",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/cfa095dfb334138fae7bada1543e33c0d1929a05602524dbe66a85e49b7649da",
+              "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "c55f899c2e900d4432aa9c782967f5d739244f1bc91ef012653963e8396af53f",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "winter-barley",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "group",
+                "hectares": 680.0590877517349,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-14",
+              "end": "2026-11-20",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/cfa095dfb334138fae7bada1543e33c0d1929a05602524dbe66a85e49b7649da",
+              "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "c55f899c2e900d4432aa9c782967f5d739244f1bc91ef012653963e8396af53f",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:16112",
+              "label": "MONTMORELIEN - 16"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:16112",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 10840.616150498689,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-14",
+              "end": "2026-11-20",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/b22ceb74508c3ef5db3da0aa8a8de8eb8909406a9c547ecfa59bc48eec5eca42",
+              "era5land-national-20260919-20261018-v1/pra-native-1/a2a8b7674f62b6eaacd5c27f9ce4aeec1661ba2af91a033724e03f18676e67fe",
+              "era5land-national-20260919-20261018-v1/pra-native-1/c1fc1f1b916afb20c29c6123c181ab456736a3c995ea83831dc4267eaa8b7056",
+              "era5land-national-20260919-20261018-v1/pra-native-1/297d59ae15feb287cc6e70213a301a05f2b59d0ccb5bf764fb65dd58475dfc9a",
+              "era5land-national-20260919-20261018-v1/pra-native-1/4339399f29f33d2a3113b75f110a312d44f23936b915654d1022db0d84431c43",
+              "era5land-national-20260919-20261018-v1/pra-native-1/82304f4a1e92ebbb6c130a87a19d37e54d3db679401c173fcf7b3f979985d3b3",
+              "era5land-national-20260919-20261018-v1/pra-native-1/118d30a8903241bd70d7e290e99789da71f7c1832e8fd6fc99d11dff139f50f1",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-14; calculated 2026-11-21T02:52:13.821502+00:00",
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.679557+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.213950+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.902898+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.459074+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.328712+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:55.171052+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Nouvelle-Aquitaine",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "c55f899c2e900d4432aa9c782967f5d739244f1bc91ef012653963e8396af53f",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        }
+      ],
+      "saone": {
+        "state": "conditional",
+        "brief": {
+          "rule_version": "seasonality-1.2.0",
+          "production": "wheat",
+          "territory": {
+            "pra": "pra:01195",
+            "label": "VALLEE DE LA SAONE - 01"
+          },
+          "evidence": [
+            {
+              "kind": "agricultural_presence",
+              "pra": "pra:01195",
+              "sourceYear": 2025,
+              "cropScope": "species",
+              "hectares": 4162.756504588713,
+              "data_freshness": "2025",
+              "provenance": [
+                "rpg-2025",
+                "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+              ],
+              "quality_flags": [
+                "historical_rpg_declaration"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "context",
+              "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "documented_sensitivity",
+              "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+              "associationId": "cereal-wet-sowing",
+              "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+              "weatherIndicator": "wet_sequence1",
+              "data_freshness": "",
+              "provenance": [
+                "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+              ],
+              "quality_flags": [
+                "field_conditions_unverified"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "current_stage",
+              "reason": "Stade ou pratique contemporaine à vérifier.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "estimate",
+              "reason": "Aucune estimation phénologique admise disponible.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "impact",
+              "reason": "Aucun constat d’impact associé.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            }
+          ],
+          "hazard": {
+            "id": "wet_sequence1",
+            "nature": "reanalysis",
+            "start": "2026-11-14",
+            "end": "2026-11-20",
+            "value": 7,
+            "unit": "jours"
+          },
+          "provenance": [
+            "era5land-national-20260919-20261018-v1/pra-native-1/cfa095dfb334138fae7bada1543e33c0d1929a05602524dbe66a85e49b7649da",
+            "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+            "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+            "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+            "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+            "rpg-2025",
+            "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+            "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+          ],
+          "data_freshness": [
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+            "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+            "2025"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "exploratory",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "coastal_representativeness_not_guaranteed",
+            "historical_rpg_declaration",
+            "field_conditions_unverified"
+          ]
+        },
+        "region": "Auvergne-Rhône-Alpes",
+        "association": "cereal-wet-sowing",
+        "engine_version": "agronomic-situations-1.0.0",
+        "weather_source_version": "c55f899c2e900d4432aa9c782967f5d739244f1bc91ef012653963e8396af53f",
+        "weather_version": "agro-analysis-1.0.0",
+        "cycle": null,
+        "spatial_coverage": 1,
+        "threshold": 1
+      },
+      "selection": {
+        "version": "agronomic-selection-1.0.0",
+        "situations": [
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-14&end=2026-11-20&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "winter-barley",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-14&end=2026-11-20&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "group",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Nouvelle-Aquitaine",
+            "pra": "pra:16112",
+            "matchedPra": 100,
+            "weatherEvaluablePra": 103,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-14&end=2026-11-20&pra=pra%3A16112",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          }
+        ],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 1667
+    },
+    {
+      "date": "2026-11-28",
+      "period": {
+        "start": "2026-11-15",
+        "end": "2026-11-21"
+      },
+      "weatherReceipt": {
+        "bytes": 2596033,
+        "gzipBytes": 306458,
+        "sha256": "3ad3f84e3e9f4ab38980ad08b8708f05ac3953ec19fd383db6949eca50a4eca7"
+      },
+      "counts": {
+        "conditional": 1250,
+        "no_signal": 0,
+        "presence_unqualified": 40,
+        "weather_unqualified": 136
+      },
+      "calculationMs": 117,
+      "examples": [
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 4162.756504588713,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-15",
+              "end": "2026-11-21",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "winter-barley",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "group",
+                "hectares": 680.0590877517349,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-15",
+              "end": "2026-11-21",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:16112",
+              "label": "MONTMORELIEN - 16"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:16112",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 10840.616150498689,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-15",
+              "end": "2026-11-21",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/a2a8b7674f62b6eaacd5c27f9ce4aeec1661ba2af91a033724e03f18676e67fe",
+              "era5land-national-20260919-20261018-v1/pra-native-1/c1fc1f1b916afb20c29c6123c181ab456736a3c995ea83831dc4267eaa8b7056",
+              "era5land-national-20260919-20261018-v1/pra-native-1/297d59ae15feb287cc6e70213a301a05f2b59d0ccb5bf764fb65dd58475dfc9a",
+              "era5land-national-20260919-20261018-v1/pra-native-1/4339399f29f33d2a3113b75f110a312d44f23936b915654d1022db0d84431c43",
+              "era5land-national-20260919-20261018-v1/pra-native-1/82304f4a1e92ebbb6c130a87a19d37e54d3db679401c173fcf7b3f979985d3b3",
+              "era5land-national-20260919-20261018-v1/pra-native-1/118d30a8903241bd70d7e290e99789da71f7c1832e8fd6fc99d11dff139f50f1",
+              "era5land-national-20260919-20261018-v1/pra-native-1/11acf9bcbd344bc14a77441b557694ce87995bf5655c10dd3b5cb08b1ee50be2",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-15; calculated 2026-11-22T03:03:26.679557+00:00",
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.213950+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.902898+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.459074+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.328712+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:55.171052+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:28.425359+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Nouvelle-Aquitaine",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        }
+      ],
+      "saone": {
+        "state": "conditional",
+        "brief": {
+          "rule_version": "seasonality-1.2.0",
+          "production": "wheat",
+          "territory": {
+            "pra": "pra:01195",
+            "label": "VALLEE DE LA SAONE - 01"
+          },
+          "evidence": [
+            {
+              "kind": "agricultural_presence",
+              "pra": "pra:01195",
+              "sourceYear": 2025,
+              "cropScope": "species",
+              "hectares": 4162.756504588713,
+              "data_freshness": "2025",
+              "provenance": [
+                "rpg-2025",
+                "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+              ],
+              "quality_flags": [
+                "historical_rpg_declaration"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "context",
+              "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "documented_sensitivity",
+              "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+              "associationId": "cereal-wet-sowing",
+              "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+              "weatherIndicator": "wet_sequence1",
+              "data_freshness": "",
+              "provenance": [
+                "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+              ],
+              "quality_flags": [
+                "field_conditions_unverified"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "current_stage",
+              "reason": "Stade ou pratique contemporaine à vérifier.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "estimate",
+              "reason": "Aucune estimation phénologique admise disponible.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "impact",
+              "reason": "Aucun constat d’impact associé.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            }
+          ],
+          "hazard": {
+            "id": "wet_sequence1",
+            "nature": "reanalysis",
+            "start": "2026-11-15",
+            "end": "2026-11-21",
+            "value": 7,
+            "unit": "jours"
+          },
+          "provenance": [
+            "era5land-national-20260919-20261018-v1/pra-native-1/c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+            "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+            "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+            "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+            "rpg-2025",
+            "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+            "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+          ],
+          "data_freshness": [
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+            "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+            "2025"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "exploratory",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "coastal_representativeness_not_guaranteed",
+            "historical_rpg_declaration",
+            "field_conditions_unverified"
+          ]
+        },
+        "region": "Auvergne-Rhône-Alpes",
+        "association": "cereal-wet-sowing",
+        "engine_version": "agronomic-situations-1.0.0",
+        "weather_source_version": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+        "weather_version": "agro-analysis-1.0.0",
+        "cycle": null,
+        "spatial_coverage": 1,
+        "threshold": 1
+      },
+      "selection": {
+        "version": "agronomic-selection-1.0.0",
+        "situations": [
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-15&end=2026-11-21&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "winter-barley",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-15&end=2026-11-21&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "group",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Nouvelle-Aquitaine",
+            "pra": "pra:16112",
+            "matchedPra": 100,
+            "weatherEvaluablePra": 103,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-15&end=2026-11-21&pra=pra%3A16112",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          }
+        ],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 1667
+    },
+    {
+      "date": "2026-11-29",
+      "period": {
+        "start": "2026-11-16",
+        "end": "2026-11-22"
+      },
+      "weatherReceipt": {
+        "bytes": 2596031,
+        "gzipBytes": 306606,
+        "sha256": "a136782d82578ea1301cb788d72d22e565c5fa71f35adc29b6ec99ca4d5c507e"
+      },
+      "counts": {
+        "conditional": 1250,
+        "no_signal": 0,
+        "presence_unqualified": 40,
+        "weather_unqualified": 136
+      },
+      "calculationMs": 274,
+      "examples": [
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 4162.756504588713,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-16",
+              "end": "2026-11-22",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/bd9ce94e03f09eaee7fb11d73423116639409735993d099a01b31d4551e0852e",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+              "source 2026-11-22; calculated 2026-11-29T03:07:33.794856+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "fa39e01396fe67af902b5504d9aa4ec007bc27ccf850b58039716d9cb122f334",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "winter-barley",
+            "territory": {
+              "pra": "pra:01195",
+              "label": "VALLEE DE LA SAONE - 01"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:01195",
+                "sourceYear": 2025,
+                "cropScope": "group",
+                "hectares": 680.0590877517349,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-16",
+              "end": "2026-11-22",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+              "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+              "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+              "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+              "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+              "era5land-national-20260919-20261018-v1/pra-native-1/bd9ce94e03f09eaee7fb11d73423116639409735993d099a01b31d4551e0852e",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+              "source 2026-11-22; calculated 2026-11-29T03:07:33.794856+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Auvergne-Rhône-Alpes",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "fa39e01396fe67af902b5504d9aa4ec007bc27ccf850b58039716d9cb122f334",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        },
+        {
+          "state": "conditional",
+          "brief": {
+            "rule_version": "seasonality-1.2.0",
+            "production": "wheat",
+            "territory": {
+              "pra": "pra:16112",
+              "label": "MONTMORELIEN - 16"
+            },
+            "evidence": [
+              {
+                "kind": "agricultural_presence",
+                "pra": "pra:16112",
+                "sourceYear": 2025,
+                "cropScope": "species",
+                "hectares": 10840.616150498689,
+                "data_freshness": "2025",
+                "provenance": [
+                  "rpg-2025",
+                  "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+                ],
+                "quality_flags": [
+                  "historical_rpg_declaration"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "context",
+                "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "documented_sensitivity",
+                "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+                "associationId": "cereal-wet-sowing",
+                "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+                "weatherIndicator": "wet_sequence1",
+                "data_freshness": "",
+                "provenance": [
+                  "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+                ],
+                "quality_flags": [
+                  "field_conditions_unverified"
+                ]
+              },
+              {
+                "kind": "abstention",
+                "about": "current_stage",
+                "reason": "Stade ou pratique contemporaine à vérifier.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "estimate",
+                "reason": "Aucune estimation phénologique admise disponible.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              },
+              {
+                "kind": "abstention",
+                "about": "impact",
+                "reason": "Aucun constat d’impact associé.",
+                "data_freshness": "",
+                "provenance": [],
+                "quality_flags": []
+              }
+            ],
+            "hazard": {
+              "id": "wet_sequence1",
+              "nature": "reanalysis",
+              "start": "2026-11-16",
+              "end": "2026-11-22",
+              "value": 7,
+              "unit": "jours"
+            },
+            "provenance": [
+              "era5land-national-20260919-20261018-v1/pra-native-1/c1fc1f1b916afb20c29c6123c181ab456736a3c995ea83831dc4267eaa8b7056",
+              "era5land-national-20260919-20261018-v1/pra-native-1/297d59ae15feb287cc6e70213a301a05f2b59d0ccb5bf764fb65dd58475dfc9a",
+              "era5land-national-20260919-20261018-v1/pra-native-1/4339399f29f33d2a3113b75f110a312d44f23936b915654d1022db0d84431c43",
+              "era5land-national-20260919-20261018-v1/pra-native-1/82304f4a1e92ebbb6c130a87a19d37e54d3db679401c173fcf7b3f979985d3b3",
+              "era5land-national-20260919-20261018-v1/pra-native-1/118d30a8903241bd70d7e290e99789da71f7c1832e8fd6fc99d11dff139f50f1",
+              "era5land-national-20260919-20261018-v1/pra-native-1/11acf9bcbd344bc14a77441b557694ce87995bf5655c10dd3b5cb08b1ee50be2",
+              "era5land-national-20260919-20261018-v1/pra-native-1/a50c202db67e879053d19446da238e231a06e26c46bb9b751fdf1fc1d12ec740",
+              "rpg-2025",
+              "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+              "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+            ],
+            "data_freshness": [
+              "source 2026-11-16; calculated 2026-11-23T03:08:29.213950+00:00",
+              "source 2026-11-17; calculated 2026-11-24T03:06:28.902898+00:00",
+              "source 2026-11-18; calculated 2026-11-25T03:06:32.459074+00:00",
+              "source 2026-11-19; calculated 2026-11-26T02:48:09.328712+00:00",
+              "source 2026-11-20; calculated 2026-11-27T03:16:55.171052+00:00",
+              "source 2026-11-21; calculated 2026-11-28T02:53:28.425359+00:00",
+              "source 2026-11-22; calculated 2026-11-29T03:07:34.326204+00:00",
+              "2025"
+            ],
+            "quality_flags": [
+              "24_hourly_samples_required",
+              "exploratory",
+              "publication_time_unknown",
+              "total_area_not_agricultural_area",
+              "tp_next_day_00_utc_accumulation",
+              "utc_daily_reduction",
+              "coastal_representativeness_not_guaranteed",
+              "historical_rpg_declaration",
+              "field_conditions_unverified"
+            ]
+          },
+          "region": "Nouvelle-Aquitaine",
+          "association": "cereal-wet-sowing",
+          "engine_version": "agronomic-situations-1.0.0",
+          "weather_source_version": "fa39e01396fe67af902b5504d9aa4ec007bc27ccf850b58039716d9cb122f334",
+          "weather_version": "agro-analysis-1.0.0",
+          "cycle": null,
+          "spatial_coverage": 1,
+          "threshold": 1
+        }
+      ],
+      "saone": {
+        "state": "conditional",
+        "brief": {
+          "rule_version": "seasonality-1.2.0",
+          "production": "wheat",
+          "territory": {
+            "pra": "pra:01195",
+            "label": "VALLEE DE LA SAONE - 01"
+          },
+          "evidence": [
+            {
+              "kind": "agricultural_presence",
+              "pra": "pra:01195",
+              "sourceYear": 2025,
+              "cropScope": "species",
+              "hectares": 4162.756504588713,
+              "data_freshness": "2025",
+              "provenance": [
+                "rpg-2025",
+                "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30"
+              ],
+              "quality_flags": [
+                "historical_rpg_declaration"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "context",
+              "reason": "Aucun repère admis applicable à toute la période et à ce territoire.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "documented_sensitivity",
+              "domain": "Céréales d’hiver en sol sujet à l’engorgement. La référence décrit notamment la Bretagne et un essai de blé à Ploërmel.",
+              "associationId": "cereal-wet-sowing",
+              "conditions": "Chantier prévu, texture, drainage et humidité du sol.",
+              "weatherIndicator": "wet_sequence1",
+              "data_freshness": "",
+              "provenance": [
+                "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+              ],
+              "quality_flags": [
+                "field_conditions_unverified"
+              ]
+            },
+            {
+              "kind": "abstention",
+              "about": "current_stage",
+              "reason": "Stade ou pratique contemporaine à vérifier.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "estimate",
+              "reason": "Aucune estimation phénologique admise disponible.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            },
+            {
+              "kind": "abstention",
+              "about": "impact",
+              "reason": "Aucun constat d’impact associé.",
+              "data_freshness": "",
+              "provenance": [],
+              "quality_flags": []
+            }
+          ],
+          "hazard": {
+            "id": "wet_sequence1",
+            "nature": "reanalysis",
+            "start": "2026-11-16",
+            "end": "2026-11-22",
+            "value": 7,
+            "unit": "jours"
+          },
+          "provenance": [
+            "era5land-national-20260919-20261018-v1/pra-native-1/f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+            "era5land-national-20260919-20261018-v1/pra-native-1/3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+            "era5land-national-20260919-20261018-v1/pra-native-1/df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+            "era5land-national-20260919-20261018-v1/pra-native-1/565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+            "era5land-national-20260919-20261018-v1/pra-native-1/7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+            "era5land-national-20260919-20261018-v1/pra-native-1/f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c",
+            "era5land-national-20260919-20261018-v1/pra-native-1/bd9ce94e03f09eaee7fb11d73423116639409735993d099a01b31d4551e0852e",
+            "rpg-2025",
+            "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+            "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau"
+          ],
+          "data_freshness": [
+            "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+            "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00",
+            "source 2026-11-22; calculated 2026-11-29T03:07:33.794856+00:00",
+            "2025"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "exploratory",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "coastal_representativeness_not_guaranteed",
+            "historical_rpg_declaration",
+            "field_conditions_unverified"
+          ]
+        },
+        "region": "Auvergne-Rhône-Alpes",
+        "association": "cereal-wet-sowing",
+        "engine_version": "agronomic-situations-1.0.0",
+        "weather_source_version": "fa39e01396fe67af902b5504d9aa4ec007bc27ccf850b58039716d9cb122f334",
+        "weather_version": "agro-analysis-1.0.0",
+        "cycle": null,
+        "spatial_coverage": 1,
+        "threshold": 1
+      },
+      "selection": {
+        "version": "agronomic-selection-1.0.0",
+        "situations": [
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-16&end=2026-11-22&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "winter-barley",
+            "region": "Auvergne-Rhône-Alpes",
+            "pra": "pra:01195",
+            "matchedPra": 103,
+            "weatherEvaluablePra": 112,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-16&end=2026-11-22&pra=pra%3A01195",
+            "rpgYear": 2025,
+            "cropScope": "group",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          },
+          {
+            "rule": "cereal-wet-sowing",
+            "production": "wheat",
+            "region": "Nouvelle-Aquitaine",
+            "pra": "pra:16112",
+            "matchedPra": 100,
+            "weatherEvaluablePra": 103,
+            "weatherFactId": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-16&end=2026-11-22&pra=pra%3A16112",
+            "rpgYear": 2025,
+            "cropScope": "species",
+            "source": "https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau",
+            "conditions": "Chantier prévu, texture, drainage et humidité du sol."
+          }
+        ],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 1667
+    }
+  ]
+}
