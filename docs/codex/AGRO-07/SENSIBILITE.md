@@ -1,6 +1,6 @@
 # Sensibilités et indicateurs
 
-La matrice est versionnée avec le [contrat](../../../apps/web/features/seasonality/model.ts). Les deux fenêtres A lient une période indicative aux informations météo qui aident à vérifier une situation au champ.
+La matrice est versionnée avec le [contrat](../../../apps/web/features/seasonality/model.ts). La première table conserve les fenêtres initiales d’AGRO-07, qui lient une période indicative aux informations météo qui aident à vérifier une situation au champ.
 
 | Production et période | Aléa, unité et fenêtre | Niveau | Conditions et limites |
 | --- | --- | --- | --- |
@@ -31,4 +31,6 @@ Les lettres des colonnes décrivent la nature de l’information. La classe de r
 | Bovins, ambiance thermique | Nuits avec Tmin > 20 °C | Réponse dépendante du système, de l’humidité, de la ventilation et de l’animal. [Étude THI](https://doi.org/10.3168/jds.2006-513) | Température et humidité synchrones, bâtiment et durée. | Indéterminé | B |
 | Pommier, dormance | Jours sans dégel comme contexte | Besoins variétaux en froid puis chaleur. | Température horaire et méthode. | Indéterminé | C |
 
-Six liens descriptifs sont proposés dans Analyse. Ils renvoient aux indicateurs déjà calculés. Les lignes B restent au stade de préparation et la ligne C attend les entrées de dormance.
+Six liens avaient été proposés en AGRO-07B. La revue AGRO-07C retient cinq candidats conditionnels. La portance des prairies est différée avec la source primaire inaccessible lors de la revue. Le lien chaleur vise le remplissage confirmé. Les observations de floraison et les seuils cités dans les articles restent propres à leurs conditions.
+
+Les cartes déjà disponibles comptent des jours UTC. Les suites humide et sèche sont des longueurs de séquence, avec P ≥ 1 mm/j ou P < 1 mm/j. Le gel compte les jours avec Tmin < 0 °C et la chaleur ceux avec Tmax strictement supérieur au seuil météo choisi. Une valeur territoriale ne suffit pas à établir la température d’un organe, l’humidité du lit de semences ou l’engorgement. Une sensibilité documentée reste conditionnelle à la pratique ou au stade confirmé. L’impact exige un constat spécifique. Le propriétaire décide des associations admises. [Grille AGRO-07C](REVUE-AGRONOMIQUE.md)

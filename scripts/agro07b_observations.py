@@ -90,14 +90,18 @@ def phetec(workbook, key):
         campaign = None
         if sowing:
             campaign = sowing.year + int(crop in {"wheat", "oilseed-rape", "barley"} and sowing.month >= 8)
+        inconsistent = key == "vers" and number == 127
+        limits = "Effectif et protocole de franchissement inconnus. Campagne et semis appariés sous condition."
+        if inconsistent:
+            limits += " BBCH 55 en octobre, sans semis apparié. Ligne exclue des résumés."
         yield dict(
             production=crop, campaign=campaign, date=when.isoformat(),
             stage=f"{row[8]:02d}", scale=row[9], zone=row[1], spatial_support="site et dispositif source",
             kind="relevé de dispositif, agrégation inconnue", sample_size=row[48],
             variety=row[7], sowing_date=sowing.isoformat() if sowing else None,
             device=row[12], treatment=row[13], source=SOURCES[key][2], source_row=f"Données!{number}",
-            license="etalab-2.0", confidence="date et stade consignés",
-            limits="Effectif et protocole de franchissement inconnus. Campagne et semis appariés sous condition.",
+            license="etalab-2.0", confidence="chronologie à vérifier" if inconsistent else "date et stade consignés",
+            limits=limits,
             acquired=ACQUIRED,
         )
 

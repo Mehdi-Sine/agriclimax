@@ -39,3 +39,11 @@ Analyse présente les calendriers habituels, les séries datées et les statisti
 | Exploitation éditoriale | NO-GO pour la mise en service. Le [démonstrateur AGRO-08](DEMONSTRATEUR-AGRO-08.md) prépare une rubrique contextualisée et l’arbitrage humain sur les règles d’abstention. |
 
 La PR #121 reste en brouillon pour revue.
+
+## AGRO-07C · Périmètre soumis à décision
+
+Trois frises sont proposées. Betterave sucrière, arrachage de septembre à décembre dans le domaine des enquêtes ITB. Pomme de terre de conservation, arrachage de septembre à octobre au niveau filière. Vigne d’Occitanie, taille et entretien de décembre à mars, floraison indicative en mai–juin et vendanges d’août à octobre.
+
+Six productions ont un historique proposé séparément. Blé tendre, colza, orge semée à l’automne, maïs de débouché inconnu, tournesol et vigne. Les 365 observations et 19 statistiques annuelles restent au corpus. Les cinq associations proposées sont l’engorgement et le gel pour les céréales, la chaleur au remplissage pour le blé, le contexte sec après semis pour le colza et le gel sur organes verts de la vigne.
+
+L’admission du propriétaire est en attente. Les propositions sont visibles en Preview Vercel et en développement local. Les trois pilotes restent en B et les fenêtres de prairie passent en C. [Tableau de validation](REVUE-AGRONOMIQUE.md) · [Contrat AGRO-08](PHENOLOGIE.md#contrat-agro-08--seasonality-120) · [Recette](VALIDATION.md)

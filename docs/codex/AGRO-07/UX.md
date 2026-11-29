@@ -13,3 +13,10 @@ Une frise multi-production permettrait de comparer des périodes documentées da
 ## Recette AGRO-07B
 
 La rubrique sépare le calendrier habituel, les observations datées et les statistiques historiques de bassin. Les séries se déplient par site ou bassin et affichent campagne, date ou valeur, nombre de relevés, étendue, médiane et source. Le panneau indique l’indisponibilité de l’estimation expérimentale. Les captures locales montrent le blé à 1440 × 1050 et le détail de la vigne à 390 × 844. Vérifications Chromium effectuées sur la route Analyse réelle avec ouverture des séries, contrôle du débordement et interception des appels externes, dont le compteur est resté à zéro. [Ordinateur](evidence/browser/07b-ordinateur.png) · [Mobile](evidence/browser/07b-mobile.png)
+
+## Recette AGRO-07C
+
+La vue de revue s’ouvre au clavier sur le mois courant de la première production avec une frise. Les liens directs conservent production et PRA. Les repères donnent leur domaine à côté du mois courant et sous la frise. La vigne présente deux sections historiques, pour les relevés de site et les composites de bassin. Les approbations sont gérées séparément pour la frise, l’historique et les associations.
+
+- [Ordinateur · Chromium 1440 × 1050](evidence/browser/07c-ordinateur.png)
+- [Mobile · Chromium 390 × 844](evidence/browser/07c-mobile.png)

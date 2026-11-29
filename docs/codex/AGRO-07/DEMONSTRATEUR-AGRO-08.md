@@ -15,3 +15,5 @@ Le rejeu du 25 au 28 montre aussi les variations de couverture, les échéances 
 Dans la vallée de la Saône, sept journées humides se sont succédé du 15 au 21 novembre selon la réanalyse. Là où des semis de blé restent prévus, l’état du sol est à vérifier avant intervention. Dans les Côtes du Bordelais, le minimum prévu le 28 à l’échelle de la petite région agricole est de +1,4 °C. Les températures dans les vignes restent à documenter. Le minimum prévu atteint −3,5 °C dans le Charollais. La conduite des troupeaux, l’état des prairies et les éventuels dégâts restent inconnus.
 
 *Exemple rédigé avec assistance IA à partir des archives du projet. Aucun appel OpenAI payant.*
+
+Les exemples ci-dessus documentent le démonstrateur initial. Avec le contrat AGRO-07C, la PRA conserve le RPG et les faits météo disponibles. Les exemples céréales et prairies requièrent une abstention sur le contexte local de novembre. Le composite bordelais est un historique de bassin. [Contrat stabilisé](PHENOLOGIE.md#contrat-agro-08--seasonality-120)

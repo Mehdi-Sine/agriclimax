@@ -5,7 +5,7 @@ import { useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import type { ProductionSeason } from "./registry";
 
-export function SeasonalityPanel({ options, children }: { options: readonly Pick<ProductionSeason, "id" | "label">[]; children: ReactNode }) {
+export function SeasonalityPanel({ activeId, options, children }: { activeId?: string; options: readonly Pick<ProductionSeason, "id" | "label">[]; children: ReactNode }) {
   const search = useSearchParams();
   const selected = search.get("saison");
   const [open, setOpen] = useState(selected !== null);
@@ -16,7 +16,7 @@ export function SeasonalityPanel({ options, children }: { options: readonly Pick
         {options.map(({ id, label }) => {
           const query = new URLSearchParams(search.toString());
           query.set("saison", id);
-          return <Link key={id} prefetch={false} href={`/analyse?${query}#saisons`} aria-current={id === selected ? "page" : undefined}>{label}</Link>;
+          return <Link key={id} prefetch={false} href={`/analyse?${query}#saisons`} aria-current={id === activeId ? "page" : undefined}>{label}</Link>;
         })}
       </nav>}
       {children}

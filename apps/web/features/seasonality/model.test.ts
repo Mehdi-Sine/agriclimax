@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ANALYSIS_RULES } from "../agroclimatic/analysis-catalogue";
 import rpg from "../../data/agriculture/rpg-manifest.json";
 import { seasonalContext, windows } from "./model";
+import { seasonalPublication } from "./publication";
 import history from "./history.json";
 import { productions, sources } from "./registry";
 
@@ -38,21 +39,23 @@ describe("référentiel saisonnier", () => {
 
   it("traite les bornes des fenêtres et le passage d’année", () => {
     const vine = productions.find(production => production.id === "vine")!;
-    for (const month of [12, 1, 2]) {
-      expect(seasonalContext(vine, month)).toMatchObject({ level: 1, periods: [{ label: "Repos hivernal et taille" }] });
+    for (const month of [12, 1, 2, 3]) {
+      expect(seasonalContext(vine, month)).toMatchObject({
+        level: 1, periods: [{ label: "Taille et entretien hivernal" }],
+      });
     }
-    expect(seasonalContext(vine, 3)).toMatchObject({ level: 1, periods: [{ label: expect.stringMatching(/printemps/) }] });
-    expect(seasonalContext(vine, 5)).toMatchObject({ level: 1, periods: [{ label: expect.stringMatching(/printemps/) }, { label: "Floraison" }] });
-    for (const month of [0, 7, 11, 13, NaN]) expect(seasonalContext(vine, month).level).toBe(4);
+    expect(seasonalContext(vine, 5)).toMatchObject({ level: 1, periods: [{ label: "Floraison" }] });
+    for (const month of [0, 4, 7, 11, 13, NaN]) expect(seasonalContext(vine, month).level).toBe(4);
   });
 
-  it("s’abstient sans calendrier applicable ou avec une fenêtre expérimentale", () => {
-    const beet = productions.find(production => production.id === "sugar-beet")!;
-    const wheat = productions.find(production => production.id === "wheat")!;
-    expect(seasonalContext(beet, 1).level).toBe(4);
-    expect(seasonalContext(beet, 3).level).toBe(1);
-    expect(seasonalContext(wheat, 10).level).toBe(1);
-    expect(seasonalContext(wheat, 11).level).toBe(1);
-    expect(seasonalContext(wheat, 12).level).toBe(4);
+  it("affiche les candidats en revue et attend une admission explicite en public", () => {
+    expect(seasonalPublication(false)).toEqual([]);
+    const candidates = seasonalPublication(true);
+    expect(candidates.filter(item => item.calendar).map(item => item.production.id)).toEqual(["sugar-beet", "potato", "vine"]);
+    expect(candidates.find(item => item.production.id === "winter-barley")).toMatchObject({
+      calendar: false, historical: true,
+    });
+    expect(candidates.some(item => item.production.id === "permanent-grassland")).toBe(false);
+    expect(new Set(candidates.flatMap(item => item.associations.map(rule => rule.id))).size).toBe(5);
   });
 });

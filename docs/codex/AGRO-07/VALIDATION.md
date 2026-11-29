@@ -33,3 +33,10 @@ La suite web a compté 862 tests réussis et 16 ignorés. Les trois tests saison
 - Les tests de saisonnalité couvrent les repères superposés, les seuils de mois, l’abstention, les références aux cartes existantes et les supports des séries. La recette locale de l’interface vérifie les dates du blé par site et la série de bassin de la vigne. [Captures](UX.md)
 - Le script régénère le CSV et le résumé à partir de fichiers à empreintes contrôlées. Les comparaisons sont descriptives et l’[arbitrage agronomique](REVUE-AGRONOMIQUE.md) reste ouvert.
 - La PR #121 est l’unique support de revue. Vérifier ses contrôles Quality, Security audits et Vercel au commit de l’itération. La Preview Vercel est protégée par authentification.
+
+## Recette AGRO-07C
+
+- Le générateur a relu les cinq fichiers à empreintes identiques, retrouvé 365 relevés et 19 valeurs de bassin, et reproduit le résumé historique. La paire de Bergheim et la ligne de Versailles restent exclues des résumés.
+- Build de production et 863 tests web réussis, 16 ignorés. La recette Chromium locale couvre clavier, navigation et rechargement, mois courant, douze colonnes, domaine, historiques hors calendrier, lien météo et lien RPG avec conservation de la PRA, abstention et absence de débordement. Une seconde instance avec `VERCEL_ENV=production` vérifie l’absence d’affichage des candidats sans admission. [Captures](UX.md#recette-agro-07c)
+- Le panneau est alimenté par des fichiers versionnés. Les consultations des cartes et des sources empruntent les parcours existants. La recette n’a observé aucune requête externe du navigateur. Le panneau ne déclenche ni appel OpenAI, ni écriture distante, ni lecture Supabase supplémentaire.
+- Les résultats Quality, Security audits et Vercel du commit livré sont à consulter sur la PR #121. L’URL de Preview redirige vers l’authentification Vercel en accès anonyme.
