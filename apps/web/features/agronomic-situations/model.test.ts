@@ -1,0 +1,106 @@
+import { describe, expect, it, vi } from "vitest";
+import type { AgriculturalDataset } from "../agriculture/model";
+import type { AgroResult } from "../agroclimatic/calculate";
+import { qualifyCoverage } from "../climate-quality/policy";
+import { calendarDays } from "../national/daily-availability";
+import { editorialSelection } from "./editorial";
+import { civilMonth, evaluateSituation, plansFor, regionalGroups, resolveCalendar } from "./model";
+
+const pra = { pra: "pra:01195", label: "Vallée de la Saône", region: "Auvergne-Rhône-Alpes" };
+const plan = plansFor("wet_sequence1")[0];
+const period = { indicator: "wet_sequence1", nature: "reanalysis", start: "2026-11-15",
+  end: "2026-11-15", cycle: null, version: "synthetic" } as const;
+const complete = qualifyCoverage(1, "sequence", {
+  fraction: 1, support_id: "fixture", mask: "native_valid_cells", represented_area_m2: null,
+  available_days: 1, expected_days: 1, continuous: true, homogeneous: true,
+  method: "pra-native-1", estimate_certificate: null, reference_compatible: false,
+});
+const weather: AgroResult = {
+  quality: complete, territoryId: pra.pra, value: 1, normal: null, anomaly: null, status: "available", reason: null,
+  unit: "jours", observedDays: 1, expectedDays: 1, coverage: 1, rule_version: "synthetic",
+  parameters: { threshold: 1 }, data_freshness: ["2026-11-15"], provenance: ["synthetic"], quality_flags: [],
+  scientific_status: "exploratory", episodes: 1, longest: 1, signals: [], series: [],
+};
+const dataset: AgriculturalDataset = {
+  indicator: { id: "rpg-group-1-surf-pra", production: "rpg-group-1", label: "Blé tendre", variable: "SURF",
+    variable_label: "Surface", unit: "ha", scale: "pra", years: [2025, 2027], source_id: "rpg-2025",
+    sha256: "fixture", unit_note: "Déclarations" },
+  rows: [{ code: "01195", name: "Vallée de la Saône", values: [421, 2000], statuses: ["available", "available"],
+    quality_code: "fixture", source_anomalies: {} }],
+};
+const evaluate = (row?: AgroResult, source = dataset) => evaluateSituation(plan, pra, period, row, source, source.rows[0]);
+
+describe("rapprochement agronomique hors ligne", () => {
+  it("reste conditionnel même avec un signal et une déclaration agricole documentée", () => {
+    const row = evaluate(weather);
+    expect(row.state).toBe("conditional");
+    expect(row.brief.evidence).toEqual(expect.arrayContaining([
+      expect.objectContaining({ kind: "agricultural_presence", sourceYear: 2025, hectares: 421 }),
+      expect.objectContaining({ kind: "abstention", about: "current_stage" }),
+      expect.objectContaining({ kind: "abstention", about: "impact" }),
+    ]));
+    expect(row.brief.evidence.some(item => ["current_observation", "estimate", "observed_impact"].includes(item.kind))).toBe(false);
+  });
+
+  it("distingue support incomplet, absence de signal et présence insuffisante", () => {
+    expect(evaluate().state).toBe("weather_unqualified");
+    expect(evaluate({ ...weather, quality: { ...complete, scope: "observed_area" } }).state).toBe("weather_unqualified");
+    expect(evaluate({ ...weather, territoryId: "pra:33128" }).state).toBe("weather_unqualified");
+    expect(evaluate({ ...weather, parameters: { threshold: 2 } }).state).toBe("weather_unqualified");
+    expect(evaluate({ ...weather, value: 0 }).state).toBe("no_signal");
+    expect(evaluate(weather, { ...dataset, rows: [] }).state).toBe("presence_unqualified");
+    expect(evaluate(weather, { ...dataset, rows: [{ ...dataset.rows[0], code: "33128" }] }).state).toBe("presence_unqualified");
+    expect(evaluateSituation(plan, pra, { ...period, nature: "forecast" }, weather, dataset, dataset.rows[0]).state).toBe("weather_unqualified");
+    for (const candidate of ["ice_days", "warm_nights20"]) expect(plansFor(candidate)).toEqual([]);
+    expect(plansFor("wet_sequence1").map(item => item.window.id)).toEqual(["cereal-wet-sowing", "cereal-wet-sowing"]);
+  });
+
+  it("traverse les 1 461 dates de recette sans I/O ni modèle phénologique", () => {
+    const fetch = vi.spyOn(globalThis, "fetch").mockRejectedValue(Error("réseau hors service"));
+    try {
+      let days = 0;
+      for (const year of [2026, 2027, 2028, 2030]) {
+        const dates = calendarDays(year + "-01-01", year + "-12-31");
+        expect(dates).toHaveLength(year === 2028 ? 366 : 365);
+        for (const day of dates) {
+          const window = { ...period, start: day, end: day };
+          const contexts = resolveCalendar("vine", day, "Occitanie");
+          for (const region of ["Corse", "Bretagne", "Auvergne-Rhône-Alpes"]) {
+            expect(resolveCalendar("vine", day, region)).toEqual([]);
+          }
+          const month = civilMonth(day)!;
+          expect(contexts.length).toBe([1, 2, 3, 5, 6, 8, 9, 10, 12].includes(month) ? 1 : 0);
+          const scenario = (month - 1) % 4;
+          const row = evaluateSituation(plan, pra, window, scenario === 0 ? undefined :
+            { ...weather, value: scenario === 1 ? 0 : 1 }, dataset, scenario === 2 ? undefined : dataset.rows[0]);
+          expect(row.state).toBe(["weather_unqualified", "no_signal", "presence_unqualified", "conditional"][scenario]);
+          expect(JSON.stringify(row)).toBe(JSON.stringify(evaluateSituation(plan, pra, window, scenario === 0 ? undefined :
+            { ...weather, value: scenario === 1 ? 0 : 1 }, dataset, scenario === 2 ? undefined : dataset.rows[0])));
+          days++;
+        }
+      }
+      expect(days).toBe(1461);
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      fetch.mockRestore();
+    }
+  });
+
+  it("respecte le domaine de filière et le 29 février", () => {
+    expect(civilMonth("2027-02-29")).toBeNull();
+    expect(resolveCalendar("vine", "2028-02-29", "Occitanie")[0]?.label).toContain("Taille");
+    expect(resolveCalendar("sugar-beet", "2026-10-19", "Occitanie")).toEqual([]);
+    expect(resolveCalendar("sugar-beet", "2026-10-19", "Occitanie", "itb-survey-basin")).toHaveLength(1);
+    expect(resolveCalendar("potato", "2026-10-19", "Corse", "storage-potato")).toHaveLength(1);
+  });
+
+  it("groupe sur des supports comparables et borne la synthèse", () => {
+    const row = evaluate(weather);
+    expect(regionalGroups([row, evaluate({ ...weather, value: 0 })])[0].evaluable).toBe(1);
+    expect(editorialSelection([row], () => undefined).situations).toHaveLength(0);
+    expect(editorialSelection([row], () => "a".repeat(5000)).situations).toHaveLength(0);
+    expect(editorialSelection([row], () => "weather-fact-1").situations[0]).toMatchObject({
+      weatherFactId: "weather-fact-1", matchedPra: 1, rpgYear: 2025,
+    });
+  });
+});
