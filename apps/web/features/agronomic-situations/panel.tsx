@@ -68,11 +68,18 @@ function TerritorialResults({ plan, payload, collection, select }: {
       {" "}{count("no_signal")} sans signal météo selon le seuil choisi.
       {" "}{count("presence_unqualified")} avec signal et présence agricole insuffisamment documentée.
       {" "}{count("weather_unqualified")} avec météo insuffisamment qualifiée pour cette règle.</p>
-    {groups.map(group => <details key={group.key}>
-      <summary>{group.region} · {group.situations.length}/{group.evaluable} PRA avec rapprochement parmi les PRA évaluables côté météo</summary>
-      <RegionDetails situations={group.situations} plan={plan} select={select} />
-    </details>)}
+    {groups.map(group => <Region key={group.key} group={group} plan={plan} select={select} />)}
   </>;
+}
+
+function Region({ group, plan, select }: {
+  group: ReturnType<typeof regionalGroups>[number]; plan: Plan; select: (pra: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  return <details onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>{group.region} · {group.situations.length}/{group.evaluable} PRA avec rapprochement parmi les PRA évaluables côté météo</summary>
+    {open && <RegionDetails situations={group.situations} plan={plan} select={select} />}
+  </details>;
 }
 
 function RegionDetails({ situations, plan, select }: {

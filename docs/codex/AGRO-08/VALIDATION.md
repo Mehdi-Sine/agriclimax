@@ -6,7 +6,7 @@
 | Cas d’abstention | Signal absent, météo manquante, support partiel, mauvais seuil, PRA incohérente, millésime et domaine incompatibles, cycle absent, contexte documentaire indisponible, estimations candidates. |
 | Réel, éditions du 25 au 29 novembre | Fenêtres UTC de sept jours sur la réanalyse, 713 PRA × 2 productions. Par édition, 1 250 conditionnelles, 136 météo insuffisante, 40 présence insuffisante, 0 sans signal. Abstention au rapprochement 12,34 %. |
 | Stade et impact | 100 % des cas du rejeu restent sans stade contemporain ni constat d’impact. |
-| Autres saisons | Les appels historiques d’avril et de juillet ont renvoyé HTTP 400. Couverture calendaire démontrée par cas synthétiques, avec priorité à une recette réelle printemps et été. |
+| Autres saisons | Les appels historiques d’avril et de juillet ont renvoyé HTTP 400. Couverture calendaire, gel, chaleur et séquence sèche testés par cas synthétiques, avec priorité à une recette réelle printemps et été. |
 
 `pnpm test` a passé 868 tests et en a ignoré 16 selon les conditions du dépôt. Contrôles locaux supplémentaires exécutés avec `pnpm lint`, `pnpm typecheck`, `pnpm build`, `python scripts/check_contracts.py`, `python scripts/quality/security.py` et `python scripts/quality/check_automation.py`.
 

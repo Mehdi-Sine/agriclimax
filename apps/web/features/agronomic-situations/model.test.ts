@@ -94,6 +94,26 @@ describe("rapprochement agronomique hors ligne", () => {
     expect(resolveCalendar("potato", "2026-10-19", "Corse", "storage-potato")).toHaveLength(1);
   });
 
+  it.each([
+    ["frost", "vine-frost-budburst", "2026-04-08", 0, "Corse"],
+    ["field_frost", "cereal-frost", "2026-01-18", 0, "Auvergne-Rhône-Alpes"],
+    ["hot", "wheat-hot-grainfill", "2026-07-18", 30, "Bretagne"],
+    ["field_dry_sequence", "rape-dry-establishment", "2026-09-06", 1, "Occitanie"],
+  ] as const)("isole la sensibilité et l’aléa de %s dans un cas synthétique", (indicator, association, day, threshold, region) => {
+    const selected = plansFor(indicator)[0];
+    const source = { ...dataset, indicator: {
+      ...dataset.indicator, id: selected.presence.indicator + "-surf-pra", production: selected.presence.indicator,
+    } };
+    const result = evaluateSituation(selected, { ...pra, region },
+      { ...period, indicator, start: day, end: day },
+      { ...weather, parameters: { threshold } }, source, source.rows[0]);
+    expect(result.state).toBe("conditional");
+    expect(result.brief.evidence).toContainEqual(expect.objectContaining({
+      kind: "documented_sensitivity", associationId: association, weatherIndicator: indicator,
+    }));
+    expect(result.brief.evidence).toContainEqual(expect.objectContaining({ kind: "abstention", about: "impact" }));
+  });
+
   it("groupe sur des supports comparables et borne la synthèse", () => {
     const row = evaluate(weather);
     expect(regionalGroups([row, evaluate({ ...weather, value: 0 })])[0].evaluable).toBe(1);
