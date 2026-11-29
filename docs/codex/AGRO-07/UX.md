@@ -20,3 +20,10 @@ La vue de revue s’ouvre au clavier sur le mois courant de la première product
 
 - [Ordinateur · Chromium 1440 × 1050](evidence/browser/07c-ordinateur.png)
 - [Mobile · Chromium 390 × 844](evidence/browser/07c-mobile.png)
+
+## Recette de l’admission
+
+Captures du panneau servi en mode production après inscription de la décision du propriétaire. La frise de la vigne conserve le domaine d’Occitanie et les relevés restent regroupés sous les historiques de site. Le parcours et les liens ont été vérifiés aux deux tailles.
+
+- [Ordinateur · 1440 × 1050](evidence/browser/admission-ordinateur.png)
+- [Mobile · 390 × 844](evidence/browser/admission-mobile.png)

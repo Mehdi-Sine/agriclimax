@@ -48,14 +48,19 @@ describe("référentiel saisonnier", () => {
     for (const month of [0, 4, 7, 11, 13, NaN]) expect(seasonalContext(vine, month).level).toBe(4);
   });
 
-  it("affiche les candidats en revue et attend une admission explicite en public", () => {
-    expect(seasonalPublication(false)).toEqual([]);
-    const candidates = seasonalPublication(true);
-    expect(candidates.filter(item => item.calendar).map(item => item.production.id)).toEqual(["sugar-beet", "potato", "vine"]);
-    expect(candidates.find(item => item.production.id === "winter-barley")).toMatchObject({
-      calendar: false, historical: true,
-    });
-    expect(candidates.some(item => item.production.id === "permanent-grassland")).toBe(false);
-    expect(new Set(candidates.flatMap(item => item.associations.map(rule => rule.id))).size).toBe(5);
+  it("limite l’affichage public aux identifiants admis par le propriétaire", () => {
+    const admitted = seasonalPublication(false);
+    expect(admitted.filter(item => item.calendar).map(item => item.production.id).sort()).toEqual([
+      "potato", "sugar-beet", "vine",
+    ]);
+    expect(admitted.filter(item => item.historical).map(item => item.production.id).sort()).toEqual([
+      "grain-maize", "oilseed-rape", "sunflower", "vine", "wheat", "winter-barley",
+    ]);
+    expect([...new Set(admitted.flatMap(item => item.associations.map(rule => rule.id)))].sort()).toEqual([
+      "cereal-frost", "cereal-wet-sowing", "rape-dry-establishment", "vine-frost-budburst", "wheat-hot-grainfill",
+    ]);
+    expect(admitted.map(item => item.production.id).sort()).toEqual([
+      "grain-maize", "oilseed-rape", "potato", "sugar-beet", "sunflower", "vine", "wheat", "winter-barley",
+    ]);
   });
 });

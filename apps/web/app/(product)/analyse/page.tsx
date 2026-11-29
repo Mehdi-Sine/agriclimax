@@ -22,7 +22,6 @@ export default async function Page({
     activeId={selected?.production.id}
     options={options.map(({ production: { id, label } }) => ({ id, label }))}
   >
-    {review && <p>Proposition à valider par le propriétaire.</p>}
     {selected
       ? <SeasonDetail publication={selected} month={month} />
       : <p>Calendrier indisponible pour cette production.</p>}

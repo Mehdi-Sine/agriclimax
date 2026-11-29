@@ -3,13 +3,17 @@ import { windows } from "./model";
 
 const historicalCandidates = new Set(["wheat", "oilseed-rape", "winter-barley", "grain-maize", "sunflower", "vine"]);
 
-/**
- * Entries require an explicit owner decision before public display.
- * Record the decision reference and date here with each admitted ID.
- */
-const admittedCalendars = new Set<string>();
-const admittedHistory = new Set<string>();
-const admittedAssociations = new Set<string>();
+// Admission du propriétaire, 29 novembre 2026.
+// Portée, provenance et limites : docs/codex/AGRO-07/DECISION-PROPRIETAIRE.md
+const admittedCalendars = new Set(["sugar-beet", "potato", "vine"]);
+const admittedHistory = new Set(["wheat", "oilseed-rape", "winter-barley", "grain-maize", "sunflower", "vine"]);
+const admittedAssociations = new Set([
+  "cereal-wet-sowing",
+  "cereal-frost",
+  "wheat-hot-grainfill",
+  "rape-dry-establishment",
+  "vine-frost-budburst",
+]);
 
 export function seasonalPublication(review: boolean) {
   return productions.map(production => ({
