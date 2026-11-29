@@ -6,6 +6,7 @@ import {SemanticLegend} from '../cartography/legend';
 
 import { useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { AgronomicSituations } from "../agronomic-situations/panel";
 import { ComplementNotice } from "./complement";
 import { supportPolicy } from "./observed-support";
 import { FIELD_PRODUCTIONS, type Production } from "./catalogue";
@@ -29,6 +30,7 @@ export function useAgroclimatic(
   active: boolean,
   collection: PraCollection | null,
   availability: NationalAvailability | null,
+  situationsPublished = false,
 ) {
   const search = useSearchParams(),
     pathname = usePathname();
@@ -655,6 +657,9 @@ export function useAgroclimatic(
   );
   const exportQuery = new URLSearchParams({ indicator: rule.id, start, end, summary: "1", compare: "previous" });
   const summary = (
+    <>
+    {situationsPublished && resource.data && collection && <AgronomicSituations
+      payload={resource.data} collection={collection} select={id => change({ pra: id })} /> }
     <section
       className="unified-method"
       aria-label="Synthèse nationale agroclimatique"
@@ -710,6 +715,7 @@ export function useAgroclimatic(
         ))}
       </details></>}
     </section>
+    </>
   );
   const coverageEnabled = mode === 'history' ? HISTORICAL_COVERAGE : EXHAUSTIVE_COVERAGE;
   return {

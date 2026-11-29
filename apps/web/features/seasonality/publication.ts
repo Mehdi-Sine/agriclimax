@@ -15,6 +15,16 @@ const admittedAssociations = new Set([
   "vine-frost-budburst",
 ]);
 
+// AGRO-08B. Admission documentaire uniquement, sans activation de méthode.
+export const fao56Documentary = [
+  "wheat", "winter-barley", "spring-barley", "grain-maize", "oilseed-rape",
+  "sunflower", "sugar-beet", "potato", "pea", "soy", "vine", "apple",
+  "cherry", "pear", "apricot", "peach", "olive", "alfalfa",
+] as const;
+
+// La publication descriptive utilise exclusivement seasonalPublication(false).
+export const agronomicSituationsPublished = true;
+
 export function seasonalPublication(review: boolean) {
   return productions.map(production => ({
     production,

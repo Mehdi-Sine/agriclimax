@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "situations", "limits"],
+  "properties": {
+    "version": { "const": "agronomic-selection-1.0.0" },
+    "limits": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string", "minLength": 1 } },
+    "situations": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "production", "region", "pra", "matchedPra", "weatherEvaluablePra", "weatherFactId", "rpgYear", "cropScope", "source", "conditions"],
+        "properties": {
+          "rule": {
+            "enum": ["cereal-wet-sowing", "cereal-frost", "wheat-hot-grainfill", "rape-dry-establishment", "vine-frost-budburst"]
+          },
+          "production": { "type": "string", "minLength": 1 },
+          "region": { "type": "string", "minLength": 1 },
+          "pra": { "type": "string", "pattern": "^pra:[0-9A-Z]{5}$" },
+          "matchedPra": { "type": "integer", "minimum": 1, "maximum": 713 },
+          "weatherEvaluablePra": { "type": "integer", "minimum": 1, "maximum": 713 },
+          "weatherFactId": { "type": "string", "minLength": 1 },
+          "rpgYear": { "type": "integer", "minimum": 1900, "maximum": 9999 },
+          "cropScope": { "enum": ["species", "group"] },
+          "source": { "type": "string", "format": "uri" },
+          "conditions": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -27,10 +27,10 @@ function valueLabel(value: number | null | undefined): string { return value == 
 const TITLES={climat:'Climat des territoires agricoles',productions:'Les productions, dans leur territoire',analyse:'Comprendre les aléas agroclimatiques'};
 const DESCRIPTIONS={climat:'Explorer les valeurs ERA5-Land, leurs normales et leurs écarts à l’échelle des PRA.',productions:'Surfaces, rendements et volumes : une lecture agricole à la maille de la source.',analyse:'Des indicateurs climatiques descriptifs pour le blé tendre, sans score d’impact implicite.'};
 const STATUS={available:'Disponible',partial:'Partiel',unavailable:'Indisponible',not_applicable:'Non applicable',source_error:'Erreur source'};
-export function UnifiedWorkspace({ children }: { children?: ReactNode }) {
-  return <HistoricalWorkspace>{children}</HistoricalWorkspace>;
+export function UnifiedWorkspace({ children, situationsPublished = false }: { children?: ReactNode; situationsPublished?: boolean }) {
+  return <HistoricalWorkspace situationsPublished={situationsPublished}>{children}</HistoricalWorkspace>;
 }
-function HistoricalWorkspace({ children }: { children?: ReactNode }) {
+function HistoricalWorkspace({ children, situationsPublished = false }: { children?: ReactNode; situationsPublished?: boolean }) {
   const pathname=usePathname(),search=useSearchParams();
   const geometry=useResource<PraCollection>(`/maps/pra-national.geojson?reference=${NATIONAL.reference}`,true);
   const collection=geometry.data?.type==='FeatureCollection'&&geometry.data.features.length===713?geometry.data:null;
@@ -41,7 +41,7 @@ function HistoricalWorkspace({ children }: { children?: ReactNode }) {
   const availability=useResource<NationalAvailability>('/api/national?action=availability');
   const availableDays=availability.data?.days??DAYS;
   const latest=availability.data?.latest??NATIONAL.end;
-  const agro=useAgroclimatic(space==='analyse',collection,availability.data);
+  const agro=useAgroclimatic(space==='analyse',collection,availability.data,situationsPublished);
   const analysis=space==='analyse';
   const coverageEnabled=analysis?agro.coverageEnabled:weather?EXHAUSTIVE_COVERAGE:HISTORICAL_COVERAGE;
   const gap=temporalGap(latest,operational.catalogue?.all_dates??[]);

@@ -1,0 +1,1228 @@
+{
+  "reports": [
+    {
+      "date": "2026-11-25",
+      "headline": {
+        "text": "Le point agroclimatique : des faits à mettre en perspective",
+        "evidence_ids": [],
+        "seasonal_ids": [],
+        "kind": "limitation"
+      },
+      "briefingFacts": [
+        {
+          "id": "fact-f61c2f729b2cfee7d3aa099d",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-5a37d7baf05c41ba882855de",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-8baafec100ad37b2834f3745",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-c176b0738c2a873d98b976de",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-0480743ad907834f08c9d459",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-fe15948b11bb518b9b7796d9",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-4cecb6420977dac76855f96b",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-2ed0e23d2c8562d53db2887a",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-a48f219170431a3fb1b4bdb3",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-94912be9d30b80479c2fb1a7",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "mm"
+        },
+        {
+          "id": "fact-c8aae3063d3eee4d0827bc48",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-bd433c46bf2c3d56db6edf05",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "unit": "°C"
+        }
+      ],
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-12&end=2026-11-18&threshold=1&pra=pra%3A01195",
+      "indicator": "wet_sequence1",
+      "start": "2026-11-12",
+      "end": "2026-11-18",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "32df64602096fea9439101c6cd29d4915f6ad362017b8d84616c281cb2f06a32",
+      "histogram": {
+        "1": 2,
+        "2": 71,
+        "3": 12,
+        "4": 225,
+        "5": 261,
+        "7": 74,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "3a69f7b687bd135270e8ce42a473fe5a410ceebea55a3e33b59b41f95cf3b56c",
+      "evidence": {
+        "pra": "pra:01195",
+        "value": 5,
+        "daily": [
+          [
+            "2026-11-12",
+            22.471706
+          ],
+          [
+            "2026-11-13",
+            0.16845427
+          ],
+          [
+            "2026-11-14",
+            1.68574
+          ],
+          [
+            "2026-11-15",
+            4.0482645
+          ],
+          [
+            "2026-11-16",
+            6.797368
+          ],
+          [
+            "2026-11-17",
+            9.800092
+          ],
+          [
+            "2026-11-18",
+            10.377877
+          ]
+        ]
+      },
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 628,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 17,
+            "weather_unqualified": 68
+          },
+          "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 622,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 23,
+            "weather_unqualified": 68
+          },
+          "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+        }
+      ],
+      "selection": {
+        "version": "agronomic-selection-2.0.0",
+        "situations": [],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 246,
+      "exclusion": "Aucun fait compatible indexé à la PRA pour wet_sequence1 dans le briefing publié."
+    },
+    {
+      "date": "2026-11-26",
+      "headline": {
+        "text": "Le point agroclimatique : des faits à mettre en perspective",
+        "evidence_ids": [],
+        "seasonal_ids": [],
+        "kind": "limitation"
+      },
+      "briefingFacts": [
+        {
+          "id": "fact-66ed8caed744167d1fcfa9cc",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-3f865aba5b3390c05d3a025f",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-3f5958a7b0889e2209e90c27",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-604b6455c59d6cf8c50a4035",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-41eda83ce8dac0cf4ad880df",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-2d0dbe1c092346784d810cb0",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-41e78ca27d241d3859b02a25",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-78564ed512ef05070d8fdd32",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-ce4af0da5bf5ce2260a63814",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-6c972071895269c967aaf965",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-6b6f50d2ddcf040cb31ed762",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-9def5aaa77559dbd3715d855",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "mm"
+        }
+      ],
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-13&end=2026-11-19&threshold=1&pra=pra%3A01195",
+      "indicator": "wet_sequence1",
+      "start": "2026-11-13",
+      "end": "2026-11-19",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "197280307d0c5fd0a29ea8851ddb01fc6a17fef3b123eb38d77704874598347a",
+      "histogram": {
+        "1": 1,
+        "2": 14,
+        "3": 102,
+        "4": 34,
+        "5": 162,
+        "6": 258,
+        "7": 74,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "012ee035181cfd54b4fe8d452587d9156e5b0311e48a7d4522138b4e3ce38cb8",
+      "evidence": {
+        "pra": "pra:01195",
+        "value": 6,
+        "daily": [
+          [
+            "2026-11-13",
+            0.16845427
+          ],
+          [
+            "2026-11-14",
+            1.68574
+          ],
+          [
+            "2026-11-15",
+            4.0482645
+          ],
+          [
+            "2026-11-16",
+            6.797368
+          ],
+          [
+            "2026-11-17",
+            9.800092
+          ],
+          [
+            "2026-11-18",
+            10.377877
+          ],
+          [
+            "2026-11-19",
+            10.663668
+          ]
+        ]
+      },
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 628,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 17,
+            "weather_unqualified": 68
+          },
+          "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 622,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 23,
+            "weather_unqualified": 68
+          },
+          "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+        }
+      ],
+      "selection": {
+        "version": "agronomic-selection-2.0.0",
+        "situations": [],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 246,
+      "exclusion": "Aucun fait compatible indexé à la PRA pour wet_sequence1 dans le briefing publié."
+    },
+    {
+      "date": "2026-11-27",
+      "headline": {
+        "text": "Les modèles prévoient du gel dans une grande partie d’Auvergne-Rhône-Alpes",
+        "evidence_ids": [
+          "fact-3f5958a7b0889e2209e90c27"
+        ],
+        "seasonal_ids": [],
+        "kind": "fact"
+      },
+      "briefingFacts": [
+        {
+          "id": "fact-66ed8caed744167d1fcfa9cc",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-3f865aba5b3390c05d3a025f",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-3f5958a7b0889e2209e90c27",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-604b6455c59d6cf8c50a4035",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-41eda83ce8dac0cf4ad880df",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-bf35cabd3de817aae07cc689",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-41e78ca27d241d3859b02a25",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-80782e59c55c343db626bbb8",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-78564ed512ef05070d8fdd32",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-6c972071895269c967aaf965",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-6b6f50d2ddcf040cb31ed762",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-9def5aaa77559dbd3715d855",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "unit": "mm"
+        }
+      ],
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-14&end=2026-11-20&threshold=1&pra=pra%3A01195",
+      "indicator": "wet_sequence1",
+      "start": "2026-11-14",
+      "end": "2026-11-20",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "c55f899c2e900d4432aa9c782967f5d739244f1bc91ef012653963e8396af53f",
+      "histogram": {
+        "1": 1,
+        "2": 16,
+        "3": 44,
+        "4": 85,
+        "5": 13,
+        "6": 187,
+        "7": 299,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "30f32c106215851ce9ae6cf4ee9ccf96fbdbcb949cbfd42109db06735ea8eb7c",
+      "evidence": {
+        "pra": "pra:01195",
+        "value": 7,
+        "daily": [
+          [
+            "2026-11-14",
+            1.68574
+          ],
+          [
+            "2026-11-15",
+            4.0482645
+          ],
+          [
+            "2026-11-16",
+            6.797368
+          ],
+          [
+            "2026-11-17",
+            9.800092
+          ],
+          [
+            "2026-11-18",
+            10.377877
+          ],
+          [
+            "2026-11-19",
+            10.663668
+          ],
+          [
+            "2026-11-20",
+            4.934149
+          ]
+        ]
+      },
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 628,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 17,
+            "weather_unqualified": 68
+          },
+          "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 622,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 23,
+            "weather_unqualified": 68
+          },
+          "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+        }
+      ],
+      "selection": {
+        "version": "agronomic-selection-2.0.0",
+        "situations": [],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 246,
+      "exclusion": "Aucun fait compatible indexé à la PRA pour wet_sequence1 dans le briefing publié."
+    },
+    {
+      "date": "2026-11-28",
+      "headline": {
+        "text": "Du gel prévu en Auvergne-Rhône-Alpes, avec des contrastes entre régions",
+        "evidence_ids": [
+          "fact-03bc3301c8255c3f036de404",
+          "fact-b2cc80158af4aabb84c18eea",
+          "fact-3706e22cb339b732f07ae3e0"
+        ],
+        "seasonal_ids": [],
+        "kind": "fact"
+      },
+      "briefingFacts": [
+        {
+          "id": "fact-03bc3301c8255c3f036de404",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-b2cc80158af4aabb84c18eea",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-31f3396267d44304e7fb6ccb",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-82abde721d78c8ea99c40c13",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-3706e22cb339b732f07ae3e0",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-c562b991318aba0642b7fc27",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-cbaea9c4d4e8d3c6592117e0",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-584dba8d82a2c838179bb59e",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-b11435132a3408cc563c006a",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "jours"
+        },
+        {
+          "id": "fact-a4beea3f3eed979a03e7b0bb",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-aa5e2da4b4570299652e5f37",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-afb24d2b7530c6906f31e4e7",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "unit": "mm"
+        }
+      ],
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-15&end=2026-11-21&threshold=1&pra=pra%3A01195",
+      "indicator": "wet_sequence1",
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+      "histogram": {
+        "1": 9,
+        "2": 7,
+        "3": 50,
+        "4": 36,
+        "5": 88,
+        "6": 173,
+        "7": 282,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "a7aeea17b6ff1127ec9643a56c0fd582a41516d4f8b6eed549ee5774abf3c3b1",
+      "evidence": {
+        "pra": "pra:01195",
+        "value": 7,
+        "daily": [
+          [
+            "2026-11-15",
+            4.0482645
+          ],
+          [
+            "2026-11-16",
+            6.797368
+          ],
+          [
+            "2026-11-17",
+            9.800092
+          ],
+          [
+            "2026-11-18",
+            10.377877
+          ],
+          [
+            "2026-11-19",
+            10.663668
+          ],
+          [
+            "2026-11-20",
+            4.934149
+          ],
+          [
+            "2026-11-21",
+            2.4429247
+          ]
+        ]
+      },
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 628,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 17,
+            "weather_unqualified": 68
+          },
+          "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 622,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 23,
+            "weather_unqualified": 68
+          },
+          "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+        }
+      ],
+      "selection": {
+        "version": "agronomic-selection-2.0.0",
+        "situations": [],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 246,
+      "exclusion": "Aucun fait compatible indexé à la PRA pour wet_sequence1 dans le briefing publié."
+    },
+    {
+      "date": "2026-11-29",
+      "headline": {
+        "text": "Les modèles prévoient du gel en Auvergne-Rhône-Alpes du 29 novembre au 5 décembre",
+        "evidence_ids": [
+          "fact-ce06d8658491f88f902715eb"
+        ],
+        "seasonal_ids": [],
+        "kind": "fact"
+      },
+      "briefingFacts": [
+        {
+          "id": "fact-2ace618962ab66283b8d6d26b31f6a6d6cb9b823fff92832ca8e4c89c43a0916",
+          "rule_version": "editorial-temporal-1/heavy_rain/1",
+          "period": [
+            "2026-11-22",
+            "2026-11-22"
+          ],
+          "unit": "mm"
+        },
+        {
+          "id": "fact-ce06d8658491f88f902715eb",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-f481ef494a42203340a1b4df",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-1125d8b22e4c12376e5e26ee",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-e37838f769d5616ea7ee4f82",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-dcb470008cd3c6e278efb943",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-fc5a389f12c0e9e66fc09645",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-07d494eaf7d46231728a4808",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-17213ceca0bdb8806019551f",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-cbcc8e04a25183b8e2887fc4",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-ddc9ee99eea8bc65d3328c84",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "°C"
+        },
+        {
+          "id": "fact-ee1df865fc0aee2a592fe92b",
+          "rule_version": "national-watch-1.1.0",
+          "period": [
+            "2026-11-29",
+            "2026-12-05"
+          ],
+          "unit": "jours"
+        }
+      ],
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-11-16&end=2026-11-22&threshold=1&pra=pra%3A01195",
+      "indicator": "wet_sequence1",
+      "start": "2026-11-16",
+      "end": "2026-11-22",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "fa39e01396fe67af902b5504d9aa4ec007bc27ccf850b58039716d9cb122f334",
+      "histogram": {
+        "1": 4,
+        "2": 24,
+        "3": 64,
+        "4": 48,
+        "5": 174,
+        "6": 47,
+        "7": 284,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "ce43877111042e402490709b5b64c8fa5ef88494ab57efe30183d036347aa783",
+      "evidence": {
+        "pra": "pra:01195",
+        "value": 7,
+        "daily": [
+          [
+            "2026-11-16",
+            6.797368
+          ],
+          [
+            "2026-11-17",
+            9.800092
+          ],
+          [
+            "2026-11-18",
+            10.377877
+          ],
+          [
+            "2026-11-19",
+            10.663668
+          ],
+          [
+            "2026-11-20",
+            4.934149
+          ],
+          [
+            "2026-11-21",
+            2.4429247
+          ],
+          [
+            "2026-11-22",
+            26.16821
+          ]
+        ]
+      },
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 628,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 17,
+            "weather_unqualified": 68
+          },
+          "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 622,
+            "no_signal": 0,
+            "presence_unqualified": 0,
+            "presence_absent": 23,
+            "weather_unqualified": 68
+          },
+          "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+        }
+      ],
+      "selection": {
+        "version": "agronomic-selection-2.0.0",
+        "situations": [],
+        "limits": [
+          "Le RPG documente des déclarations historiques.",
+          "Stade, pratique et impact restent à vérifier.",
+          "Éviter toute affirmation de dommage, de surface touchée ou de stade actuel."
+        ]
+      },
+      "selectionBytes": 246,
+      "exclusion": "Aucun fait compatible indexé à la PRA pour wet_sequence1 dans le briefing publié."
+    }
+  ],
+  "contrasts": [
+    {
+      "path": "/api/agroclimatic?indicator=wet_sequence1&start=2026-10-02&end=2026-10-02&threshold=1",
+      "indicator": "wet_sequence1",
+      "start": "2026-10-02",
+      "end": "2026-10-02",
+      "threshold": 1,
+      "operator": "longestAtLeast",
+      "sourceVersion": "72bd8b6f9153025a466d0179e6d269cfed6b73261184d745599bb945b9668939",
+      "histogram": {
+        "0": 579,
+        "1": 66,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "67f5f9f87adc41808c997e863ea07cc50437b0106b5e9b8268bdf137bc819a67",
+      "evidence": null,
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 56,
+            "no_signal": 579,
+            "presence_unqualified": 0,
+            "presence_absent": 10,
+            "weather_unqualified": 68
+          },
+          "dispositions": "0240332845b3fdf37b03a9adb87586f743a92bb199b851cab5547be77c6dbde4"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 58,
+            "no_signal": 579,
+            "presence_unqualified": 0,
+            "presence_absent": 8,
+            "weather_unqualified": 68
+          },
+          "dispositions": "7f2bb4807c952f48581527a01f40712496e15a6d43689afade5895df282ddf2b"
+        }
+      ]
+    },
+    {
+      "path": "/api/agroclimatic?indicator=field_dry_sequence&start=2026-11-15&end=2026-11-21&threshold=1",
+      "indicator": "field_dry_sequence",
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "threshold": 1,
+      "operator": "longestBelow",
+      "sourceVersion": "d5a1f8fab1bf82d2be8f03ab4866c18a98cecf24e46b30ff697917db1cc38a92",
+      "histogram": {
+        "0": 282,
+        "1": 308,
+        "2": 45,
+        "3": 10,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "5e9f88c14ccd88a41ce983c2149e429010692468e873128b1ead61e79a58e97c",
+      "evidence": null,
+      "counts": [
+        {
+          "production": "oilseed-rape",
+          "counts": {
+            "conditional": 333,
+            "no_signal": 282,
+            "presence_unqualified": 0,
+            "presence_absent": 30,
+            "weather_unqualified": 68
+          },
+          "dispositions": "c07d6f513db7780a9681911472eef5f6374df63c9ae252d328464fdf10274ac3"
+        }
+      ]
+    },
+    {
+      "path": "/api/agroclimatic?indicator=field_frost&start=2026-11-21&end=2026-11-21&threshold=0",
+      "indicator": "field_frost",
+      "start": "2026-11-21",
+      "end": "2026-11-21",
+      "threshold": 0,
+      "operator": "below",
+      "sourceVersion": "359f3bcdf841172cc300b06a7d66355fbbdb48db1a197653521dbd6f10423e40",
+      "histogram": {
+        "0": 592,
+        "1": 53,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "4e67a51a0d29f92a6e36ac4988274dea74cfe55095f1d64ca0002cdb68b8a277",
+      "evidence": null,
+      "counts": [
+        {
+          "production": "wheat",
+          "counts": {
+            "conditional": 46,
+            "no_signal": 592,
+            "presence_unqualified": 0,
+            "presence_absent": 7,
+            "weather_unqualified": 68
+          },
+          "dispositions": "caf9caedfd23df5168d3c5e37fffbcf1a99cc17c099f5e9903208734d17d7790"
+        },
+        {
+          "production": "winter-barley",
+          "counts": {
+            "conditional": 48,
+            "no_signal": 592,
+            "presence_unqualified": 0,
+            "presence_absent": 5,
+            "weather_unqualified": 68
+          },
+          "dispositions": "d1d83bb13cd6adec95b1708abc4fc747b77c6e24ed2322c7e298f1e514cd9767"
+        }
+      ]
+    },
+    {
+      "path": "/api/agroclimatic?indicator=frost&start=2026-11-21&end=2026-11-21&threshold=0",
+      "indicator": "frost",
+      "start": "2026-11-21",
+      "end": "2026-11-21",
+      "threshold": 0,
+      "operator": "below",
+      "sourceVersion": "359f3bcdf841172cc300b06a7d66355fbbdb48db1a197653521dbd6f10423e40",
+      "histogram": {
+        "0": 592,
+        "1": 53,
+        "null": 68
+      },
+      "supports": {
+        "native_complete": 645,
+        "observed_partial": 67,
+        "unavailable": 1
+      },
+      "weatherValuesSha256": "4e67a51a0d29f92a6e36ac4988274dea74cfe55095f1d64ca0002cdb68b8a277",
+      "evidence": null,
+      "counts": [
+        {
+          "production": "vine",
+          "counts": {
+            "conditional": 34,
+            "no_signal": 592,
+            "presence_unqualified": 0,
+            "presence_absent": 19,
+            "weather_unqualified": 68
+          },
+          "dispositions": "423b550d57032f24a5863ce9e18886f4e93a40f14e531aa7f14018e9adf950c0"
+        }
+      ]
+    }
+  ]
+}
