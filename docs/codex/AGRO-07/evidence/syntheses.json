@@ -1,0 +1,198 @@
+[
+  {
+    "rule_version": "seasonality-1.0.0",
+    "production": "wheat",
+    "territory": {
+      "pra": "pra:01195",
+      "label": "Vallée de la Saône (Ain)"
+    },
+    "exposure": {
+      "source": "rpg-2025",
+      "year": 2025,
+      "scope": "Blé tendre déclaré",
+      "hectares": 4162.756504588713
+    },
+    "seasonal": {
+      "level": 1,
+      "confidence": "indicative",
+      "periods": [
+        {
+          "label": "Semis d’automne",
+          "startMonth": 10,
+          "endMonth": 11,
+          "reference": "wheat",
+          "scope": "Bassins français où le cycle est documenté. Repère mensuel large à vérifier localement."
+        }
+      ]
+    },
+    "stage": {
+      "level": 4,
+      "reason": "Aucune observation de stade ou estimation qualifiée."
+    },
+    "hazard": {
+      "id": "wet_days1",
+      "nature": "reanalysis",
+      "start": "2026-11-15",
+      "end": "2026-11-21",
+      "unit": "jours",
+      "value": 7
+    },
+    "sensitivity": "cereal-wet-sowing",
+    "impact": null,
+    "data_freshness": [
+      "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+      "source 2026-11-16; calculated 2026-11-23T03:08:28.755322+00:00",
+      "source 2026-11-17; calculated 2026-11-24T03:06:28.429462+00:00",
+      "source 2026-11-18; calculated 2026-11-25T03:06:32.157481+00:00",
+      "source 2026-11-19; calculated 2026-11-26T02:48:08.922071+00:00",
+      "source 2026-11-20; calculated 2026-11-27T03:16:54.855257+00:00",
+      "source 2026-11-21; calculated 2026-11-28T02:53:27.968680+00:00"
+    ],
+    "provenance": [
+      "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+      "c7859e2c0c6f067604d5870c79a81f690561883398b2b0666f4521eafdced423",
+      "f0556be7fae00c3fe5ba135c25ab14b42da2fb37b80ec1c35491214d67339694",
+      "3f0dbebb4b9f2d3698a181bf46b8314a6bed8f0bf0e20571e00ae1a8b257e2b5",
+      "df50f7eaa31e87baa0a1bca8e6bbf7ea189eebaf272678fe9e62070cfca85db2",
+      "565e126918b3d2ccf95f29170d23d77ef8dce153e4526ab6ca2cbcbebdbd7446",
+      "7c36c05412e179bec8b0a849d0e9ba4ab9c24c19fe200b0ee1ada99faef54d59",
+      "f61f9cf6ea69db155ef015fe22585b2bc7109c0ba07db81c91f34355955bc28c"
+    ],
+    "quality_flags": [
+      "24_hourly_samples_required",
+      "exploratory",
+      "publication_time_unknown",
+      "total_area_not_agricultural_area",
+      "tp_next_day_00_utc_accumulation",
+      "utc_daily_reduction",
+      "coastal_representativeness_not_guaranteed"
+    ],
+    "confidence": "indicative",
+    "limits": [
+      "La réanalyse publiée le 28 s’arrête au 21 novembre.",
+      "Texture, drainage, calendrier des travaux et portance inconnus."
+    ],
+    "references": [
+      "wheat",
+      "water"
+    ],
+    "map": "/analyse?production=field&agro=wet_days1&agro_start=2026-11-15&agro_end=2026-11-21&pra=pra%3A01195"
+  },
+  {
+    "rule_version": "seasonality-1.0.0",
+    "production": "vine",
+    "territory": {
+      "pra": "pra:33128",
+      "label": "Côtes du Bordelais"
+    },
+    "exposure": {
+      "source": "rpg-2025",
+      "year": 2025,
+      "scope": "Vignes déclarées",
+      "hectares": 7040.619857033478
+    },
+    "seasonal": {
+      "level": 4,
+      "reason": "Aucun repère qualifié pour novembre dans ce bassin."
+    },
+    "stage": {
+      "level": 4,
+      "reason": "Aucune observation de stade ou estimation qualifiée."
+    },
+    "hazard": {
+      "id": "temperature_min",
+      "nature": "forecast",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "unit": "°C",
+      "value": 1.3896270751953352
+    },
+    "sensitivity": null,
+    "impact": null,
+    "data_freshness": [
+      "unknown"
+    ],
+    "provenance": [
+      "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+      "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa"
+    ],
+    "quality_flags": [
+      "total_area_not_agricultural_area",
+      "exploratory",
+      "model_forecast_not_observation",
+      "utc_half_open_day_extrema",
+      "source_land_mask_unavailable",
+      "land_sea_representativeness_requires_qualification",
+      "publication_time_unknown",
+      "temperature_sampled_3h_not_continuous"
+    ],
+    "confidence": "indicative",
+    "limits": [
+      "Minimum échantillonné sur la PRA, cycle du 27 novembre à 18 h UTC.",
+      "Température au niveau des cultures et état agronomique local inconnus."
+    ],
+    "references": [
+      "vine",
+      "vineCalendar"
+    ],
+    "map": "/climat?temporal=forecast&weather_variable=temperature_min&forecast_date=2026-11-28&weather_run=2026-11-27T18%3A00%3A00Z&pra=pra%3A33128"
+  },
+  {
+    "rule_version": "seasonality-1.0.0",
+    "production": "permanent-grassland",
+    "territory": {
+      "pra": "pra:71187",
+      "label": "Charollais"
+    },
+    "exposure": {
+      "source": "rpg-2025",
+      "year": 2025,
+      "scope": "Groupe prairies permanentes",
+      "hectares": 71365.7300991801
+    },
+    "seasonal": {
+      "level": 4,
+      "reason": "Aucun repère qualifié pour novembre dans ce bassin."
+    },
+    "stage": {
+      "level": 4,
+      "reason": "Aucune observation de stade ou estimation qualifiée."
+    },
+    "hazard": {
+      "id": "temperature_min",
+      "nature": "forecast",
+      "start": "2026-11-28",
+      "end": "2026-11-28",
+      "unit": "°C",
+      "value": -3.4746307373046648
+    },
+    "sensitivity": null,
+    "impact": null,
+    "data_freshness": [
+      "unknown"
+    ],
+    "provenance": [
+      "07afe77f98583d05f83f476be44bdaf3de89f77b55d9935459253c7a079a8d30",
+      "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa"
+    ],
+    "quality_flags": [
+      "total_area_not_agricultural_area",
+      "exploratory",
+      "model_forecast_not_observation",
+      "utc_half_open_day_extrema",
+      "source_land_mask_unavailable",
+      "land_sea_representativeness_requires_qualification",
+      "publication_time_unknown",
+      "temperature_sampled_3h_not_continuous"
+    ],
+    "confidence": "indicative",
+    "limits": [
+      "Minimum échantillonné sur la PRA, cycle du 27 novembre à 18 h UTC.",
+      "Température au niveau des cultures et état agronomique local inconnus."
+    ],
+    "references": [
+      "grass"
+    ],
+    "map": "/climat?temporal=forecast&weather_variable=temperature_min&forecast_date=2026-11-28&weather_run=2026-11-27T18%3A00%3A00Z&pra=pra%3A71187"
+  }
+]

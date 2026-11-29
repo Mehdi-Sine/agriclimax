@@ -1,0 +1,84 @@
+.season-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding-block: 0.75rem;
+}
+.season-options [aria-current="page"] {
+  font-weight: 700;
+}
+.season-calendar {
+  width: 100%;
+  border-collapse: collapse;
+}
+.season-calendar caption {
+  text-align: start;
+  font-weight: 700;
+}
+.season-calendar th,
+.season-calendar td {
+  padding: 0.4rem;
+  text-align: center;
+}
+.season-calendar th:first-child {
+  text-align: start;
+}
+.season-calendar [aria-current="date"] {
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .season-calendar,
+  .season-calendar thead,
+  .season-calendar tbody,
+  .season-calendar tr {
+    display: block;
+  }
+  .season-calendar tr {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .season-calendar th:first-child {
+    grid-column: 1 / -1;
+  }
+  .season-calendar th,
+  .season-calendar td {
+    font-size: 0.7rem;
+    padding: 0.3rem 0;
+  }
+}
+@media (max-width: 420px) {
+  .season-calendar th:not(:first-child) {
+    font-size: 0.57rem;
+  }
+}
+.season-options a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.season-calendar [data-active="true"] {
+  background: var(--surface-raised);
+  color: var(--editorial-blue);
+  box-shadow: inset 0 -2px var(--editorial-blue);
+}
+@media (max-width: 760px) {
+  .season-calendar caption {
+    display: block;
+  }
+}
+
+.season-history {
+  width: 100%;
+  max-width: 34rem;
+  border-collapse: collapse;
+  margin-block: 0.5rem;
+}
+
+.season-history th,
+.season-history td {
+  padding: 0.35rem;
+  text-align: start;
+}
+
+.season-history thead {
+  background: var(--surface-raised);
+}

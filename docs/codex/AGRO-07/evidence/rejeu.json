@@ -1,0 +1,1780 @@
+{
+  "editions": [
+    {
+      "url": "https://agriclimax.vercel.app/api/journal/edition?date=2026-11-25",
+      "status": 200,
+      "bytes": 35807,
+      "sha256": "b206126735b3937c297962d86924163e224deb10ece2cc758b6a2119e48ef27c",
+      "date": "2026-11-25",
+      "id": "f45f14d6670f16332b62ca26ae6f63700543d31b59e19700fa44fdcbf976fa26",
+      "content_sha256": "b158e5ac6af25d0ac49bf7f680025f328af9773aee89ed02c331e3b6b64e6c85",
+      "validity": {
+        "history_start": "2026-10-19",
+        "history_cutoff": "2026-11-18",
+        "history_age_days": 7,
+        "forecast_period": [
+          "2026-11-25",
+          "2026-12-01"
+        ],
+        "data_freshness": "stale"
+      },
+      "facts": [
+        {
+          "id": "fact-5a37d7baf05c41ba882855de",
+          "text": "Gel météorologique attendu du 2026-11-25 au 2026-12-01 en Auvergne-Rhône-Alpes : 112 PRA sur 112 évaluables franchissent le critère « Tmin < 0 °C ». Minimum territorial : -20,6 °C. Aucun dommage agricole évalué.",
+          "value": -20.552801513671852,
+          "unit": "°C",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "source": "812f2d673f625038055e4bc0622651f48cccdb821b8afa2c2cc4bf426ff4f5e5",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "259fb06f05780b5ea61f986523026a170edb0b62ad73a0d4a2fddc8edaa06af3",
+            "479b6090a31e1690cb32addeed57368d8ccc5c6f3d720abb879c20cb2b7eb6b7",
+            "63539e274d0ffc70c6149cfd87a74f0377a6752cd2797f013d7997aef80fdbe1",
+            "bf3c0af3df0698e4071ffd4649421110db67a108259392b58f26a536bb730e6f"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "sampled_extrema_not_continuous_daily_extrema",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "temperature_sampled_3h_not_continuous",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-24T18%3A00%3A00%2B00%3A00&phenomene=frost&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-8baafec100ad37b2834f3745",
+          "text": "Séquence sans pluie significative du 2026-11-25 au 2026-12-01 en Occitanie : 93 PRA sur 93 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-25",
+            "2026-12-01"
+          ],
+          "source": "812f2d673f625038055e4bc0622651f48cccdb821b8afa2c2cc4bf426ff4f5e5",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "259fb06f05780b5ea61f986523026a170edb0b62ad73a0d4a2fddc8edaa06af3",
+            "479b6090a31e1690cb32addeed57368d8ccc5c6f3d720abb879c20cb2b7eb6b7",
+            "63539e274d0ffc70c6149cfd87a74f0377a6752cd2797f013d7997aef80fdbe1",
+            "bf3c0af3df0698e4071ffd4649421110db67a108259392b58f26a536bb730e6f"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-24T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Occitanie"
+        }
+      ],
+      "reanalysis": [
+        {
+          "indicator": "field_peak_rain5",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-12",
+            "end": "2026-11-18",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 86.5240588,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/3bd9730796a9a71d8490d2f747850ab4ab890f8c457c4f56b7c3bdcc69917169"
+          ],
+          "data_freshness": [
+            "source 2026-11-12; calculated 2026-11-19T03:19:07.546966+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:34.337175+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_antecedent_rain",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-12",
+            "end": "2026-11-18",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 109.744942,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/3bd9730796a9a71d8490d2f747850ab4ab890f8c457c4f56b7c3bdcc69917169"
+          ],
+          "data_freshness": [
+            "source 2026-11-12; calculated 2026-11-19T03:19:07.546966+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:34.337175+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_dry_sequence",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-12",
+            "end": "2026-11-18",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 5,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/3bd9730796a9a71d8490d2f747850ab4ab890f8c457c4f56b7c3bdcc69917169"
+          ],
+          "data_freshness": [
+            "source 2026-11-12; calculated 2026-11-19T03:19:07.546966+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:34.337175+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_frost",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-12",
+            "end": "2026-11-18",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 7,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/3bd9730796a9a71d8490d2f747850ab4ab890f8c457c4f56b7c3bdcc69917169"
+          ],
+          "data_freshness": [
+            "source 2026-11-12; calculated 2026-11-19T03:19:07.546966+00:00",
+            "source 2026-11-18; calculated 2026-11-25T03:06:34.337175+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/journal/edition?date=2026-11-26",
+      "status": 200,
+      "bytes": 35971,
+      "sha256": "e688cf280bd376cf55193302106790c3d3c69ab13f704affb347992189182987",
+      "date": "2026-11-26",
+      "id": "8adbcac300a37cdee31052cf5b5d1bddc16eb2ab962d55b46ba38626a433ae45",
+      "content_sha256": "bba8a3075b1b23db831e97844731d9a9b73fb348dc1da2aab3ead83b7f168e75",
+      "validity": {
+        "history_start": "2026-10-19",
+        "history_cutoff": "2026-11-19",
+        "history_age_days": 7,
+        "forecast_period": [
+          "2026-11-26",
+          "2026-12-02"
+        ],
+        "data_freshness": "stale"
+      },
+      "facts": [
+        {
+          "id": "fact-3f865aba5b3390c05d3a025f",
+          "text": "Séquence sans pluie significative du 2026-11-26 au 2026-12-02 en Auvergne-Rhône-Alpes : 112 PRA sur 112 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-3f5958a7b0889e2209e90c27",
+          "text": "Gel météorologique attendu du 2026-11-26 au 2026-12-02 en Auvergne-Rhône-Alpes : 110 PRA sur 112 évaluables franchissent le critère « Tmin < 0 °C ». Minimum territorial : -22,3 °C. Aucun dommage agricole évalué.",
+          "value": -22.289038085937477,
+          "unit": "°C",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "sampled_extrema_not_continuous_daily_extrema",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "temperature_sampled_3h_not_continuous",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=frost&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-604b6455c59d6cf8c50a4035",
+          "text": "Séquence sans pluie significative du 2026-11-26 au 2026-12-02 en Occitanie : 93 PRA sur 93 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Occitanie"
+        }
+      ],
+      "reanalysis": [
+        {
+          "indicator": "field_peak_rain5",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-13",
+            "end": "2026-11-19",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 118.41089600000001,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/5da3c67ee7313482255a2825bda7c4b11dc8436995bd4bb960d7d4e86a53da15"
+          ],
+          "data_freshness": [
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:11.825651+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_antecedent_rain",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-13",
+            "end": "2026-11-19",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 121.30914990000002,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/5da3c67ee7313482255a2825bda7c4b11dc8436995bd4bb960d7d4e86a53da15"
+          ],
+          "data_freshness": [
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:11.825651+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_dry_sequence",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-13",
+            "end": "2026-11-19",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 5,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/5da3c67ee7313482255a2825bda7c4b11dc8436995bd4bb960d7d4e86a53da15"
+          ],
+          "data_freshness": [
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:11.825651+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_frost",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-13",
+            "end": "2026-11-19",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 7,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/5da3c67ee7313482255a2825bda7c4b11dc8436995bd4bb960d7d4e86a53da15"
+          ],
+          "data_freshness": [
+            "source 2026-11-13; calculated 2026-11-20T03:07:56.586880+00:00",
+            "source 2026-11-19; calculated 2026-11-26T02:48:11.825651+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/journal/edition?date=2026-11-27",
+      "status": 200,
+      "bytes": 41343,
+      "sha256": "2da6319601154f22b97e4790b12ad89b4031f421e0e26e393458cc6a4b32e2cf",
+      "date": "2026-11-27",
+      "id": "0912d90a018f2bea5e890dd31ec0b86f9b09ff5675f32d14eb470a32ef699a6d",
+      "content_sha256": "d513ac792dd20f312cdeda52ad24319cc07ea9ef7b7a5ca0b660d9b8d58dcd13",
+      "validity": {
+        "history_start": "2026-10-19",
+        "history_cutoff": "2026-11-20",
+        "history_age_days": 7,
+        "forecast_period": [
+          "2026-11-26",
+          "2026-12-02"
+        ],
+        "data_freshness": "stale"
+      },
+      "facts": [
+        {
+          "id": "fact-3f865aba5b3390c05d3a025f",
+          "text": "Séquence sans pluie significative du 2026-11-26 au 2026-12-02 en Auvergne-Rhône-Alpes : 112 PRA sur 112 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-3f5958a7b0889e2209e90c27",
+          "text": "Gel météorologique attendu du 2026-11-26 au 2026-12-02 en Auvergne-Rhône-Alpes : 110 PRA sur 112 évaluables franchissent le critère « Tmin < 0 °C ». Minimum territorial : -22,3 °C. Aucun dommage agricole évalué.",
+          "value": -22.289038085937477,
+          "unit": "°C",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "sampled_extrema_not_continuous_daily_extrema",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "temperature_sampled_3h_not_continuous",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=frost&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-604b6455c59d6cf8c50a4035",
+          "text": "Séquence sans pluie significative du 2026-11-26 au 2026-12-02 en Occitanie : 93 PRA sur 93 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-26",
+            "2026-12-02"
+          ],
+          "source": "8856d2d69b981715319f4d6b94c531ae782f39e15c929cc6590aed5ef9fd89a2",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "0ebd0a16966bac4d2a9c6460beeb6278723da9fac386e02b36cd3f47501268ad",
+            "689639ce8751ef901b1ef29c980f99e3b540bfce683a0ad720345a2095985a0a",
+            "96e34a6aefd3ea809bbb2809429e1855eb58e58e48b6d3c34b3fbe8e3629199f",
+            "e3e161933a8ff4275ebe63c12065af8ff4c543a09cb6d0c12beaa59f0a8cb8de"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-25T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Occitanie"
+        }
+      ],
+      "reanalysis": [
+        {
+          "indicator": "wet_days1",
+          "rule_version": "agro-analysis-1.0.0",
+          "period": {
+            "start": "2026-11-14",
+            "end": "2026-11-20",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 7,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/98bd068ed9cf8055e7b716d8cc917a5e20a7843608c38881efd44adb6b22864f"
+          ],
+          "data_freshness": [
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:56.993903+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_peak_rain5",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-14",
+            "end": "2026-11-20",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 134.86645000000001,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/98bd068ed9cf8055e7b716d8cc917a5e20a7843608c38881efd44adb6b22864f"
+          ],
+          "data_freshness": [
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:56.993903+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_antecedent_rain",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-14",
+            "end": "2026-11-20",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 148.493332,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/98bd068ed9cf8055e7b716d8cc917a5e20a7843608c38881efd44adb6b22864f"
+          ],
+          "data_freshness": [
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:56.993903+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_dry_sequence",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-14",
+            "end": "2026-11-20",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 4,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/98bd068ed9cf8055e7b716d8cc917a5e20a7843608c38881efd44adb6b22864f"
+          ],
+          "data_freshness": [
+            "source 2026-11-14; calculated 2026-11-21T02:52:13.366251+00:00",
+            "source 2026-11-20; calculated 2026-11-27T03:16:56.993903+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/journal/edition?date=2026-11-28",
+      "status": 200,
+      "bytes": 43364,
+      "sha256": "ab13c2cedca75e6bbd942133b41786da1bab2eaf6af79639c7b72693162f367f",
+      "date": "2026-11-28",
+      "id": "585cd3fb02c5c63f3d2cf857bf74f88401e0a99f9b512775d22c1299b88680a7",
+      "content_sha256": "3358f64128ebcd850dd0be4610257563f7e09cd787fe7a5981bc63af48cc2629",
+      "validity": {
+        "history_start": "2026-10-19",
+        "history_cutoff": "2026-11-21",
+        "history_age_days": 7,
+        "forecast_period": [
+          "2026-11-28",
+          "2026-12-04"
+        ],
+        "data_freshness": "stale"
+      },
+      "facts": [
+        {
+          "id": "fact-03bc3301c8255c3f036de404",
+          "text": "Gel météorologique attendu du 2026-11-28 au 2026-12-04 en Auvergne-Rhône-Alpes : 112 PRA sur 112 évaluables franchissent le critère « Tmin < 0 °C ». Minimum territorial : -19,8 °C. Aucun dommage agricole évalué.",
+          "value": -19.843527221679665,
+          "unit": "°C",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "source": "37e9636a77d3c21a2f29063e43fd80a1a7dae86f7a7fe74ff7a1add6f7578ff8",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "1fcd75f7012b6f278e6507283b55352451abbb0227415d30e31df6b256cce992",
+            "58f11fa7cfd886f4892800bf8bc60ddecbd1d92f907751de917aa7468323dbf8",
+            "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+            "fb5cfd88fb3cf21129e59e3d02407159ddfc2cdfcbd8874c61591b35d2d3e19f"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "sampled_extrema_not_continuous_daily_extrema",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "temperature_sampled_3h_not_continuous",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-27T18%3A00%3A00%2B00%3A00&phenomene=frost&region=Auvergne-Rh%C3%B4ne-Alpes"
+        },
+        {
+          "id": "fact-b2cc80158af4aabb84c18eea",
+          "text": "Gel météorologique attendu du 2026-11-28 au 2026-12-04 en Occitanie : 75 PRA sur 93 évaluables franchissent le critère « Tmin < 0 °C ». Minimum territorial : -12 °C. Aucun dommage agricole évalué.",
+          "value": -11.978842163085915,
+          "unit": "°C",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "source": "37e9636a77d3c21a2f29063e43fd80a1a7dae86f7a7fe74ff7a1add6f7578ff8",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "1fcd75f7012b6f278e6507283b55352451abbb0227415d30e31df6b256cce992",
+            "58f11fa7cfd886f4892800bf8bc60ddecbd1d92f907751de917aa7468323dbf8",
+            "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+            "fb5cfd88fb3cf21129e59e3d02407159ddfc2cdfcbd8874c61591b35d2d3e19f"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "sampled_extrema_not_continuous_daily_extrema",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "temperature_sampled_3h_not_continuous",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-27T18%3A00%3A00%2B00%3A00&phenomene=frost&region=Occitanie"
+        },
+        {
+          "id": "fact-c562b991318aba0642b7fc27",
+          "text": "Séquence sans pluie significative du 2026-11-28 au 2026-12-04 en Occitanie : 47 PRA sur 93 évaluables franchissent le critère « Au moins 3 jours consécutifs < 1 mm/j, même source et run ». Maximum territorial : 4 jours. Aucun dommage agricole évalué.",
+          "value": 4,
+          "unit": "jours",
+          "period": [
+            "2026-11-28",
+            "2026-12-04"
+          ],
+          "source": "37e9636a77d3c21a2f29063e43fd80a1a7dae86f7a7fe74ff7a1add6f7578ff8",
+          "rule_version": "national-watch-1.1.0",
+          "provenance": [
+            "1fcd75f7012b6f278e6507283b55352451abbb0227415d30e31df6b256cce992",
+            "58f11fa7cfd886f4892800bf8bc60ddecbd1d92f907751de917aa7468323dbf8",
+            "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+            "fb5cfd88fb3cf21129e59e3d02407159ddfc2cdfcbd8874c61591b35d2d3e19f"
+          ],
+          "quality_flags": [
+            "exploratory",
+            "land_sea_representativeness_requires_qualification",
+            "model_forecast_not_observation",
+            "native_24h_interval_verified",
+            "negative_source_precipitation_invalid_null_not_clamped",
+            "publication_time_unknown",
+            "sampled_3h_then_6h_not_hourly",
+            "source_delay_not_assessed",
+            "source_grid_not_land_masked",
+            "source_land_mask_unavailable",
+            "source_run_boundaries_sequences_not_joined",
+            "total_area_not_agricultural_area",
+            "utc_half_open_day_extrema"
+          ],
+          "data_freshness": [
+            "unknown"
+          ],
+          "href": "/veille?cycle=2026-11-27T18%3A00%3A00%2B00%3A00&phenomene=dry&region=Occitanie"
+        }
+      ],
+      "reanalysis": [
+        {
+          "indicator": "wet_days1",
+          "rule_version": "agro-analysis-1.0.0",
+          "period": {
+            "start": "2026-11-15",
+            "end": "2026-11-21",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 7,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/7c5c684720ee878eab78122eb073738c056c606d4e6d364265ed8b7cd886af20"
+          ],
+          "data_freshness": [
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:31.080831+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_peak_rain5",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-15",
+            "end": "2026-11-21",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 134.86645,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/7c5c684720ee878eab78122eb073738c056c606d4e6d364265ed8b7cd886af20"
+          ],
+          "data_freshness": [
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:31.080831+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_antecedent_rain",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-15",
+            "end": "2026-11-21",
+            "timezone": "UTC"
+          },
+          "unit": "mm",
+          "maximum": 151.1931473,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/7c5c684720ee878eab78122eb073738c056c606d4e6d364265ed8b7cd886af20"
+          ],
+          "data_freshness": [
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:31.080831+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        },
+        {
+          "indicator": "field_dry_sequence",
+          "rule_version": "agro-field-1.0.0",
+          "period": {
+            "start": "2026-11-15",
+            "end": "2026-11-21",
+            "timezone": "UTC"
+          },
+          "unit": "jours",
+          "maximum": 3,
+          "evaluable_pra": 645,
+          "total_pra": 713,
+          "provenance": [
+            "ERA5-Land · pra-native-1/7c5c684720ee878eab78122eb073738c056c606d4e6d364265ed8b7cd886af20"
+          ],
+          "data_freshness": [
+            "source 2026-11-15; calculated 2026-11-22T03:03:26.292913+00:00",
+            "source 2026-11-21; calculated 2026-11-28T02:53:31.080831+00:00"
+          ],
+          "quality_flags": [
+            "24_hourly_samples_required",
+            "coastal_representativeness_not_guaranteed",
+            "exploratory",
+            "missing",
+            "missing_cells",
+            "publication_time_unknown",
+            "total_area_not_agricultural_area",
+            "tp_next_day_00_utc_accumulation",
+            "utc_daily_reduction",
+            "value_unavailable",
+            "variable_unavailable"
+          ]
+        }
+      ]
+    }
+  ],
+  "forecasts": [
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A28342",
+      "status": 200,
+      "bytes": 11906,
+      "sha256": "90ac5f74b922928a1d97fd22f66b96b842995e2c3ada09792e4755a58a33901f",
+      "pra": "pra:28342",
+      "label": "Beauce",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:28342",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": -0.5918182373046648,
+        "variable": "temperature_min",
+        "weights_sha256": "5c696abd707d5770dc65a82c1a8965cfbbd53e5dae387d9b7ef8b918592694cc"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:28342/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "5c696abd707d5770dc65a82c1a8965cfbbd53e5dae387d9b7ef8b918592694cc",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A71187",
+      "status": 200,
+      "bytes": 11906,
+      "sha256": "af9b7718e5f6f22644761292410831f7b381cc6e1b2c27be4b0b128e5699bf30",
+      "pra": "pra:71187",
+      "label": "Charollais",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:71187",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": -3.4746307373046648,
+        "variable": "temperature_min",
+        "weights_sha256": "129f1ef8aa78557682ce4bdfb92676e981f2003e4e328f68ae68a86f160050db"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:71187/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "129f1ef8aa78557682ce4bdfb92676e981f2003e4e328f68ae68a86f160050db",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A33128",
+      "status": 200,
+      "bytes": 11905,
+      "sha256": "e7343046dfcce8b4fd1d3e593e843a4524c8b2ccca8e55fb17d2aa6a77b293e7",
+      "pra": "pra:33128",
+      "label": "Côtes du Bordelais",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:33128",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": 1.3896270751953352,
+        "variable": "temperature_min",
+        "weights_sha256": "30712ec5b692d5c2403f8888187784335f9ed9f965b92b5c969c719a8013e58e"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:33128/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "30712ec5b692d5c2403f8888187784335f9ed9f965b92b5c969c719a8013e58e",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A29102",
+      "status": 200,
+      "bytes": 11904,
+      "sha256": "42104e1b09df3c72c8a4a8ee37d1e72c6731ea4a13209bc7ea9084e41ee0cec8",
+      "pra": "pra:29102",
+      "label": "Crozon",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:29102",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": 8.672097778320335,
+        "variable": "temperature_min",
+        "weights_sha256": "27a3c83a1755d9cb772a3ea121ae4c8f992c1a29b4aff5b1b7b12645a65e407e"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:29102/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "27a3c83a1755d9cb772a3ea121ae4c8f992c1a29b4aff5b1b7b12645a65e407e",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A06249",
+      "status": 200,
+      "bytes": 11906,
+      "sha256": "6da20877c67caf0828f6b6b5cf0932ac8f9ba49f398ada777ca700ac3e98669f",
+      "pra": "pra:06249",
+      "label": "Littoral niçois",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:06249",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": 1.3908477783203352,
+        "variable": "temperature_min",
+        "weights_sha256": "5eb960008336257cdeb109ca728da75b3bb0bb0e7a0c227abec5c20986caf552"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:06249/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "5eb960008336257cdeb109ca728da75b3bb0bb0e7a0c227abec5c20986caf552",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A06250",
+      "status": 200,
+      "bytes": 11908,
+      "sha256": "cbf33a20802615a25c307a3d59003304b414ac03891bf534ad4c203301b01e55",
+      "pra": "pra:06250",
+      "label": "Alpes niçoises",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:06250",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": -14.165853881835915,
+        "variable": "temperature_min",
+        "weights_sha256": "2eab9cd9a8ef970edc66986f2b64834020642099d0200434a50341320fe750f5"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:06250/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "2eab9cd9a8ef970edc66986f2b64834020642099d0200434a50341320fe750f5",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A73229",
+      "status": 200,
+      "bytes": 11908,
+      "sha256": "f08118c83c13610c08a7b1e9ad22ef1e2bc1f4d95c7c1e30b1a52d37321141e5",
+      "pra": "pra:73229",
+      "label": "Maurienne",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:73229",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": -17.813314819335915,
+        "variable": "temperature_min",
+        "weights_sha256": "07b28d3f2c9f0c17a505956863ee67c8e268938f3e1c191092b19a7445ef1ecb"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:73229/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "07b28d3f2c9f0c17a505956863ee67c8e268938f3e1c191092b19a7445ef1ecb",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A2A258",
+      "status": 200,
+      "bytes": 11907,
+      "sha256": "901fa5fbe2e17d7a6006115a68fd3fe23007dc13c03950cf480bc71ed684e5d6",
+      "pra": "pra:2A258",
+      "label": "Littoral corse",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:2A258",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": 2.2069946289062727,
+        "variable": "temperature_min",
+        "weights_sha256": "ae3609b125818c067859389d678c8d693aae5cc66966a331b3348674e26386b6"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:2A258/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "ae3609b125818c067859389d678c8d693aae5cc66966a331b3348674e26386b6",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "url": "https://agriclimax.vercel.app/api/operational?experimental=weather&run=2026-11-27T18%3A00%3A00Z&date=2026-11-28&variable=temperature_min&pra=pra%3A2B260",
+      "status": 200,
+      "bytes": 11907,
+      "sha256": "a4dbed514258c3ee12a393260778efaa5ab5206213ce9cfbc0d3574c4c9c1e63",
+      "pra": "pra:2B260",
+      "label": "Montagne corse",
+      "run": "2026-11-27T18:00:00+00:00",
+      "row": {
+        "acquired_at": "2026-11-28T01:24:08.449501Z",
+        "contract_version": "pra-weather-1",
+        "data_freshness": "unknown",
+        "delayed": null,
+        "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+        "lead_hours": 30,
+        "model": "arome-0p025",
+        "model_run_at": "2026-11-27T18:00:00Z",
+        "nature": "forecast",
+        "pra_id": "pra:2B260",
+        "provenance": {
+          "checksum": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+          "grid_version": "arome-0p025-centre-footprints-epsg3035-1",
+          "reference_version": "ofb-masa-pra-2017-snapshot-20261017",
+          "source_id": "meteofrance-arome"
+        },
+        "provenance_sha256": "96d0596320048da53eb243aa4c7acfb04abc9f220ed169d94c7b9258a6112faa",
+        "published_at": null,
+        "quality_flags": [
+          "total_area_not_agricultural_area",
+          "exploratory",
+          "model_forecast_not_observation",
+          "utc_half_open_day_extrema",
+          "source_land_mask_unavailable",
+          "land_sea_representativeness_requires_qualification",
+          "publication_time_unknown",
+          "temperature_sampled_3h_not_continuous"
+        ],
+        "rule_version": "pra-national-weather-daily-1",
+        "scientific_status": "exploratory",
+        "source_id": "meteofrance-arome",
+        "spatial_coverage": 1,
+        "status": "available",
+        "temporal_coverage": 1,
+        "unavailable_reason": null,
+        "unit": "degC",
+        "valid_date": "2026-11-28",
+        "valid_from": "2026-11-28T00:00:00Z",
+        "valid_to": "2026-11-29T00:00:00Z",
+        "value": -8.878698730468727,
+        "variable": "temperature_min",
+        "weights_sha256": "488e45de0dd58b0ce79668dedcb8e6151200c4ab0959e8f6ab7e082deaad50e7"
+      },
+      "coverage_quality": {
+        "lookup": {
+          "pra:2B260/2026-11-28/temperature_min": "q1"
+        },
+        "definitions": {
+          "q1": {
+            "version": "climate-coverage-1.0.0",
+            "state": "native_complete",
+            "numeric_value": true,
+            "scope": "whole_pra",
+            "scientific_status": "exploratory",
+            "indicator_eligible": true,
+            "journal_eligible": true,
+            "reason": null,
+            "evidence": {
+              "fraction": 1,
+              "support_id": "488e45de0dd58b0ce79668dedcb8e6151200c4ab0959e8f6ab7e082deaad50e7",
+              "mask": "unknown",
+              "represented_area_m2": null,
+              "expected_days": 1,
+              "available_days": 1,
+              "continuous": true,
+              "homogeneous": true,
+              "method": "pra-national-weather-daily-1",
+              "estimate_certificate": null,
+              "reference_compatible": false
+            }
+          }
+        }
+      }
+    }
+  ]
+}
