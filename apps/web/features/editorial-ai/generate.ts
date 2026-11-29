@@ -32,7 +32,7 @@ export async function generate(o: GenerateOptions): Promise<Archive> {
   const b = o.briefing,
     c = o.config;
   assertBriefing(b);
-  const prompt = editorialPrompt(!!b.territorial_watch?.length);
+  const prompt = editorialPrompt(!!b.territorial_watch?.length, !!b.agronomic_selection?.situations.length);
   if (
     o.experiment &&
     (!/^[a-z0-9][a-z0-9_-]{0,63}$/.test(o.experiment.id) ||

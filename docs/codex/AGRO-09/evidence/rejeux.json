@@ -1,0 +1,507 @@
+[
+  {
+    "date": "2026-11-25",
+    "evaluated": 2852,
+    "compatibleFacts": 14,
+    "factsBefore": 12,
+    "selectionBytes": 2263,
+    "briefingDeltaBytes": 6647,
+    "counts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 628,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 17,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 622,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 23,
+          "weather_unqualified": 68
+        },
+        "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+      }
+    ],
+    "frostCounts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 12,
+          "no_signal": 629,
+          "presence_unqualified": 0,
+          "presence_absent": 4,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ab350d1eed9c22b727ae4240d1ee46fcf9e8f7bf03205eb8d0a2329603a63c2d"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 12,
+          "no_signal": 629,
+          "presence_unqualified": 0,
+          "presence_absent": 4,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ab350d1eed9c22b727ae4240d1ee46fcf9e8f7bf03205eb8d0a2329603a63c2d"
+      }
+    ],
+    "baselineBytes": 246,
+    "facts": [
+      {
+        "id": "fact-fe8d5fd688af560a592cdda6",
+        "value": 7,
+        "unit": "jours",
+        "period": [
+          "2026-11-12",
+          "2026-11-18"
+        ],
+        "rule_version": "agro-analysis-1.0.0",
+        "weather_support": {
+          "pra": "pra:15163",
+          "indicator": "wet_sequence1",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 1,
+          "operator": "longestAtLeast",
+          "support_id": "[\"pra-native-1\",\"6e801047f7cc037b66c646a95b734ef1b69707f78b976dbce7d3b52e1bfd1d51\",\"56247ad0f942ce48ab5e20e88153471cfc23290cf0887b38f7cddbd37b454da3\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=wet_sequence1&agro_start=2026-11-12&agro_end=2026-11-18&pra=pra%3A15163&agro_threshold=1"
+      },
+      {
+        "id": "fact-a7c420f165d7395258d70319",
+        "value": 1,
+        "unit": "jours",
+        "period": [
+          "2026-11-18",
+          "2026-11-18"
+        ],
+        "rule_version": "agro-field-1.0.0",
+        "weather_support": {
+          "pra": "pra:04460",
+          "indicator": "field_frost",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 0,
+          "operator": "below",
+          "support_id": "[\"pra-native-1\",\"0f2dc26440ee415830035ea3c19df96728790a7ad31751fa5c07a0860020a102\",\"1d2cf05fa12ee11d79a468189fd27887ba0098a73f43e8d2b7aad4f162bf6301\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=field_frost&agro_start=2026-11-18&agro_end=2026-11-18&pra=pra%3A04460&agro_threshold=0"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-26",
+    "evaluated": 2852,
+    "compatibleFacts": 15,
+    "factsBefore": 12,
+    "selectionBytes": 2236,
+    "briefingDeltaBytes": 6611,
+    "counts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 628,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 17,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 622,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 23,
+          "weather_unqualified": 68
+        },
+        "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+      }
+    ],
+    "frostCounts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 20,
+          "no_signal": 620,
+          "presence_unqualified": 0,
+          "presence_absent": 5,
+          "weather_unqualified": 68
+        },
+        "dispositions": "61aaadb4ae993c405fc03a6594733d46a0582c2c5c438a6f2a363ba8c28e90d4"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 19,
+          "no_signal": 620,
+          "presence_unqualified": 0,
+          "presence_absent": 6,
+          "weather_unqualified": 68
+        },
+        "dispositions": "18fb1b6191e954c85faa6b367ef5a490b4e02f08bb6416ca4272c771057baf09"
+      }
+    ],
+    "baselineBytes": 246,
+    "facts": [
+      {
+        "id": "fact-b3758d712323c699775e52d1",
+        "value": 7,
+        "unit": "jours",
+        "period": [
+          "2026-11-13",
+          "2026-11-19"
+        ],
+        "rule_version": "agro-analysis-1.0.0",
+        "weather_support": {
+          "pra": "pra:15163",
+          "indicator": "wet_sequence1",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 1,
+          "operator": "longestAtLeast",
+          "support_id": "[\"pra-native-1\",\"6e801047f7cc037b66c646a95b734ef1b69707f78b976dbce7d3b52e1bfd1d51\",\"56247ad0f942ce48ab5e20e88153471cfc23290cf0887b38f7cddbd37b454da3\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=wet_sequence1&agro_start=2026-11-13&agro_end=2026-11-19&pra=pra%3A15163&agro_threshold=1"
+      },
+      {
+        "id": "fact-7d9f47086e800d923bd9ea08",
+        "value": 1,
+        "unit": "jours",
+        "period": [
+          "2026-11-19",
+          "2026-11-19"
+        ],
+        "rule_version": "agro-field-1.0.0",
+        "weather_support": {
+          "pra": "pra:09472",
+          "indicator": "field_frost",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 0,
+          "operator": "below",
+          "support_id": "[\"pra-native-1\",\"ec2db12d88366b8444a50fb255019caba4cee74f7c3dab7d12480e854f84fa28\",\"a9829d1a1fdf2a14e4f12204b84c72080c9cfed2fcdf02a7e1bdfc7922ea3cba\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=field_frost&agro_start=2026-11-19&agro_end=2026-11-19&pra=pra%3A09472&agro_threshold=0"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-27",
+    "evaluated": 2852,
+    "compatibleFacts": 15,
+    "factsBefore": 12,
+    "selectionBytes": 2269,
+    "briefingDeltaBytes": 6649,
+    "counts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 628,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 17,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 622,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 23,
+          "weather_unqualified": 68
+        },
+        "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+      }
+    ],
+    "frostCounts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 25,
+          "no_signal": 613,
+          "presence_unqualified": 0,
+          "presence_absent": 7,
+          "weather_unqualified": 68
+        },
+        "dispositions": "19a361ffdea7cfd3e78062b2befd3fb247a1bf4663163ff64f73d810964c43ae"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 25,
+          "no_signal": 613,
+          "presence_unqualified": 0,
+          "presence_absent": 7,
+          "weather_unqualified": 68
+        },
+        "dispositions": "8f63672e4e450661813e577c78eda9f219c598c7c40c8fe1e5864dc6021a1235"
+      }
+    ],
+    "baselineBytes": 246,
+    "facts": [
+      {
+        "id": "fact-79dc3925d76c35e46fea8578",
+        "value": 7,
+        "unit": "jours",
+        "period": [
+          "2026-11-14",
+          "2026-11-20"
+        ],
+        "rule_version": "agro-analysis-1.0.0",
+        "weather_support": {
+          "pra": "pra:01195",
+          "indicator": "wet_sequence1",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 1,
+          "operator": "longestAtLeast",
+          "support_id": "[\"pra-native-1\",\"19cb83fe0471f290e4992e471ec43fd97a096fa8570b5cd8d49ec4fa1d473386\",\"e935a1b0a9b56bc84a0035012110faf5591c7904548ef4ed7fd92a2ddde17748\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=wet_sequence1&agro_start=2026-11-14&agro_end=2026-11-20&pra=pra%3A01195&agro_threshold=1"
+      },
+      {
+        "id": "fact-aec287e65c44a9b0aa91728e",
+        "value": 1,
+        "unit": "jours",
+        "period": [
+          "2026-11-20",
+          "2026-11-20"
+        ],
+        "rule_version": "agro-field-1.0.0",
+        "weather_support": {
+          "pra": "pra:38217",
+          "indicator": "field_frost",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 0,
+          "operator": "below",
+          "support_id": "[\"pra-native-1\",\"c129b99ae12b35308b5cb424cac929fe851c2270b6fe63cae216e418aeca5eec\",\"ab7880638f353360b6375c0e0581e854fd802576076c273e99310303cfc8a953\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=field_frost&agro_start=2026-11-20&agro_end=2026-11-20&pra=pra%3A38217&agro_threshold=0"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-28",
+    "evaluated": 2852,
+    "compatibleFacts": 17,
+    "factsBefore": 12,
+    "selectionBytes": 2269,
+    "briefingDeltaBytes": 6649,
+    "counts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 628,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 17,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 622,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 23,
+          "weather_unqualified": 68
+        },
+        "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+      }
+    ],
+    "frostCounts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 46,
+          "no_signal": 592,
+          "presence_unqualified": 0,
+          "presence_absent": 7,
+          "weather_unqualified": 68
+        },
+        "dispositions": "caf9caedfd23df5168d3c5e37fffbcf1a99cc17c099f5e9903208734d17d7790"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 48,
+          "no_signal": 592,
+          "presence_unqualified": 0,
+          "presence_absent": 5,
+          "weather_unqualified": 68
+        },
+        "dispositions": "d1d83bb13cd6adec95b1708abc4fc747b77c6e24ed2322c7e298f1e514cd9767"
+      }
+    ],
+    "baselineBytes": 246,
+    "facts": [
+      {
+        "id": "fact-08b545ddf155041a7c698ecb",
+        "value": 7,
+        "unit": "jours",
+        "period": [
+          "2026-11-15",
+          "2026-11-21"
+        ],
+        "rule_version": "agro-analysis-1.0.0",
+        "weather_support": {
+          "pra": "pra:01195",
+          "indicator": "wet_sequence1",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 1,
+          "operator": "longestAtLeast",
+          "support_id": "[\"pra-native-1\",\"19cb83fe0471f290e4992e471ec43fd97a096fa8570b5cd8d49ec4fa1d473386\",\"e935a1b0a9b56bc84a0035012110faf5591c7904548ef4ed7fd92a2ddde17748\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=wet_sequence1&agro_start=2026-11-15&agro_end=2026-11-21&pra=pra%3A01195&agro_threshold=1"
+      },
+      {
+        "id": "fact-f3bb9491d4a90a952301412a",
+        "value": 1,
+        "unit": "jours",
+        "period": [
+          "2026-11-21",
+          "2026-11-21"
+        ],
+        "rule_version": "agro-field-1.0.0",
+        "weather_support": {
+          "pra": "pra:38217",
+          "indicator": "field_frost",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 0,
+          "operator": "below",
+          "support_id": "[\"pra-native-1\",\"c129b99ae12b35308b5cb424cac929fe851c2270b6fe63cae216e418aeca5eec\",\"ab7880638f353360b6375c0e0581e854fd802576076c273e99310303cfc8a953\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=field_frost&agro_start=2026-11-21&agro_end=2026-11-21&pra=pra%3A38217&agro_threshold=0"
+      }
+    ]
+  },
+  {
+    "date": "2026-11-29",
+    "evaluated": 2852,
+    "compatibleFacts": 16,
+    "factsBefore": 12,
+    "selectionBytes": 2269,
+    "briefingDeltaBytes": 6649,
+    "counts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 628,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 17,
+          "weather_unqualified": 68
+        },
+        "dispositions": "ccac5b32a75edfdafbe5d47b7447e474e8aa59904fab7c49117b358ba066ca9e"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 622,
+          "no_signal": 0,
+          "presence_unqualified": 0,
+          "presence_absent": 23,
+          "weather_unqualified": 68
+        },
+        "dispositions": "889aa82b09c59823c013b059c61143efee76ef2609721986c6c2f6cb16c8de6b"
+      }
+    ],
+    "frostCounts": [
+      {
+        "production": "wheat",
+        "counts": {
+          "conditional": 29,
+          "no_signal": 609,
+          "presence_unqualified": 0,
+          "presence_absent": 7,
+          "weather_unqualified": 68
+        },
+        "dispositions": "e3cdcf9a3719dad366ceb8986fdc3948ffe2c71b0d733ac1f1a7a314b71ec503"
+      },
+      {
+        "production": "winter-barley",
+        "counts": {
+          "conditional": 30,
+          "no_signal": 609,
+          "presence_unqualified": 0,
+          "presence_absent": 6,
+          "weather_unqualified": 68
+        },
+        "dispositions": "e88504c37d5d4cbbea54a62f9f61e12936dfbc31805b39a3409c71d5fe1f77df"
+      }
+    ],
+    "baselineBytes": 246,
+    "facts": [
+      {
+        "id": "fact-8a37a408dda026c9b8a27aee",
+        "value": 7,
+        "unit": "jours",
+        "period": [
+          "2026-11-16",
+          "2026-11-22"
+        ],
+        "rule_version": "agro-analysis-1.0.0",
+        "weather_support": {
+          "pra": "pra:01195",
+          "indicator": "wet_sequence1",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 1,
+          "operator": "longestAtLeast",
+          "support_id": "[\"pra-native-1\",\"19cb83fe0471f290e4992e471ec43fd97a096fa8570b5cd8d49ec4fa1d473386\",\"e935a1b0a9b56bc84a0035012110faf5591c7904548ef4ed7fd92a2ddde17748\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=wet_sequence1&agro_start=2026-11-16&agro_end=2026-11-22&pra=pra%3A01195&agro_threshold=1"
+      },
+      {
+        "id": "fact-9f9f7e0d997798577454d83d",
+        "value": 1,
+        "unit": "jours",
+        "period": [
+          "2026-11-22",
+          "2026-11-22"
+        ],
+        "rule_version": "agro-field-1.0.0",
+        "weather_support": {
+          "pra": "pra:38217",
+          "indicator": "field_frost",
+          "nature": "reanalysis",
+          "cycle": null,
+          "threshold": 0,
+          "operator": "below",
+          "support_id": "[\"pra-native-1\",\"c129b99ae12b35308b5cb424cac929fe851c2270b6fe63cae216e418aeca5eec\",\"ab7880638f353360b6375c0e0581e854fd802576076c273e99310303cfc8a953\",{\"catalogue_id\":\"reanalysis-era5-land\",\"dataset_version\":\"era5land-national-20260919-20261018-v1\",\"doi\":\"10.24381/cds.e2161bac\",\"reference_period\":{\"end_year\":2020,\"minimum_years\":24,\"start_year\":1991},\"resolution\":\"0.1 degree CDS regular grid; native approximately 9 km\",\"source_id\":\"era5-land\",\"transformation_version\":\"era5-land-utc-daily-1\"}]",
+          "coverage": 1
+        },
+        "href": "/analyse?production=field&agro=field_frost&agro_start=2026-11-22&agro_end=2026-11-22&pra=pra%3A38217&agro_threshold=0"
+      }
+    ]
+  }
+]

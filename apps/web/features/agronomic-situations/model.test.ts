@@ -9,13 +9,14 @@ import { agronomicSituationsPublished, fao56Documentary, seasonalPublication } f
 import { qualifyCoverage } from "../climate-quality/policy";
 import { calendarDays } from "../national/daily-availability";
 import type { EditorialFact } from "../journal/model";
+import { bindAgronomicFacts } from "./briefing";
 import { editorialSelection, type WeatherFactSupport } from "./editorial";
 import { civilMonth, evaluateSituation, plansFor, regionalGroups, resolveCalendar } from "./model";
 
 const pra = { pra: "pra:01195", label: "Vallée de la Saône", region: "Auvergne-Rhône-Alpes" };
 const plan = plansFor("wet_sequence1")[0];
 const period = { indicator: "wet_sequence1", nature: "reanalysis", start: "2026-11-15",
-  end: "2026-11-15", cycle: null, version: "synthetic" } as const;
+  end: "2026-11-15", cycle: null, version: "synthetic", operator: "longestAtLeast" } as const;
 const complete = qualifyCoverage(1, "sequence", {
   fraction: 1, support_id: "fixture", mask: "native_valid_cells", represented_area_m2: null,
   available_days: 1, expected_days: 1, continuous: true, homogeneous: true,
@@ -155,7 +156,10 @@ describe("rapprochement agronomique hors ligne", () => {
       provenance: ["synthetic"], quality_flags: [], data_freshness: [], href: "/analyse",
     };
     const support: WeatherFactSupport = { id: fact.id, pra: pra.pra, indicator: period.indicator,
-      nature: period.nature, cycle: null, threshold: 1 };
+      nature: period.nature, cycle: null, threshold: 1, operator: period.operator, support_id: "fixture", coverage: 1 };
+    for (const change of [{ cycle: "2026-11-14" }, { coverage: .9 }, { operator: "atLeast" }, { support_id: "other" }]) {
+      expect(editorialSelection([row], [fact], [{ ...support, ...change }]).situations).toHaveLength(0);
+    }
     expect(editorialSelection([row], [], [support]).situations).toHaveLength(0);
     expect(editorialSelection([row], [fact]).situations).toHaveLength(0);
     expect(editorialSelection([row], [fact], [{ ...support, pra: "pra:33128" }]).situations).toHaveLength(0);
@@ -171,4 +175,17 @@ describe("rapprochement agronomique hors ligne", () => {
       weatherFactId: fact.id, rpgYear: 2025, matchedPra: 1,
     });
   });
+});
+
+it("reuses an existing compatible fact and constructs a stable fallback only from qualified input", () => {
+  const row = evaluate(weather);
+  const first = bindAgronomicFacts([row], []);
+  expect(first.selection.situations).toHaveLength(1);
+  expect(first.newFacts).toHaveLength(1);
+  expect(bindAgronomicFacts([row], first.newFacts)).toMatchObject({
+    selection: first.selection,
+    newFacts: [],
+    compatibleFacts: 1,
+  });
+  expect(bindAgronomicFacts([evaluate({ ...weather, value: 0 })], []).newFacts).toEqual([]);
 });

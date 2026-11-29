@@ -1,0 +1,7 @@
+# Briefing et rédaction
+
+`agronomic_selection` est un supplément facultatif du briefing. Il suit le contrat [agronomic-selection-2](../../../contracts/jsonschema/agronomic-selection-2.schema.json). Chaque `weatherFactId` désigne un fait de `national.facts`, enrichi de son support exact. La validation vérifie également le libellé officiel, la date de coupure, l’association et sa référence, le millésime RPG, les conditions et le lien. Les anciennes archives peuvent être lues sans supplément.
+
+Lorsque la sélection est présente, le prompt `editorial-board-fr-8` permet une question de terrain liée au fait, en utilisant le nom exact du territoire et les conditions de l’association. Le texte ordinaire et le secours factuel restent dans les contrats existants. Les protections linguistiques exigent une question locale, interdisent de mêler un fait prévisionnel et contrôlent les extrapolations, les impacts et les stades affirmés. Une question facultative qui fait rejeter la réponse peut être retirée si le restant passe toute la validation. Le résultat original reste dans les diagnostics de la tentative.
+
+La rubrique **Filières** affiche le fait, son contexte agronomique conditionnel, le millésime RPG, les conditions et les liens. L’index léger transporte la sélection et les faits cités. Les vignettes WebP et leur contrôle d’intégrité suivent le chemin OPTI-01. Les liens agronomiques ouvrent des indicateurs météo d’Analyse. Le carrousel du Journal reste indépendant.

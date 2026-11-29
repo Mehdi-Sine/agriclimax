@@ -1,0 +1,106 @@
+{
+  "preparation": {
+    "date": "2026-11-29",
+    "snapshot_id": "c36f2259591f70ac8c5bfd54b73b2d3c477ccec1babe820985ad41da23d69fe3",
+    "agronomy": {
+      "status": "selected",
+      "evaluated": 2852,
+      "eligible": 1309,
+      "exclusions": {
+        "no_signal": 1218,
+        "weather_unqualified": 272,
+        "presence_absent": 53
+      },
+      "compatibleFacts": 16,
+      "selected": 2,
+      "selection_bytes": 2269,
+      "elapsed_ms": 1501
+    },
+    "quality": "fallback_valid",
+    "forecast_archive": "42fcd04820b440eebc26b53ddffd5984fe5916c1b566a54018e792947d013280",
+    "history_rows": 24955,
+    "historical_cartography_status": "disabled",
+    "facts": 14,
+    "elapsed_seconds": 34.98412888400001,
+    "rss_mib": 653.015625,
+    "read_only": true,
+    "openai_calls": 0
+  },
+  "edition_isolee": {
+    "snapshot_id": "8932d1860c2dac89e44a49dca395d406c1e70e38b53c77e5711a5a98ed9398e1",
+    "input_bytes": 125,
+    "edition_id": "198da39355b4122e4577975a6d89ffbcee769b95365469c96ca225fe05fdf89a",
+    "date": "2026-11-29",
+    "validation": {
+      "status": "needs_editorial_review",
+      "errors": [],
+      "review": [
+        "SEMANTIC_REVIEW_REQUIRED"
+      ]
+    },
+    "before_bytes": 58378,
+    "after_bytes": 63671,
+    "input_token_bound_before": 181874,
+    "input_token_bound_after": 188310,
+    "cost_bound_before_eur": 0.233062,
+    "cost_bound_after_eur": 0.240142,
+    "configured_edition_cap_eur": 0.15,
+    "dispatched_token_bound": 87210,
+    "dispatched_cost_bound_eur": 0.128932,
+    "map_request_included": false,
+    "archive_bytes_before": 424338,
+    "archive_bytes_after": 429908,
+    "index_bytes_before": 44787,
+    "index_bytes_after": 50739,
+    "index": {
+      "status": "already_published",
+      "revision": 1,
+      "edition_checksum": "0ca9c5a51c94de9fe0f980b19dec64b9381d13789e4c375b27b25b7c9fe8751e",
+      "bundle_sha256": "74ef3748de96d68c2dad5a306f4a16c5825ec5f95dcc9e6d0b0ac32804a1a56a",
+      "thumbnails": 6,
+      "images": [
+        {
+          "map_id": "41e41855d0c40d6f8d286d1f8ef410dcd866cc6a013db98d2d31f2a69a4aabe3",
+          "sha256": "b52280efc86754580accf350b904ab66ac5c8f9f89f976b4a8ea42d48dfed328",
+          "bytes": 42480
+        },
+        {
+          "map_id": "a3bb801b78f438ba974d9d8d9d92d9260ca06e4e73be9cd81afd211789e53e95",
+          "sha256": "82b781a922b9a8224904d7ace17a316ac99d24faafb1bbf617e0105a226acf0d",
+          "bytes": 41986
+        },
+        {
+          "map_id": "036b7eb2a868451d39daf004d6edb5e9621f200e2737d8d36c8358192c0984db",
+          "sha256": "43e1efdff7cb1f31f048fe412e45338f65074a25363c9aa0457479918aaab4d7",
+          "bytes": 35344
+        },
+        {
+          "map_id": "15ffd93adef72112495512ec525bdfcc7d21a232e9df1a8707dd50967a9300f2",
+          "sha256": "8f8d58acd91aa79c1b6f0075c6fcd603895119379820c141b66fde0b9d966e09",
+          "bytes": 43858
+        },
+        {
+          "map_id": "1dbf29809a614fda41f333a5a7a4e46b4a0ac1bd3b45dc53a8d884be3a5860e6",
+          "sha256": "a0e223dd48fd3a551e03e218588697fe7e8efd4f3e01d139ee434e409c2a5aab",
+          "bytes": 38340
+        },
+        {
+          "map_id": "37be5cb491643465863403d60b8f74028143e2edd4d5dbb143aca0c73a2b682d",
+          "sha256": "10aa83205fc5fe7d563ecdadda93f97c3a2d156a1a82252439c514bee5dc9dda",
+          "bytes": 41566
+        }
+      ]
+    },
+    "openai_calls": 0,
+    "remote_writes": 0
+  },
+  "bundle_js_statics": {
+    "baseline": "3f6d1b9",
+    "files_before": 36,
+    "files_after": 36,
+    "raw_before": 2779916,
+    "raw_after": 2779593,
+    "gzip_before": 816627,
+    "gzip_after": 816479
+  }
+}

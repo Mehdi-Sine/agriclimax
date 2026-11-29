@@ -6,12 +6,12 @@ import type {EditorialBriefingBundle} from "../editorial/briefing";
 import type {Run} from "./archive";
 import {sealArchive} from "./archive";
 import type {Archive} from "./model";
-import {ENGINE,PROMPT_VERSION,CONFIG_VERSION} from "./model";
-import {INSTRUCTIONS} from "./prompt";
+import {ENGINE,CONFIG_VERSION} from "./model";
+import {editorialPrompt} from "./prompt";
 import {validateDraft,assertDraft} from "./validate";
 import {editorialPayload} from "./budget";
 import {readConfig,cost,type AIConfig} from "./config";
-import {ProviderFailure,type Provider,type ProviderResult} from "./provider";
+import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from "./provider";
 import {consultableEdition} from "./consultable";
 import {dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
 import {fallbackDraft} from "./fallback";
@@ -29,6 +29,15 @@ export function operationalConfig(model:string):AIConfig {
  if(!["gpt-6.1-terra","gpt-6-luna"].includes(model)) throw Error("MODEL_NOT_QUALIFIED");
  return {...readConfig({AGRICLIMAX_EDITORIAL_MODEL:model}),enabled:true,max_output_tokens:6000,timeout_ms:120000,
  request_profile:"gpt6-standard-explicit-cache",pricing:{model,version:"diagnostic-estimate-2026-11-09",verified_at:"2026-11-09",input_eur_per_million:model==="gpt-6.1-terra"?1.1:.11,output_eur_per_million:model==="gpt-6.1-terra"?5.5:.55}};
+}
+export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection) {
+ const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?dailyRequest(maps.ranking):undefined;
+ const combined=editorialPayload(briefing,[],proposal);
+ if(!briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
+ const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=config.max_edition_eur;
+ if(fits(combined)) return {payload:combined,map_request_included:!!proposal};
+ const editorial=editorialPayload(briefing);
+ return {payload:fits(editorial)?editorial:null,map_request_included:false};
 }
 export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
  const b=o.briefing,c=o.config;assertBriefing(b);
@@ -49,26 +58,30 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
  let phase="MAP_SELECTION";
  try {
   const candidate=o.prepareSelection?await o.prepareSelection(run.id):o.mapSelection;
-  const request=candidate?.ranking.ranked.some(r=>r.card.admission.eligible)?dailyRequest(candidate.ranking):undefined;
-  if(candidate)await o.store.diagnostic(hash([run.id,"map-selection"]),{kind:"map_selection_request",run_id:run.id,selection:candidate});
   maps=candidate;
+  const {payload,map_request_included}=operationalPayload(b,c,candidate);
+  if(candidate)await o.store.diagnostic(hash([run.id,"map-selection"]),{
+   kind:"map_selection_request",run_id:run.id,selection:candidate,map_request_included,
+  });
+  if(payload===null) throw Error("AGRO09_EDITION_COST_BOUND");
   phase="PROVIDER";
   const started=performance.now();
-  const result=await o.provider(editorialPayload(b,[],request),c,{usageOptional:true,beforeRequest:async metadata=>{
+  const result=await o.provider(payload,c,{usageOptional:true,beforeRequest:async metadata=>{
    await o.store.diagnostic(hash([run.id,"request"]),{kind:"provider_request",run_id:run.id,metadata});
   }});
   // Preserve actual output before scientific/contract admission; diagnostics remain private.
   await o.store.diagnostic(hash([run.id,"response"]),{kind:"provider_response",run_id:run.id,received_at:new Date().toISOString(),result});
   if(result.usage&&result.model===c.model)run.actual_eur=cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing);
   const envelope=result.draft as {draft?:unknown;map_selection?:unknown}|null;
-  const selection=maps?chooseDaily(maps.ranking,maps.maps_sha256,envelope?.map_selection):undefined;
+  const selection=maps?chooseDaily(maps.ranking,maps.maps_sha256,map_request_included?envelope?.map_selection:undefined):undefined;
   phase="ARCHIVE";
   archiving=true;
-  original=await archiveOperationalResult({...o,run,result:{...result,draft:request?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
+  original=await archiveOperationalResult({...o,run,result:{...result,draft:map_request_included?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
   archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store):original;
   consultableEdition(archive);
  } catch(error) {
-  run.error=error instanceof ProviderFailure?error.code:`GENERATION_${phase}_FAILED`;
+  run.error=error instanceof ProviderFailure?error.code:
+    error instanceof Error&&error.message==="AGRO09_EDITION_COST_BOUND"?error.message:`GENERATION_${phase}_FAILED`;
   if(error instanceof ProviderFailure) {
    await o.store.diagnostic(hash([run.id,"error"]),{kind:"provider_error",run_id:run.id,code:error.code,diagnostic:error.diagnostic??null,evidence:error.evidence??null})
     .catch(()=>console.warn("PROVIDER_ERROR_DIAGNOSTIC_FAILED"));
@@ -114,6 +127,23 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
   }
   assertDraft(result.draft);
   let draft=result.draft;
+  // Remove optional agronomic questions only if the remaining draft passes every existing check.
+  const agriculturalIds = new Set(b.agronomic_selection?.situations.map(row => row.weatherFactId) ?? []);
+  if (validation.status === "rejected" && agriculturalIds.size) {
+    const article = draft.article.filter(block => !block.evidence_ids.some(id => agriculturalIds.has(id)));
+    if (article.length < draft.article.length) {
+      const candidate = { ...draft, article };
+      const checked = validateDraft(candidate, b, []);
+      if (checked.status !== "rejected") {
+        await o.store.diagnostic(hash([run.id,"agronomic-edit"]), {
+          kind: "localized_editorial_edit", run_id: run.id, section: "article",
+          reason: "AGRONOMIC_QUESTION_VALIDATION", validation: checked,
+        });
+        draft = candidate;
+        validation = checked;
+      }
+    }
+  }
   // An optional context paragraph can be discarded without paraphrasing its
   // unsupported claim. The provider response remains in the immutable diagnostics.
   if(validation.errors.length===1&&validation.errors[0]==="REGIONAL_EXTRAPOLATION"&&draft.article.filter(block=>block.kind==="fact").length>=3){
@@ -129,12 +159,13 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
     break;
    }
   }
+  const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
   const estimate=result.usage?cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing):null;
   const archive=sealArchive({version:"editorial-archive-1",edition_id:run.id,revision:1,supersedes:null,date:b.edition_date,generated_at:now,
    ...(o.mapSelection?{map_selection:o.mapSelection}:{}),
-   engine:ENGINE,prompt_version:PROMPT_VERSION,config_version:CONFIG_VERSION,mode:"live",status:validation.status,draft,briefing:b,illustrations:[],validation,
+   engine:ENGINE,prompt_version:prompt.version,config_version:CONFIG_VERSION,mode:"live",status:validation.status,draft,briefing:b,illustrations:[],validation,
    receipt:{model:result.model,response_id:result.response_id,usage:result.usage,cost_eur:estimate,duration_ms:o.durationMs,pricing_version:c.pricing.version},
-   prompt_sha256:hash(INSTRUCTIONS),parameters:{model:c.model,max_output_tokens:c.max_output_tokens,request_profile:c.request_profile}});
+   prompt_sha256:hash(prompt.instructions),parameters:{model:c.model,max_output_tokens:c.max_output_tokens,request_profile:c.request_profile}});
   await o.store.save(archive);
   return archive;
 }
@@ -142,9 +173,10 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
 /** A provider failure has no prior archive: reuse its existing attempt FK, never create a paid attempt. */
 export async function archiveProviderFactualFallback(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;runId:string;generatedAt:string;mapSelection?:DailySelection;standaloneReason?:string}) {
  const b=o.briefing,c=o.config,draft=fallbackDraft(b),validation=validateDraft(draft,b);
+ const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
  const archive=sealArchive({version:"editorial-archive-1",edition_id:o.runId,revision:1,supersedes:null,date:b.edition_date,generated_at:o.generatedAt,
-  engine:ENGINE,prompt_version:PROMPT_VERSION,config_version:CONFIG_VERSION,mode:"fallback",status:validation.status,draft,briefing:b,illustrations:[],validation,receipt:null,
-  ...(o.mapSelection?{map_selection:chooseDaily(o.mapSelection.ranking,o.mapSelection.maps_sha256)}:{}),prompt_sha256:hash(INSTRUCTIONS),parameters:{model:c.model,max_output_tokens:c.max_output_tokens}});
+  engine:ENGINE,prompt_version:prompt.version,config_version:CONFIG_VERSION,mode:"fallback",status:validation.status,draft,briefing:b,illustrations:[],validation,receipt:null,
+  ...(o.mapSelection?{map_selection:chooseDaily(o.mapSelection.ranking,o.mapSelection.maps_sha256)}:{}),prompt_sha256:hash(prompt.instructions),parameters:{model:c.model,max_output_tokens:c.max_output_tokens}});
  consultableEdition(archive);
  if(o.standaloneReason) {
   if(!o.store.saveStandaloneFallback)throw Error("STANDALONE_FALLBACK_STORE_REQUIRED");

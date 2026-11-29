@@ -46,6 +46,7 @@ export interface WeatherPeriod {
   end: string;
   cycle: string | null;
   version: string;
+  operator?: string;
 }
 
 export type Plan = ReturnType<typeof plansFor>[number];
@@ -132,6 +133,10 @@ export function evaluateSituation(
     engine_version: ENGINE_VERSION, weather_source_version: data ? period.version : null, weather_version: data?.rule_version ?? null,
     cycle: data && period.nature === "forecast" ? period.cycle : null,
     weather_provenance: data?.provenance ?? [],
+    weather_freshness: data?.data_freshness ?? [],
+    weather_quality: data?.quality_flags ?? [],
+    weather_operator: data ? period.operator ?? null : null,
+    weather_support_id: data?.quality?.evidence.support_id ?? null,
     spatial_coverage: data?.quality?.evidence.fraction ?? null, threshold: data?.parameters.threshold ?? null,
   };
 }

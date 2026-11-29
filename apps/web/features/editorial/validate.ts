@@ -1,3 +1,12 @@
+import Ajv2020 from "ajv/dist/2020";
+import selectionSchema from "../../../../contracts/jsonschema/agronomic-selection-2.schema.json";
+import geography from "../../data/operational/pra-watch-places.json";
+import { agronomicMapPath } from "../agronomic-situations/editorial";
+import { plansFor, resolveCalendar } from "../agronomic-situations/model";
+import { weatherFactId } from "../agronomic-situations/briefing";
+import { ANALYSIS_RULES } from "../agroclimatic/analysis-catalogue";
+import { UNIFIED_AGRO_VERSION } from "../climate-quality/calculate";
+import { SEASON_VERSION, sources } from "../seasonality/registry";
 import Ajv from "ajv";
 import addFormats from "ajv-formats";
 import schema from "../../../../contracts/jsonschema/editorial-briefing-1.schema.json";
@@ -8,6 +17,7 @@ import { hash } from "./temporal";
 const ajv = new Ajv({ strict: true });
 addFormats(ajv);
 const check = ajv.compile<EditorialBriefingBundle>(schema);
+const checkSelection = addFormats(new Ajv2020({ strict: true })).compile(selectionSchema);
 export const BRIEFING_MAX_BYTES = 96 * 1024;
 
 export class BriefingContractError extends Error {
@@ -22,6 +32,41 @@ export function assertBriefing(
     throw Error("EDITORIAL_BRIEFING_BUDGET");
   if (hash({ ...value, bundle_id: undefined }) !== value.bundle_id)
     throw Error("EDITORIAL_BRIEFING_CHECKSUM");
+  const selection = value.agronomic_selection;
+  const supported = value.national.facts.filter(fact => fact.weather_support);
+  if (selection) {
+    if (!checkSelection(selection) || Buffer.byteLength(JSON.stringify(selection)) > 4096 ||
+        new Set(selection.situations.map(row => row.rule)).size !== selection.situations.length ||
+        new Set(selection.situations.map(row => row.weatherFactId)).size !== selection.situations.length ||
+        supported.length !== selection.situations.length) throw Error("EDITORIAL_AGRONOMIC_SELECTION");
+    for (const row of selection.situations) {
+      const fact = supported.find(item => item.id === row.weatherFactId);
+      const support = fact?.weather_support;
+      const place = geography.places.find(item => item.id === row.pra);
+      const plan = support && plansFor(support.indicator).find(item =>
+        item.production.id === row.production && item.window.id === row.rule);
+      const rule = ANALYSIS_RULES.find(item => item.id === support?.indicator);
+      const context = resolveCalendar(row.production, row.period[0], row.region)
+        .find(item => resolveCalendar(row.production, row.period[1], row.region).includes(item));
+      if (!fact || !support || !rule || !plan || !place ||
+          support.pra !== row.pra || place.name !== row.territoryLabel || place.region !== row.region ||
+          support.nature !== row.nature || support.cycle !== row.cycle || support.coverage !== row.coverage ||
+          row.nature !== "reanalysis" || row.cycle !== null || row.period[1] > value.validity.history_cutoff ||
+          support.operator !== rule.operator || support.threshold !== rule.threshold ||
+          fact.rule_version !== (rule.priority ? rule.version : UNIFIED_AGRO_VERSION) ||
+          fact.period[0] !== row.period[0] || fact.period[1] !== row.period[1] ||
+          fact.value !== row.duration || fact.unit !== rule.unit || fact.id !== weatherFactId(fact) ||
+          fact.href !== agronomicMapPath(plan.window.view, rule.id, fact.period, row.pra, support.threshold) ||
+          row.map !== fact.href ||
+          row.rpgSource !== `rpg-${row.rpgYear}` ||
+          (context ? row.context?.label !== context.label || row.context.reference !== sources[context.reference].url : row.context !== null) ||
+          row.source !== sources[plan.window.reference].url || row.conditions !== plan.window.needs ||
+          row.wording !== plan.window.limits || row.cropScope !== plan.presence.scope || row.rulesVersion !== SEASON_VERSION ||
+          row.rpgYear > Number(row.period[0].slice(0, 4)) || row.matchedPra > row.weatherEvaluablePra) {
+        throw Error("EDITORIAL_AGRONOMIC_FACT");
+      }
+    }
+  } else if (supported.length) throw Error("EDITORIAL_AGRONOMIC_FACT");
   const agro = value.agro_field ?? [];
   if (new Set(agro.map(summary => summary.indicator)).size !== agro.length ||
       agro.some(summary =>

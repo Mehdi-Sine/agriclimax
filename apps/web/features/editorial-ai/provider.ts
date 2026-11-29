@@ -45,7 +45,7 @@ export function requestBody(payload: string, c: AIConfig) {
   const { $schema: dialect, title, ...outputSchema } = schema;
   void dialect;
   void title;
-  let dossier:{briefing?: {territorial_watch?: unknown[]};map_selection?: {response_schema: unknown}}={};
+  let dossier:{briefing?: {territorial_watch?: unknown[];agronomic_selection?: {situations?: unknown[]}};map_selection?: {response_schema: unknown}}={};
   try {const value:unknown=JSON.parse(payload);if(value&&typeof value==="object")dossier=value;}catch{/* Legacy plain-text payloads use the original draft schema. */}
   const normalized=providerSchema(dossier.map_selection ? {type:"object",additionalProperties:false,required:["draft","map_selection"],properties:{draft:outputSchema,map_selection:dossier.map_selection.response_schema}} : outputSchema);
   auditSchema(normalized);
@@ -59,7 +59,7 @@ export function requestBody(payload: string, c: AIConfig) {
           prompt_cache_options: { mode: "explicit", ttl: "30m" },
         }
       : {}),
-    instructions: editorialPrompt(!!dossier.briefing?.territorial_watch?.length).instructions,
+    instructions: editorialPrompt(!!dossier.briefing?.territorial_watch?.length, !!dossier.briefing?.agronomic_selection?.situations?.length).instructions,
     input: [{ role: "user", content: [{ type: "input_text", text: payload }] }],
     max_output_tokens: c.max_output_tokens,
     text: {

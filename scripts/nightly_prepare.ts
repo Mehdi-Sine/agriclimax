@@ -11,9 +11,10 @@ import { nationalWatch } from "../apps/web/lib/server/national-watch";
 import { buildEdition } from "../apps/web/features/journal/model";
 import { adaptHistory, compareHistory, reconstructEpisodes, hash, TEMPORAL_VERSION } from "../apps/web/features/editorial/temporal";
 import { buildBriefing, briefingEvents, type BriefingInput, type NewsContext } from "../apps/web/features/editorial/briefing";
+import { enrichWithAgronomy } from "../apps/web/features/editorial/agronomic-enrichment";
 import { BRIEFING_MAX_BYTES } from "../apps/web/features/editorial/validate";
 import { parisDate } from "../apps/web/features/editorial/almanac";
-import { freezeSnapshot, verifySnapshot, cutoffUTC, selectCycles, modelFamily, POLICY, type Cycle } from "../apps/web/features/nightly/snapshot";
+import { freezeSnapshot, verifySnapshot, cutoffUTC, selectCycles, modelFamily, POLICY, type AgronomyDiagnostics, type Cycle } from "../apps/web/features/nightly/snapshot";
 import { editorialRPC, publishedEditions } from "../apps/web/features/editorial-ai/supabase-store";
 import { assessHistory, qualityLimitations } from "../apps/web/features/nightly/data-quality";
 import geography from "../apps/web/data/operational/pra-watch-places.json";
@@ -40,7 +41,7 @@ export async function prepareDossier(options:PreparationOptions) {
   phase("history");
   const historyEntries = catalogue.era5.filter(e=>e.dates.some(d=>d<date));
   const dates = [...new Set(historyEntries.flatMap(e=>e.dates))].filter(d=>d<date).sort().slice(-EDITORIAL_HISTORY_DAYS);
-  const rows = [];
+  const rows: ArchivedDaily[] = [];
   const era5 = new Map<string,Era5Pin>();
   for(const d of dates) {
     const e=historyEntries.find(e=>e.dates.includes(d));
@@ -133,7 +134,7 @@ export async function prepareDossier(options:PreparationOptions) {
         console.warn("EDITORIAL_FIELD_CONTEXT_UNAVAILABLE");
       }
     }
-    const briefing=buildBriefing(base);
+    let briefing=buildBriefing(base);
     if(!base.news) briefing.limitations.push("Lot documentaire T34 indisponible ou non qualifié avant cutoff ; aucune confirmation documentaire ajoutée.");
     briefing.limitations.push(...cycles.map(c=>`Prévisions ${c.model} émises le ${c.emitted_at}, acquises le ${c.acquired_at}; validité ${c.valid_dates[0]}–${c.valid_dates.at(-1)}.`));
     if(selected.quality==="fallback_valid") briefing.limitations.push("Cycle antérieur encore valide : ne pas affirmer une évolution observée sans nouvelle observation comparable.");
@@ -143,6 +144,17 @@ export async function prepareDossier(options:PreparationOptions) {
     }
     if (!briefing.agro_field?.length) delete briefing.agro_field;
     briefing.bundle_id=hash({...briefing,bundle_id:undefined});
+    let agronomy: AgronomyDiagnostics | undefined;
+    if (process.env.AGRICLIMAX_AGRO09_ENABLED === "true") {
+      const enriched = await enrichWithAgronomy(briefing, async () => {
+        if (!rows.length) return [];
+        const { evaluateEditorialAgronomy } = await import("../apps/web/lib/server/editorial-agronomy");
+        return evaluateEditorialAgronomy(rows, historyCutoff);
+      });
+      briefing = enriched.briefing;
+      agronomy = enriched.diagnostics;
+      console.log(JSON.stringify({ event: "editorial_agronomy", edition_date: date, ...agronomy }));
+    }
     // Immutable inputs retained alongside snapshot. Existing methods are reused without changing science.
     let historical_cartography:FrozenHistoricalCartography|undefined;
     let historical_cartography_status="disabled";
@@ -172,6 +184,7 @@ export async function prepareDossier(options:PreparationOptions) {
     const archive = options.readOnly ? inline : manifest;
     phase("snapshot");
     const snapshot = freezeSnapshot(date,cycles,briefing,now,historyQuality,cutoff,options.testOnly || !!territorialWatch);
+    if (agronomy) snapshot.agronomy = agronomy;
     phase("input_archive");
     let encoded;
     if(!options.readOnly || historical_cartography) {
@@ -195,7 +208,7 @@ export async function prepareDossier(options:PreparationOptions) {
     const {id: unused,...body}=snapshot; void unused;
     snapshot.id=hash(body);
     writeFileSync(join(out,"preparation-metrics.json"),JSON.stringify({date,snapshot_id:snapshot.id,
-      quality:snapshot.quality,forecast_archive:forecast?.entry.sha256??null,history_rows:rows.length,
+      agronomy:agronomy??{status:"disabled"},quality:snapshot.quality,forecast_archive:forecast?.entry.sha256??null,history_rows:rows.length,
       input_archive:encoded?.metrics,historical_cartography_status,facts:briefing.national.facts.length,elapsed_seconds:(performance.now()-began)/1000,
       rss_mib:process.memoryUsage().rss/1024**2,read_only:options.readOnly,openai_calls:0}));
     return {snapshot,inputs};

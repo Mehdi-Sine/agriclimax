@@ -21,6 +21,7 @@ import {
   type DailyEvidence,
 } from "./temporal";
 import { buildBriefing } from "./briefing";
+import { enrichWithAgronomy } from "./agronomic-enrichment";
 import { assertBriefing } from "./validate";
 import {
   legacyHistoryDay,
@@ -331,4 +332,14 @@ it("never promotes weak T34 links or a publication from after the editorial date
   });
   expect(future.documentary.weak_matches).toHaveLength(0);
   expect(future.documentary.publications).toHaveLength(0);
+});
+
+it("preserves the factual briefing on a quiet day and on a technical failure", async () => {
+  const briefing = buildBriefing(bundleInput());
+  const empty = await enrichWithAgronomy(briefing, async () => []);
+  expect(empty.briefing).toBe(briefing);
+  expect(empty.diagnostics).toMatchObject({ status: "no_subject", evaluated: 0, selection_bytes: 246 });
+  const failure = await enrichWithAgronomy(briefing, async () => { throw Error("RPG_UNAVAILABLE"); });
+  expect(failure.briefing).toBe(briefing);
+  expect(failure.diagnostics).toMatchObject({ status: "unavailable", reason: "RPG_UNAVAILABLE" });
 });
