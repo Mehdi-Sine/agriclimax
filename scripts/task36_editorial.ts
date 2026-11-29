@@ -127,14 +127,16 @@ async function main() {
   // An interrupted process may have persisted the response before saving the
   // edition. Replay only that response through the same validator/archive engine.
   phase="edition_history";
-  const history=await editorialRPC<{runs:Run[];publications:{archive_id:string}[];diagnostics:{kind?:string;run_id?:string;result?:ProviderResult;received_at?:string;metadata?:{started_at?:string};selection?:DailySelection}[]}>("edition_context",{edition_date:date});
+  const history=await editorialRPC<{runs:Run[];publications:{archive_id:string}[];diagnostics:{kind?:string;run_id?:string;result?:ProviderResult;received_at?:string;metadata?:{started_at?:string};selection?:DailySelection;map_request_included?:boolean}[]}>("edition_context",{edition_date:date});
   if(history.publications.length) {
     output({status:"no_op",reason:"already_consultable",id:history.publications[0].archive_id,paid_calls:0});return;
   }
   for(const prior of history.runs) {
     if(generationOnly)throw Error("EXISTING_ATTEMPT_REQUIRES_RECOVERY");
     let recovered=await store.read(prior.archive_id??prior.id);
-    const savedMaps=history.diagnostics.find(d=>d.kind==="map_selection_request"&&d.run_id===prior.id)?.selection;
+    const savedMapRequest=history.diagnostics.find(d=>d.kind==="map_selection_request"&&d.run_id===prior.id);
+    const savedMaps=savedMapRequest?.selection;
+    const mapRequestIncluded=savedMapRequest?.map_request_included??savedMaps?.ranking.ranked.some(r=>r.card.admission.eligible);
     if(!recovered) {
       const saved=history.diagnostics.find(d=>d.kind==="provider_response"&&d.run_id===prior.id);
       const response=saved?.result;
@@ -142,8 +144,8 @@ async function main() {
       if(response&&!generatedAt) throw Error("RECOVERY_TIMESTAMP_MISSING");
       if(response&&generatedAt) {
        const envelope=response.draft as {draft?:unknown;map_selection?:unknown}|null;
-       const selection=savedMaps?chooseDaily(savedMaps.ranking,savedMaps.maps_sha256,envelope?.map_selection):undefined;
-       try {recovered=await archiveOperationalResult({mapSelection:selection,briefing:snapshot.briefing,config,store,run:prior,result:{...response,draft:savedMaps?.ranking.ranked.some(r=>r.card.admission.eligible)?envelope?.draft:response.draft},
+       const selection=savedMaps?chooseDaily(savedMaps.ranking,savedMaps.maps_sha256,mapRequestIncluded?envelope?.map_selection:undefined):undefined;
+       try {recovered=await archiveOperationalResult({mapSelection:selection,briefing:snapshot.briefing,config,store,run:prior,result:{...response,draft:mapRequestIncluded?envelope?.draft:response.draft},
         generatedAt,durationMs:0});}catch(error){
         if(!(error instanceof Error)||!(error.message.startsWith("DRAFT_CONTRACT")||error.message==="PROVIDER_MODEL_OR_ID_MISMATCH"))throw error;
         recovered=await archiveProviderFactualFallback({briefing:snapshot.briefing,config,store,runId:prior.id,generatedAt,mapSelection:savedMaps});

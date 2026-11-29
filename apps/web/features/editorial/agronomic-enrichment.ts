@@ -19,8 +19,9 @@ export async function enrichWithAgronomy(briefing: EditorialBriefingBundle, eval
       agronomic_selection: selection,
     };
     enriched.bundle_id = hash({ ...enriched, bundle_id: undefined });
-    const exceedsBudget = enriched.national.facts.length > 60 ||
-      Buffer.byteLength(JSON.stringify(enriched)) > BRIEFING_MAX_BYTES;
+    const exceedsBudget = selection.situations.length > 0 && (
+      enriched.national.facts.length > 60 || Buffer.byteLength(JSON.stringify(enriched)) > BRIEFING_MAX_BYTES
+    );
     const useSelection = selection.situations.length > 0 && !exceedsBudget;
     if (useSelection) assertBriefing(enriched);
     const diagnostics: AgronomyDiagnostics = {

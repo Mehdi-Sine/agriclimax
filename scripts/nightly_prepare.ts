@@ -41,7 +41,7 @@ export async function prepareDossier(options:PreparationOptions) {
   phase("history");
   const historyEntries = catalogue.era5.filter(e=>e.dates.some(d=>d<date));
   const dates = [...new Set(historyEntries.flatMap(e=>e.dates))].filter(d=>d<date).sort().slice(-EDITORIAL_HISTORY_DAYS);
-  const rows = [];
+  const rows: ArchivedDaily[] = [];
   const era5 = new Map<string,Era5Pin>();
   for(const d of dates) {
     const e=historyEntries.find(e=>e.dates.includes(d));

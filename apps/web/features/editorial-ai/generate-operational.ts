@@ -11,7 +11,7 @@ import {editorialPrompt} from "./prompt";
 import {validateDraft,assertDraft} from "./validate";
 import {editorialPayload} from "./budget";
 import {readConfig,cost,type AIConfig} from "./config";
-import {ProviderFailure,type Provider,type ProviderResult} from "./provider";
+import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from "./provider";
 import {consultableEdition} from "./consultable";
 import {dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
 import {fallbackDraft} from "./fallback";
@@ -29,6 +29,15 @@ export function operationalConfig(model:string):AIConfig {
  if(!["gpt-6.1-terra","gpt-6-luna"].includes(model)) throw Error("MODEL_NOT_QUALIFIED");
  return {...readConfig({AGRICLIMAX_EDITORIAL_MODEL:model}),enabled:true,max_output_tokens:6000,timeout_ms:120000,
  request_profile:"gpt6-standard-explicit-cache",pricing:{model,version:"diagnostic-estimate-2026-11-09",verified_at:"2026-11-09",input_eur_per_million:model==="gpt-6.1-terra"?1.1:.11,output_eur_per_million:model==="gpt-6.1-terra"?5.5:.55}};
+}
+export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection) {
+ const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?dailyRequest(maps.ranking):undefined;
+ const combined=editorialPayload(briefing,[],proposal);
+ if(!briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
+ const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=config.max_edition_eur;
+ if(fits(combined)) return {payload:combined,map_request_included:!!proposal};
+ const editorial=editorialPayload(briefing);
+ return {payload:fits(editorial)?editorial:null,map_request_included:false};
 }
 export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
  const b=o.briefing,c=o.config;assertBriefing(b);
@@ -49,22 +58,25 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
  let phase="MAP_SELECTION";
  try {
   const candidate=o.prepareSelection?await o.prepareSelection(run.id):o.mapSelection;
-  const request=candidate?.ranking.ranked.some(r=>r.card.admission.eligible)?dailyRequest(candidate.ranking):undefined;
-  if(candidate)await o.store.diagnostic(hash([run.id,"map-selection"]),{kind:"map_selection_request",run_id:run.id,selection:candidate});
   maps=candidate;
+  const {payload,map_request_included}=operationalPayload(b,c,candidate);
+  if(candidate)await o.store.diagnostic(hash([run.id,"map-selection"]),{
+   kind:"map_selection_request",run_id:run.id,selection:candidate,map_request_included,
+  });
+  if(payload===null) throw Error("AGRO09_EDITION_COST_BOUND");
   phase="PROVIDER";
   const started=performance.now();
-  const result=await o.provider(editorialPayload(b,[],request),c,{usageOptional:true,beforeRequest:async metadata=>{
+  const result=await o.provider(payload,c,{usageOptional:true,beforeRequest:async metadata=>{
    await o.store.diagnostic(hash([run.id,"request"]),{kind:"provider_request",run_id:run.id,metadata});
   }});
   // Preserve actual output before scientific/contract admission; diagnostics remain private.
   await o.store.diagnostic(hash([run.id,"response"]),{kind:"provider_response",run_id:run.id,received_at:new Date().toISOString(),result});
   if(result.usage&&result.model===c.model)run.actual_eur=cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing);
   const envelope=result.draft as {draft?:unknown;map_selection?:unknown}|null;
-  const selection=maps?chooseDaily(maps.ranking,maps.maps_sha256,envelope?.map_selection):undefined;
+  const selection=maps?chooseDaily(maps.ranking,maps.maps_sha256,map_request_included?envelope?.map_selection:undefined):undefined;
   phase="ARCHIVE";
   archiving=true;
-  original=await archiveOperationalResult({...o,run,result:{...result,draft:request?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
+  original=await archiveOperationalResult({...o,run,result:{...result,draft:map_request_included?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
   archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store):original;
   consultableEdition(archive);
  } catch(error) {
