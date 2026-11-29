@@ -1,6 +1,6 @@
 {
   "version": "agronomic-candidates-1.0.0",
-  "status": "candidate",
+  "status": "documentary-review",
   "sources": {
     "fao56": {
       "authors": "Allen, Pereira, Raes et Smith",
@@ -9,6 +9,7 @@
       "locator": "FAO Irrigation and Drainage Paper 56, chapitre 6, tableau 12 et notes",
       "url": "https://www.fao.org/4/x0490e/x0490e0b.htm",
       "consulted": "2026-11-29",
+      "rights": "© FAO 1998, tous droits réservés. La notice originale exige une autorisation préalable de reproduction.",
       "reuse": "Référence et synthèse originale. Aucun tableau, coefficient ou calendrier reproduit."
     }
   },
@@ -16,6 +17,7 @@
     {
       "id": "fao56-standard-etc",
       "source": "fao56",
+      "operational": false,
       "indicator": "Évapotranspiration de la culture en conditions standard, ETc = Kc × ET0",
       "unit": "mm/j",
       "domain": "Cultures bien conduites sans stress. Les coefficients tabulés de mi-cycle et de fin de cycle ont un climat de référence subhumide.",

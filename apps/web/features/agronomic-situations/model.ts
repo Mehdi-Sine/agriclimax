@@ -5,7 +5,7 @@ import { inSeason, type AgronomicBrief } from "../seasonality/model";
 import { seasonalPublication } from "../seasonality/publication";
 import { SEASON_VERSION, sources } from "../seasonality/registry";
 
-export const ENGINE_VERSION = "agronomic-situations-1.0.0";
+export const ENGINE_VERSION = "agronomic-situations-1.1.0";
 const admitted = seasonalPublication(false);
 const DAY = 86_400_000;
 
@@ -59,10 +59,11 @@ export function evaluateSituation(
   const years = indicator?.years.filter(year => Number.isInteger(year) && year <= Number(period.start.slice(0, 4))) ?? [];
   const year = Math.max(...years);
   const agriculture = indicator && agriculturalValue(row, indicator.years, year);
-  const hasPresence = indicator?.id === `${presence.indicator}-surf-pra` && indicator.production === presence.indicator && indicator.scale === "pra" && indicator.unit === "ha" && row?.code === territory.pra.slice(4) &&
+  const qualifiedPresence = indicator?.id === `${presence.indicator}-surf-pra` && indicator.production === presence.indicator && indicator.scale === "pra" && indicator.unit === "ha" && row?.code === territory.pra.slice(4) &&
     /^rpg(?:-|$)/.test(indicator.source_id) && Boolean(indicator.sha256) &&
     agriculture?.status === "available" && agriculture.value !== null &&
-    Number.isFinite(agriculture.value) && agriculture.value > 0;
+    Number.isFinite(agriculture.value) && agriculture.value >= 0;
+  const hasPresence = qualifiedPresence && agriculture.value! > 0;
   const days = (Date.parse(period.end) - Date.parse(period.start)) / DAY + 1;
   const threshold = weather?.parameters.threshold;
   const expectedThreshold = window.indicator === "hot" ? threshold :
@@ -81,7 +82,7 @@ export function evaluateSituation(
 
   const data = qualified && weather ? weather : undefined;
   const state = !data ? "weather_unqualified" : data.value === 0 ? "no_signal" :
-    !hasPresence ? "presence_unqualified" : "conditional";
+    !qualifiedPresence ? "presence_unqualified" : !hasPresence ? "presence_absent" : "conditional";
   const reference = sources[window.reference];
   const evidence: AgronomicBrief["evidence"][number][] = [];
   if (hasPresence) evidence.push({
@@ -90,7 +91,7 @@ export function evaluateSituation(
     quality_flags: ["historical_rpg_declaration"],
   });
   else evidence.push({
-    kind: "abstention", about: "presence", reason: "Présence RPG qualifiée indisponible pour ce rapprochement.",
+    kind: "abstention", about: "presence", reason: qualifiedPresence ? "Surface nulle dans le millésime RPG." : "Présence RPG qualifiée indisponible pour ce rapprochement.",
     data_freshness: "", provenance: [], quality_flags: [],
   });
 
@@ -130,6 +131,7 @@ export function evaluateSituation(
     state, brief, region: territory.region, association: window.id,
     engine_version: ENGINE_VERSION, weather_source_version: data ? period.version : null, weather_version: data?.rule_version ?? null,
     cycle: data && period.nature === "forecast" ? period.cycle : null,
+    weather_provenance: data?.provenance ?? [],
     spatial_coverage: data?.quality?.evidence.fraction ?? null, threshold: data?.parameters.threshold ?? null,
   };
 }
@@ -151,7 +153,8 @@ export function regionalGroups(rows: readonly Situation[]) {
   return [...groups].map(([key, group]) => ({
     key, region: group[0].region, production: group[0].brief.production,
     evaluable: new Set(group.map(row => row.brief.territory.pra)).size,
-    situations: group.filter(row => row.state === "conditional").sort((a, b) =>
+    situations: [...new Map(group.filter(row => row.state === "conditional")
+      .map(row => [row.brief.territory.pra, row])).values()].sort((a, b) =>
       b.brief.hazard!.value - a.brief.hazard!.value || a.brief.territory.pra.localeCompare(b.brief.territory.pra)),
   })).filter(group => group.situations.length).sort((a, b) =>
     b.situations.length - a.situations.length || a.key.localeCompare(b.key));

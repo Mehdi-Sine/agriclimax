@@ -66,6 +66,7 @@ function TerritorialResults({ plan, payload, collection, select }: {
   return <>
     <p>{count("conditional")} rapprochements conditionnels sur {rows.length} PRA examinées.
       {" "}{count("no_signal")} sans signal météo selon le seuil choisi.
+      {" "}{count("presence_absent")} avec signal et surface déclarée nulle.
       {" "}{count("presence_unqualified")} avec signal et présence agricole insuffisamment documentée.
       {" "}{count("weather_unqualified")} avec météo insuffisamment qualifiée pour cette règle.</p>
     {groups.map(group => <Region key={group.key} group={group} plan={plan} select={select} />)}

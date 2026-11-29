@@ -30,7 +30,7 @@ export function useAgroclimatic(
   active: boolean,
   collection: PraCollection | null,
   availability: NationalAvailability | null,
-  situationsPreview = false,
+  situationsPublished = false,
 ) {
   const search = useSearchParams(),
     pathname = usePathname();
@@ -658,7 +658,7 @@ export function useAgroclimatic(
   const exportQuery = new URLSearchParams({ indicator: rule.id, start, end, summary: "1", compare: "previous" });
   const summary = (
     <>
-    {situationsPreview && resource.data && collection && <AgronomicSituations
+    {situationsPublished && resource.data && collection && <AgronomicSituations
       payload={resource.data} collection={collection} select={id => change({ pra: id })} /> }
     <section
       className="unified-method"

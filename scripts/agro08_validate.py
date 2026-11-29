@@ -6,8 +6,8 @@ import sys
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "contracts/jsonschema/agronomic-selection-1.schema.json"
-DEFAULT = ROOT / "docs/codex/AGRO-08/evidence/rejeu.json"
+SCHEMA = ROOT / "contracts/jsonschema/agronomic-selection-2.schema.json"
+DEFAULT = ROOT / "docs/codex/AGRO-08/evidence/qualification.json"
 
 
 def main() -> None:
@@ -21,9 +21,13 @@ def main() -> None:
         validator.validate(selection)
         size = len(json.dumps(selection, ensure_ascii=False, separators=(",", ":")).encode())
         assert size == report["selectionBytes"] <= 4096
+        fact_ids = {fact["id"] for fact in report["briefingFacts"]}
         for entry in selection["situations"]:
+            assert entry["weatherFactId"] in fact_ids
             assert entry["matchedPra"] <= entry["weatherEvaluablePra"]
-        assert sum(report["counts"].values()) == 2 * 713
+        assert len(report["counts"]) == 2
+        for production in report["counts"]:
+            assert sum(production["counts"].values()) == 713
     print(f"{len(reports)} sélections conformes au schéma et au budget.")
 
 

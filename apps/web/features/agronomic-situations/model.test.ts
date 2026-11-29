@@ -1,9 +1,15 @@
+import Ajv2020 from "ajv/dist/2020";
+import addFormats from "ajv-formats";
+import selectionSchema from "../../../../contracts/jsonschema/agronomic-selection-2.schema.json";
 import { describe, expect, it, vi } from "vitest";
 import type { AgriculturalDataset } from "../agriculture/model";
-import type { AgroResult } from "../agroclimatic/calculate";
+import { calculate, type AgroResult } from "../agroclimatic/calculate";
+import { ANALYSIS_RULES } from "../agroclimatic/analysis-catalogue";
+import { agronomicSituationsPublished, fao56Documentary, seasonalPublication } from "../seasonality/publication";
 import { qualifyCoverage } from "../climate-quality/policy";
 import { calendarDays } from "../national/daily-availability";
-import { editorialSelection } from "./editorial";
+import type { EditorialFact } from "../journal/model";
+import { editorialSelection, type WeatherFactSupport } from "./editorial";
 import { civilMonth, evaluateSituation, plansFor, regionalGroups, resolveCalendar } from "./model";
 
 const pra = { pra: "pra:01195", label: "Vallée de la Saône", region: "Auvergne-Rhône-Alpes" };
@@ -48,6 +54,7 @@ describe("rapprochement agronomique hors ligne", () => {
     expect(evaluate({ ...weather, territoryId: "pra:33128" }).state).toBe("weather_unqualified");
     expect(evaluate({ ...weather, parameters: { threshold: 2 } }).state).toBe("weather_unqualified");
     expect(evaluate({ ...weather, value: 0 }).state).toBe("no_signal");
+    expect(evaluate(weather, { ...dataset, rows: [{ ...dataset.rows[0], values: [0, 0] }] }).state).toBe("presence_absent");
     expect(evaluate(weather, { ...dataset, rows: [] }).state).toBe("presence_unqualified");
     expect(evaluate(weather, { ...dataset, rows: [{ ...dataset.rows[0], code: "33128" }] }).state).toBe("presence_unqualified");
     expect(evaluateSituation(plan, pra, { ...period, nature: "forecast" }, weather, dataset, dataset.rows[0]).state).toBe("weather_unqualified");
@@ -114,13 +121,54 @@ describe("rapprochement agronomique hors ligne", () => {
     expect(result.brief.evidence).toContainEqual(expect.objectContaining({ kind: "abstention", about: "impact" }));
   });
 
+  it.each([
+    ["wet_sequence1", 1, 0.99, 1, 1.01, [0, 1, 1]],
+    ["field_dry_sequence", 1, 0.99, 1, 1.01, [1, 0, 0]],
+    ["field_frost", 0, -0.01, 0, 0.01, [1, 0, 0]],
+    ["frost", 0, -0.01, 0, 0.01, [1, 0, 0]],
+    ["hot", 30, 29.99, 30, 30.01, [0, 0, 1]],
+  ] as const)("applique la comparaison météo de %s sous, au et au-dessus du seuil", (id, threshold, below, exact, above, expected) => {
+    const rule = ANALYSIS_RULES.find(item => item.id === id)!;
+    const actual = [below, exact, above].map(value => calculate(pra.pra, [{
+      pra: pra.pra, date: period.start, values: { [rule.variables[0]]: value },
+      complete: true, compatible: true, nature: "reanalysis", source: "synthetic", run: null,
+      freshness: "synthetic", provenance: ["synthetic"], quality_flags: [],
+    }], period.start, period.end, rule, threshold).value);
+    expect(actual).toEqual(expected);
+  });
+
+  it("sépare la publication dans Analyse des références documentaires et des modèles", () => {
+    expect(agronomicSituationsPublished).toBe(true);
+    expect(new Set(fao56Documentary).size).toBe(18);
+    expect(fao56Documentary).not.toContain("permanent-grassland");
+    expect(fao56Documentary).not.toContain("temporary-grassland");
+    expect(new Set(seasonalPublication(false).flatMap(item => item.associations.map(rule => rule.id))).size).toBe(5);
+    expect(plansFor("fao56-standard-etc")).toEqual([]);
+  });
+
   it("groupe sur des supports comparables et borne la synthèse", () => {
     const row = evaluate(weather);
     expect(regionalGroups([row, evaluate({ ...weather, value: 0 })])[0].evaluable).toBe(1);
-    expect(editorialSelection([row], () => undefined).situations).toHaveLength(0);
-    expect(editorialSelection([row], () => "a".repeat(5000)).situations).toHaveLength(0);
-    expect(editorialSelection([row], () => "weather-fact-1").situations[0]).toMatchObject({
-      weatherFactId: "weather-fact-1", matchedPra: 1, rpgYear: 2025,
+    const fact: EditorialFact = {
+      id: "fact-abcdef", text: "Jour humide", value: 1, unit: "jours",
+      period: [period.start, period.end], source: "synthetic", rule_version: "synthetic",
+      provenance: ["synthetic"], quality_flags: [], data_freshness: [], href: "/analyse",
+    };
+    const support: WeatherFactSupport = { id: fact.id, pra: pra.pra, indicator: period.indicator,
+      nature: period.nature, cycle: null, threshold: 1 };
+    expect(editorialSelection([row], [], [support]).situations).toHaveLength(0);
+    expect(editorialSelection([row], [fact]).situations).toHaveLength(0);
+    expect(editorialSelection([row], [fact], [{ ...support, pra: "pra:33128" }]).situations).toHaveLength(0);
+    expect(editorialSelection([row], [fact], [{ ...support, indicator: "wet_days1" }]).situations).toHaveLength(0);
+    expect(editorialSelection([row], [{ ...fact, value: 2 }], [support]).situations).toHaveLength(0);
+    expect(editorialSelection([row], [{ ...fact, period: ["2026-11-14", period.end] }], [support]).situations).toHaveLength(0);
+    expect(editorialSelection([{ ...row, brief: { ...row.brief, territory: { ...pra, label: "é".repeat(2500) } } }], [fact], [support]).situations).toHaveLength(0);
+    const output = editorialSelection([row, row], [fact], [support]);
+    const validate = addFormats(new Ajv2020()).compile(selectionSchema);
+    expect(validate(output), JSON.stringify(validate.errors)).toBe(true);
+    expect(output.situations).toHaveLength(1);
+    expect(output.situations[0]).toMatchObject({
+      weatherFactId: fact.id, rpgYear: 2025, matchedPra: 1,
     });
   });
 });

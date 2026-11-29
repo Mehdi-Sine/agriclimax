@@ -1,7 +1,7 @@
 import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { windows } from "../apps/web/features/seasonality/model";
-import { seasonalPublication } from "../apps/web/features/seasonality/publication";
+import { fao56Documentary, seasonalPublication } from "../apps/web/features/seasonality/publication";
 import { productions } from "../apps/web/features/seasonality/registry";
 import candidates from "../docs/codex/AGRO-08/candidats.json";
 
@@ -11,7 +11,7 @@ const lines = [
   "# Couverture par production",
   "",
   "Une référence documentaire peut se limiter à une échelle de stades ou à un domaine expérimental.",
-  "Un repère ou une association admise conserve son périmètre. Les correspondances FAO restent candidates.",
+  "Un repère ou une association admise conserve son périmètre. L’admission FAO est documentaire.",
   "",
   "| Production | Références AGRO-07 | RPG PRA | Calendrier admis | Historique admis | Sensibilités admises / candidates | FAO 56 |",
   "| --- | ---: | --- | --- | --- | --- | --- |",
@@ -19,7 +19,7 @@ const lines = [
     const entry = publication.get(production.id);
     const admitted = entry?.associations.length ?? 0;
     const count = windows.filter(window => window.productions.includes(production.id)).length;
-    return `| ${production.label} | ${production.references.length} | ${production.presence?.scope ?? "—"} | ${entry?.calendar ? "Oui" : "—"} | ${entry?.historical ? "Oui" : "—"} | ${admitted} / ${count - admitted} | ${fao.has(production.id) ? "Candidate" : "—"} |`;
+    return `| ${production.label} | ${production.references.length} | ${production.presence?.scope ?? "—"} | ${entry?.calendar ? "Oui" : "—"} | ${entry?.historical ? "Oui" : "—"} | ${admitted} / ${count - admitted} | ${fao56Documentary.some(id => id === production.id) ? "Admise · documentation" : fao.has(production.id) ? "Candidate" : "—"} |`;
   }),
   "",
   "Les volumes figurent dans [COUTS.md](COUTS.md).",
