@@ -45,9 +45,21 @@ export function requestBody(payload: string, c: AIConfig) {
   const { $schema: dialect, title, ...outputSchema } = schema;
   void dialect;
   void title;
-  let dossier:{briefing?: {territorial_watch?: unknown[];agronomic_selection?: {situations?: unknown[]}};map_selection?: {response_schema: unknown}}={};
+  let dossier:{briefing?: {territorial_watch?: unknown[];agronomic_selection?: {situations?: {weatherFactId?: unknown}[]}};map_selection?: {response_schema: unknown}}={};
   try {const value:unknown=JSON.parse(payload);if(value&&typeof value==="object")dossier=value;}catch{/* Legacy plain-text payloads use the original draft schema. */}
-  const normalized=providerSchema(dossier.map_selection ? {type:"object",additionalProperties:false,required:["draft","map_selection"],properties:{draft:outputSchema,map_selection:dossier.map_selection.response_schema}} : outputSchema);
+  const situations = dossier.briefing?.agronomic_selection?.situations;
+  const localIds = (Array.isArray(situations) ? situations : []).flatMap(row =>
+    typeof row?.weatherFactId === "string" && /^fact-[a-f0-9]{24}$/.test(row.weatherFactId) ? [row.weatherFactId] : []);
+  const figures = outputSchema.properties.key_figures;
+  const draftSchema = localIds.length ? {
+    ...outputSchema, properties: { ...outputSchema.properties, key_figures: { ...figures, items: {
+      anyOf: [figures.items, {
+        type: "object", additionalProperties: false, required: ["local_fact_id"],
+        properties: { local_fact_id: { type: "string", enum: localIds } },
+      }],
+    } } },
+  } : outputSchema;
+  const normalized=providerSchema(dossier.map_selection ? {type:"object",additionalProperties:false,required:["draft","map_selection"],properties:{draft:draftSchema,map_selection:dossier.map_selection.response_schema}} : draftSchema);
   auditSchema(normalized);
   return {
     model: c.model,
@@ -120,6 +132,7 @@ export function openAIProvider(
       output?: { type: string; content?: { type: string; text?: string }[] }[];
       usage?: {
         input_tokens: number;
+        input_tokens_details?: { cached_tokens?: number };
         output_tokens: number;
         output_tokens_details?: { reasoning_tokens?: number };
       };
@@ -132,9 +145,12 @@ export function openAIProvider(
     const content = data.output?.flatMap((o) => o.content ?? []) ?? [];
     const texts = content.filter((c) => c.type === "output_text");
     const u = data.usage;
+    const cached = u?.input_tokens_details?.cached_tokens;
     const usage = u
       ? {
           input_tokens: u.input_tokens,
+          ...(typeof cached === "number" && Number.isSafeInteger(cached) && cached >= 0 && cached <= u.input_tokens
+            ? { cached_tokens: cached } : {}),
           output_tokens: u.output_tokens,
           reasoning_tokens: u.output_tokens_details?.reasoning_tokens ?? 0,
         }

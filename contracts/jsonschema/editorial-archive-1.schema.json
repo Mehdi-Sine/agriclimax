@@ -715,6 +715,10 @@
                   "type": "number",
                   "minimum": 0
                 },
+                "cached_tokens": {
+                  "type": "integer",
+                  "minimum": 0
+                },
                 "output_tokens": {
                   "type": "number",
                   "minimum": 0

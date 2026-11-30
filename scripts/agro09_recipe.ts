@@ -17,6 +17,7 @@ import { CONFIG_VERSION, ENGINE, type Archive, type Block } from "../apps/web/fe
 import { editorialPrompt } from "../apps/web/features/editorial-ai/prompt";
 import { assertBriefing } from "../apps/web/features/editorial/validate";
 import { validateDraft } from "../apps/web/features/editorial-ai/validate";
+import { resolveLocalFigureReferences } from "../apps/web/features/editorial-ai/local-figure";
 import { editorialPayload } from "../apps/web/features/editorial-ai/budget";
 import { inputTokenBound } from "../apps/web/features/editorial-ai/provider";
 import { cost } from "../apps/web/features/editorial-ai/config";
@@ -57,9 +58,32 @@ async function main() {
   draft.article.push(question);
   const validation = validateDraft(draft, briefing);
   assert.notEqual(validation.status, "rejected", JSON.stringify(validation));
+  const resolved = resolveLocalFigureReferences({
+    ...draft, key_figures: [{ local_fact_id: situation.weatherFactId }],
+  }, briefing) as typeof draft;
+  assert.deepEqual(validateDraft(resolved, briefing).errors, []);
+  const figure = resolved.key_figures[0];
+  for (const [change, error] of [
+    [{ scope: "regional_sample" }, "AGRONOMIC_FIGURE_SCOPE"],
+    [{ region: "Bretagne" }, "FIGURE_REGION"],
+    [{ pra_id: null }, "PRA_ATTRIBUTION"],
+    [{ nature: "forecast" }, "FIGURE_NATURE"],
+    [{ value: figure.value + 1 }, "FIGURE_MISMATCH"],
+  ] as const) {
+    const invalid = { ...draft, key_figures: [{ ...figure, ...change }] };
+    assert.ok(validateDraft(resolveLocalFigureReferences(invalid, briefing), briefing).errors.includes(error));
+  }
+  for (const reference of [
+    { local_fact_id: "missing" },
+    { local_fact_id: situation.weatherFactId, value: figure.value + 1 },
+  ]) {
+    const invalid = { ...draft, key_figures: [reference] };
+    assert.deepEqual(validateDraft(resolveLocalFigureReferences(invalid, briefing), briefing).errors, ["DRAFT_CONTRACT"]);
+  }
   for (const text of [
     `Dans le territoire ${situation.territoryLabel}, la pluie a provoqué des dommages agricoles. Que vérifier ?`,
     `Dans le territoire ${situation.territoryLabel}, les céréales sont en cours de tallage. Que vérifier ?`,
+    `${question.text} Les céréales ont subi un dommage.`,
   ]) {
     const invalid = { ...draft, article: [...draft.article.slice(0, -1), { ...question, text }] };
     assert.equal(validateDraft(invalid, briefing).status, "rejected");

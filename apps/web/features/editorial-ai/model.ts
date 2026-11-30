@@ -1,9 +1,9 @@
 import type { EditorialBriefingBundle } from "../editorial/briefing";
 import type { JournalMapData } from "../journal/ui/map-data";
 export const ENGINE = "editorial-ai-1";
-export const PROMPT_VERSION = "editorial-board-fr-7";
-export const AGRONOMIC_PROMPT_VERSION = "editorial-board-fr-8";
-export const STRICT_BOARD_VERSIONS = ["editorial-board-fr-4", "editorial-board-fr-5", "editorial-board-fr-6", PROMPT_VERSION, AGRONOMIC_PROMPT_VERSION];
+export const PROMPT_VERSION = "editorial-board-fr-9";
+export const AGRONOMIC_PROMPT_VERSION = "editorial-board-fr-10";
+export const STRICT_BOARD_VERSIONS = ["editorial-board-fr-4", "editorial-board-fr-5", "editorial-board-fr-6", "editorial-board-fr-7", "editorial-board-fr-8", PROMPT_VERSION, AGRONOMIC_PROMPT_VERSION];
 export const CONFIG_VERSION = "editorial-config-1";
 export interface Block {
   text: string;
@@ -61,6 +61,7 @@ export type PublicationStatus =
   | "published";
 export interface Usage {
   input_tokens: number;
+  cached_tokens?: number;
   output_tokens: number;
   reasoning_tokens: number;
 }
