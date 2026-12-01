@@ -17,7 +17,9 @@ const frenchCounts = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "
 const frenchDate = (date: string) => new Intl.DateTimeFormat("fr-FR", {
   day: "numeric", month: "long", timeZone: "UTC",
 }).format(new Date(date));
-const localEvidenceLimitation = "La réanalyse ERA5-Land décrit une période historique et n’est pas une observation de terrain. Les déclarations historiques du RPG ne prouvent pas la présence actuelle d’une culture ni son stade.";
+const localEvidenceLimitation =
+  "La réanalyse ERA5-Land décrit une période historique et n’est pas une observation de terrain. Les déclarations historiques du RPG ne prouvent pas la présence actuelle d’une culture ni son stade.";
+const novemberEvidenceLimitation = "Les données historiques citées sont des réanalyses, non des observations de terrain ; elles concernent les périodes de novembre indiquées. Le RPG documente des déclarations historiques et ne prouve pas la présence actuelle d’une culture ou son stade.";
 
 // Historical drafts sometimes append a single explanation to their question.
 // Check the entire explanation against the cited local measure.
@@ -31,10 +33,16 @@ function localQuestionShape(text: string, fact: EditorialBriefingBundle["nationa
     const period = start === end ? `le ${start}` :
       start.split(" ")[1] === end.split(" ")[1] ? `du ${start.split(" ")[0]} au ${end}` : `du ${start} au ${end}`;
     return [String(fact.value), frenchCounts[fact.value]].some(count => count &&
-      trailing === `La réanalyse ERA5-Land indique une suite de ${count} jours humides ${period} ; elle ne décrit pas l’état actuel du sol.`);
+      [
+        `La réanalyse ERA5-Land indique une suite de ${count} jours humides ${period} ; elle ne décrit pas l’état actuel du sol.`,
+        `${period[0].toUpperCase()}${period.slice(1)}, la réanalyse ERA5-Land indique dans ce territoire une suite maximale de ${count} jours humides consécutifs. Cette réanalyse ne décrit pas l’état d’une parcelle.`,
+      ].includes(trailing));
   }
   return fact.weather_support?.indicator === "field_frost" && start === end && fact.value === 1 &&
-    trailing === `La réanalyse ERA5-Land indique du gel météorologique le ${start}, sans renseigner les conditions à la parcelle.`;
+    [
+      `La réanalyse ERA5-Land indique du gel météorologique le ${start}, sans renseigner les conditions à la parcelle.`,
+      `La réanalyse ERA5-Land indique du gel météorologique dans ce territoire le ${start}.`,
+    ].includes(trailing);
 }
 const check = new Ajv({ strict: true }).compile<EditorialDraft>(schema);
 export function assertDraft(value: unknown): asserts value is EditorialDraft {
@@ -163,7 +171,9 @@ export function validateDraft(
       errors.push("FORECAST_WITHOUT_EVIDENCE");
     const agronomic = block.evidence_ids.flatMap(id => agronomicFacts.get(id) ?? []);
     const localLimitation = d.limitations.includes(block) && block.kind === "limitation" &&
-      agronomic.length === block.evidence_ids.length && !block.seasonal_ids.length && block.text === localEvidenceLimitation;
+      agronomic.length === block.evidence_ids.length && !block.seasonal_ids.length && (block.text === localEvidenceLimitation ||
+        (block.text === novemberEvidenceLimitation && agronomic.every(row =>
+          row.period.every(date => date.slice(5, 7) === "11"))));
     if (agronomic.length && !localLimitation && (block.kind !== "question" ||
       agronomic.some(row => !localQuestionShape(block.text, facts.get(row.weatherFactId)!)) ||
       agronomic.some(row => !block.text.includes(row.territoryLabel)) ||
