@@ -7,7 +7,9 @@
 
 ## Reprise ciblée
 
-Les cinq projections actuellement lues ont passé le contrôle index, révision, checksum et WebP. La projection supplémentaire par rapport au relevé OPTI-02 est le secours du 30 novembre, révision 2 (`104a6d28…`, six WebP). Sa raison d'absence au moment du premier relevé reste à confirmer dans le journal de publication. Le 30 novembre sert d'abord l'édition live récupérée (`2feaecc7…`, six WebP) et le 1er décembre sert le secours de révision 2 (`aaedcd06…`, cinq WebP). [Vérifications](evidence/projections-verifiees.json)
+La cinquième date de la cohorte OPTI-02 est le 27 novembre, révision 1 (`0912d90a…`). Son manifeste de cartes a été créé à 6 h 17 (Paris), avant la fusion de la première publication légère à 17 h 48 le même jour. La production initiale ne pouvait donc pas créer cet index. La clé reste absente au relevé OPTI-03. [Fusion OPTI-01](https://github.com/Mehdi-Sine/agriclimax/pull/118)
+
+Les cinq projections actuellement lues couvrent quatre dates et ont passé le contrôle index, révision, checksum et WebP. La cinquième projection appartient au secours du 30 novembre, révision 2 (`104a6d28…`, six WebP). Le 30 novembre sert d'abord l'édition live récupérée (`2feaecc7…`, six WebP) et le 1er décembre sert le secours de révision 2 (`aaedcd06…`, cinq WebP). [Vérifications](evidence/projections-verifiees.json)
 
 La liste `consultable` du relevé patrimonial identifie les 16 révisions avec bundle et sans index, du 12 au 27 novembre. Quatre révisions antérieures ont une voie d'illustrations historiques et aucun manifeste de bundle à cette clé. Ne pas les passer au backfill de bundle sans preuve supplémentaire. [Identifiants et tailles](evidence/archives.json)
 
