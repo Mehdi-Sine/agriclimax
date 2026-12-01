@@ -1,0 +1,544 @@
+{
+  "resources": {
+    "db": 207050419,
+    "buckets": [
+      {
+        "bucket_id": "pra-climate-archives",
+        "objects": 1526,
+        "bytes": 859744584
+      }
+    ],
+    "families": [
+      {
+        "family": "forecast-native",
+        "objects": 576,
+        "bytes": 338432038,
+        "min": "2026-11-21T18:09:20.725183+00:00",
+        "max": "2026-12-01T01:37:49.531916+00:00"
+      },
+      {
+        "family": "forecast-masks",
+        "objects": 723,
+        "bytes": 316881462,
+        "min": "2026-11-15T23:52:24.697502+00:00",
+        "max": "2026-11-21T18:09:19.298393+00:00"
+      },
+      {
+        "family": "editorial-inputs",
+        "objects": 23,
+        "bytes": 95129284,
+        "min": "2026-11-09T11:05:32.139117+00:00",
+        "max": "2026-12-01T05:16:50.259549+00:00"
+      },
+      {
+        "family": "edition-maps",
+        "objects": 42,
+        "bytes": 85120501,
+        "min": "2026-11-12T07:17:15.31294+00:00",
+        "max": "2026-12-01T05:50:10.214372+00:00"
+      },
+      {
+        "family": "weather",
+        "objects": 24,
+        "bytes": 13453319,
+        "min": "2026-11-06T08:50:29.281354+00:00",
+        "max": "2026-12-01T01:27:08.388828+00:00"
+      },
+      {
+        "family": "era5",
+        "objects": 28,
+        "bytes": 6965331,
+        "min": "2026-11-06T09:12:17.342448+00:00",
+        "max": "2026-12-01T02:06:56.291378+00:00"
+      },
+      {
+        "family": "support",
+        "objects": 28,
+        "bytes": 2302763,
+        "min": "2026-11-06T12:28:16.097334+00:00",
+        "max": "2026-12-01T02:06:52.211743+00:00"
+      },
+      {
+        "family": "journal",
+        "objects": 26,
+        "bytes": 1095557,
+        "min": "2026-11-28T17:36:08.670943+00:00",
+        "max": "2026-12-01T05:50:23.209375+00:00"
+      },
+      {
+        "family": "candidates",
+        "objects": 11,
+        "bytes": 198934,
+        "min": "2026-11-15T09:12:56.068956+00:00",
+        "max": "2026-11-30T11:27:25.848722+00:00"
+      },
+      {
+        "family": "catalogues",
+        "objects": 43,
+        "bytes": 133814,
+        "min": "2026-11-09T19:02:05.683827+00:00",
+        "max": "2026-12-01T02:07:00.932482+00:00"
+      },
+      {
+        "family": "catalogue.json",
+        "objects": 1,
+        "bytes": 29450,
+        "min": "2026-11-06T08:50:33.248466+00:00",
+        "max": "2026-12-01T02:06:58.538914+00:00"
+      },
+      {
+        "family": "current.json",
+        "objects": 1,
+        "bytes": 2131,
+        "min": "2026-11-06T12:10:34.310984+00:00",
+        "max": "2026-12-01T02:07:03.747585+00:00"
+      }
+    ],
+    "pg": {
+      "indexes": 50085888,
+      "toast": 48029696,
+      "dead_estimate": 424
+    },
+    "largest": [
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "pra_climatology_daily",
+        "bytes": 51740672,
+        "indexes": 16457728,
+        "toast": 8192,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "pra_daily",
+        "bytes": 29810688,
+        "indexes": 13344768,
+        "toast": 8192,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "climate_references",
+        "bytes": 15351808,
+        "indexes": 950272,
+        "toast": 8192,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "pra_batches",
+        "bytes": 15228928,
+        "indexes": 786432,
+        "toast": 6971392,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "pra_climatology_normals",
+        "bytes": 12730368,
+        "indexes": 6053888,
+        "toast": 8192,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "pra_territories",
+        "bytes": 11419648,
+        "indexes": 319488,
+        "toast": 9789440,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "editorial_diagnostics",
+        "bytes": 8912896,
+        "indexes": 106496,
+        "toast": 8339456,
+        "n_dead_tup": 51
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "editorial_archives",
+        "bytes": 8593408,
+        "indexes": 16384,
+        "toast": 8568832,
+        "n_dead_tup": 3
+      },
+      {
+        "schemaname": "storage",
+        "relname": "objects",
+        "bytes": 7757824,
+        "indexes": 6266880,
+        "toast": 8192,
+        "n_dead_tup": 48
+      },
+      {
+        "schemaname": "public",
+        "relname": "spatial_ref_sys",
+        "bytes": 7315456,
+        "indexes": 212992,
+        "toast": 8192,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "bps_systems_experimental_basins",
+        "bytes": 4939776,
+        "indexes": 16384,
+        "toast": 4726784,
+        "n_dead_tup": 0
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "relname": "bpa_elevage_experimental_basins",
+        "bytes": 4407296,
+        "indexes": 16384,
+        "toast": 4317184,
+        "n_dead_tup": 0
+      }
+    ],
+    "ops": [
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_acquisitions"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_admin_mail"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_archives"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_control"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_diagnostics"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_publications"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_reviews"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_runs"
+      },
+      {
+        "schemaname": "agriclimax_private",
+        "tablename": "editorial_snapshots"
+      }
+    ]
+  },
+  "operations": {
+    "sampled_at": "2026-12-01T10:53:02.753754+00:00",
+    "controls": {
+      "ai_enabled": true,
+      "emergency_stop": false,
+      "acquisition_enabled": true,
+      "publication_enabled": false
+    },
+    "acquisitions": [
+      {
+        "edition_date": "2026-11-27",
+        "source": "era5",
+        "state": "success",
+        "attempts": 2,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-27",
+        "source": "forecast",
+        "state": "retryable_failure",
+        "attempts": 3,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-27",
+        "source": "news",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-27",
+        "source": "observations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-27",
+        "source": "stations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-28",
+        "source": "era5",
+        "state": "success",
+        "attempts": 2,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-28",
+        "source": "forecast",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-28",
+        "source": "news",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-28",
+        "source": "observations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-28",
+        "source": "stations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-29",
+        "source": "era5",
+        "state": "success",
+        "attempts": 2,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-29",
+        "source": "forecast",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-29",
+        "source": "news",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-29",
+        "source": "observations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-29",
+        "source": "stations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-30",
+        "source": "era5",
+        "state": "success",
+        "attempts": 2,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-30",
+        "source": "forecast",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-30",
+        "source": "news",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-30",
+        "source": "observations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-11-30",
+        "source": "stations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-12-01",
+        "source": "era5",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-12-01",
+        "source": "forecast",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-12-01",
+        "source": "news",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-12-01",
+        "source": "observations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      },
+      {
+        "edition_date": "2026-12-01",
+        "source": "stations",
+        "state": "success",
+        "attempts": 1,
+        "lease_until": null
+      }
+    ],
+    "leases": 105,
+    "runs": [
+      {
+        "edition_date": "2026-11-27",
+        "state": "completed",
+        "actual_eur": 0.087014
+      },
+      {
+        "edition_date": "2026-11-28",
+        "state": "completed",
+        "actual_eur": 0.085258
+      },
+      {
+        "edition_date": "2026-11-29",
+        "state": "completed",
+        "actual_eur": 0.086783
+      },
+      {
+        "edition_date": "2026-11-30",
+        "state": "completed",
+        "actual_eur": 0
+      },
+      {
+        "edition_date": "2026-11-30",
+        "state": "completed",
+        "actual_eur": 0
+      },
+      {
+        "edition_date": "2026-11-30",
+        "state": "completed",
+        "actual_eur": 0.041554
+      },
+      {
+        "edition_date": "2026-12-01",
+        "state": "completed",
+        "actual_eur": 0.039511
+      },
+      {
+        "edition_date": "2026-12-01",
+        "state": "completed",
+        "actual_eur": 0
+      }
+    ],
+    "journal": [
+      {
+        "id": "2feaecc76ab4dde75cc1baf0843100dea703e6aea27b8b8d3b6cd78d317f8a36",
+        "indexes": 1,
+        "webps": 6
+      },
+      {
+        "id": "430d418a6d8412e41ab49811f75a67f9c08b9cd1764bc3592322d5f2080e46ef",
+        "indexes": 1,
+        "webps": 2
+      },
+      {
+        "id": "585cd3fb02c5c63f3d2cf857bf74f88401e0a99f9b512775d22c1299b88680a7",
+        "indexes": 1,
+        "webps": 2
+      },
+      {
+        "id": "aaedcd06b414cde1bd2a7af8683fc5b982c1898047705e1d47596f5d09bacf2e",
+        "indexes": 1,
+        "webps": 5
+      }
+    ],
+    "cron": [
+      {
+        "jobname": "agriclimax-t36-watchdog",
+        "schedule": "*/15 * * * *",
+        "active": true
+      }
+    ]
+  },
+  "locks": {
+    "leases": [
+      {
+        "state": "retryable_failure",
+        "rows": 8,
+        "tokens": 8,
+        "leases": 0,
+        "max_lease_until": null
+      },
+      {
+        "state": "success",
+        "rows": 97,
+        "tokens": 97,
+        "leases": 0,
+        "max_lease_until": null
+      }
+    ],
+    "running_editorial": 0,
+    "advisory_locks": 0,
+    "bucket": {
+      "public": false,
+      "mime": [
+        "application/gzip",
+        "application/json",
+        "image/webp"
+      ],
+      "file_size_limit": 8388608
+    },
+    "sizes_missing": 0,
+    "latest_cron": [
+      {
+        "status": "succeeded",
+        "start_time": "2026-12-01T10:45:00.208875+00:00",
+        "end_time": "2026-12-01T10:45:01.956294+00:00"
+      },
+      {
+        "status": "succeeded",
+        "start_time": "2026-12-01T10:30:00.176091+00:00",
+        "end_time": "2026-12-01T10:30:01.708027+00:00"
+      },
+      {
+        "status": "succeeded",
+        "start_time": "2026-12-01T10:15:00.442568+00:00",
+        "end_time": "2026-12-01T10:15:03.795727+00:00"
+      }
+    ]
+  }
+}

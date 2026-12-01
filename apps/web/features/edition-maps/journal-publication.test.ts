@@ -75,6 +75,21 @@ it("publishes verified WebP and its index once, preserving edition and map ident
     expect(report.headers.get("cache-control")).toBe("no-store");
     expect(Buffer.from(await report.arrayBuffer())).toEqual(webp);
     expect(await publishJournal(archive,bundle,restartedStore)).toMatchObject({status:"already_published"});
+    vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL","https://storage.example.invalid");
+    vi.stubEnv("SUPABASE_SECRET_KEY","test-key");
+    const storageRead = vi.fn()
+      .mockResolvedValueOnce(new Response(null,{status:503}))
+      .mockResolvedValueOnce(new Response(new Uint8Array(webp)));
+    vi.stubGlobal("fetch",storageRead);
+    const getThumbnail = () => readJournalThumbnail(publication,ref.map_id,ref.sha256);
+    const failed = await Promise.allSettled([getThumbnail(),getThumbnail()]);
+    expect(failed.map(result => result.status)).toEqual(["rejected","rejected"]);
+    expect(storageRead).toHaveBeenCalledTimes(1);
+    const retried = await Promise.all([getThumbnail(),getThumbnail()]);
+    expect(retried.map(raw => Buffer.from(raw!))).toEqual([webp,webp]);
+    expect(storageRead).toHaveBeenCalledTimes(2);
+    vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","local");
     await writeFile(join(root,"journal/v1",id,ref.map_id,`${ref.sha256}.webp`), Buffer.alloc(webp.length));
     await expect(readJournalThumbnail(publication,ref.map_id,ref.sha256,restartedStore)).rejects.toThrow("JOURNAL_THUMBNAIL_CHECKSUM");
     url.searchParams.delete("cached");

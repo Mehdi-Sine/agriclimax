@@ -74,12 +74,36 @@ export function encodeJournalPublication(publication: JournalPublication) {
   return index;
 }
 
-export async function readJournalThumbnail(p: JournalPublication, mapId: string, checksum: string, store = journalObjectStore()) {
+const thumbnailReads = new Map<string, Promise<Uint8Array>>();
+
+export async function readJournalThumbnail(p: JournalPublication, mapId: string, checksum: string, store?: MapObjectStore) {
   const ref = p.thumbnails.find(t => t.map_id === mapId && t.sha256 === checksum);
   if (!ref) return null;
-  const raw = await store.read(journalImagePath(p.edition.edition_id, ref), journalThumbnailLimit);
-  if (!raw || raw.byteLength !== ref.bytes || journalObjectDigest(raw) !== ref.sha256) throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
-  return raw;
+  const path = journalImagePath(p.edition.edition_id, ref);
+  async function verifiedRead(backend: MapObjectStore, expectedBytes: number) {
+    const raw = await backend.read(path, journalThumbnailLimit);
+    if (!raw || raw.byteLength !== expectedBytes || journalObjectDigest(raw) !== checksum)
+      throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
+    return raw;
+  }
+  // Publisher and verification commands explicitly read back from their own store.
+  if (store) return verifiedRead(store, ref.bytes);
+  const existing = thumbnailReads.get(path);
+  if (existing) {
+    const raw = await existing;
+    if (raw.byteLength !== ref.bytes) throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
+    return raw;
+  }
+
+  const backend = journalObjectStore();
+  if (thumbnailReads.size >= 48) return verifiedRead(backend, ref.bytes);
+  const pending = verifiedRead(backend, ref.bytes);
+  thumbnailReads.set(path, pending);
+  try {
+    return await pending;
+  } finally {
+    thumbnailReads.delete(path);
+  }
 }
 
 export function publishedJournalCards(edition: ConsultableEdition, p: JournalPublication) {
