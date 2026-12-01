@@ -48,7 +48,19 @@ export async function GET(request: Request) {
   try {
     const edition = (await operationalEditions()).find(e => e.edition_id === id);
     if (!edition) return Response.json({status: "absent"}, {status: 404, headers: noStore});
-    const {view, bundle} = await editionMaps(edition), map = bundle?.maps.find(m => m.id === mapId);
+    if (process.env.AGRICLIMAX_MAP_PREVIEW_ENABLED !== "true") {
+      const publication = await readJournalPublication(id).catch(() => null);
+      const ref = publication?.thumbnails.find(t => t.map_id === mapId);
+      if (publication && ref && publication.edition.checksum === edition.checksum && publication.edition.date === edition.date) {
+        const etag = `"${ref.sha256}"`;
+        const headers = {"Content-Type":"image/webp", "X-Content-Type-Options":"nosniff", ETag:etag,
+          "Cache-Control":"public, max-age=86400, stale-while-revalidate=604800"};
+        if (request.headers.get("if-none-match") === etag) return new Response(null, {status:304, headers});
+        const raw = await readJournalThumbnail(publication, mapId, ref.sha256).catch(() => null);
+        if (raw) return new Response(new Uint8Array(raw), {headers});
+      }
+    }
+    const {view, bundle} = await editionMaps(edition, "legacy_thumbnail"), map = bundle?.maps.find(m => m.id === mapId);
     if (!map) return Response.json({status: view.status, code: view.code}, {status: view.status === "error" ? 503 : 404, headers: noStore});
     // Published rendering is frozen by the bundle version; rollout changes cannot repaint an archive.
     const exhaustive = map.rendering?.version === 'couv06-history-1' || (coverageEnabledFor(map.nature) && view.status === 'preview');

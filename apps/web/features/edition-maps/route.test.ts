@@ -1,9 +1,11 @@
 import {it,expect,vi,beforeEach} from "vitest";
 vi.mock("server-only",()=>({}));
 vi.mock("../../lib/server/editorial-published",()=>({operationalEditions:vi.fn()}));
+vi.mock("../../lib/server/journal-publication",()=>({publishedMapCatalogue:vi.fn()}));
 vi.mock("../../lib/server/edition-maps",()=>({editionMaps:vi.fn()}));
 import {operationalEditions} from "../../lib/server/editorial-published";
 import {editionMaps} from "../../lib/server/edition-maps";
+import {publishedMapCatalogue} from "../../lib/server/journal-publication";
 import {GET} from "../../app/api/journal/maps/route";
 import {unpackConsultable,verifyConsultable} from "../editorial-ai/consultable";
 import bootstrap from "../../data/editorial/consultable-bootstrap.json";
@@ -43,5 +45,13 @@ it("does not borrow maps for an older edition or after integrity/read failure",a
 it("rejects unknown/path traversal IDs before a storage read",async()=>{
   expect((await GET(request("id=../../secret"))).status).toBe(400);
   expect((await GET(request(`id=${"0".repeat(64)}`))).status).toBe(404);
+  expect(editionMaps).not.toHaveBeenCalled();
+});
+
+it("serves the same catalogue without opening the full bundle when the index includes it",async()=>{
+  const view={status:"published" as const,code:"MAP_PUBLISHED",bundle_sha256:bundle.sha256,maps:bundle.maps.map(mapInfo)};
+  vi.mocked(publishedMapCatalogue).mockResolvedValue(view);
+  const response=await GET(request(`id=${edition.edition_id}&date=${edition.date}`));
+  expect(await response.json()).toEqual({edition_id:edition.edition_id,edition_checksum:edition.checksum,...view});
   expect(editionMaps).not.toHaveBeenCalled();
 });

@@ -35,7 +35,7 @@ async function main(){
     const admitted = (await operationalEditions(archive.date)).some(edition =>
       edition.edition_id === archive.edition_id && edition.checksum === archive.checksum);
     if (!admitted) throw Error("JOURNAL_EDITION_NOT_CONSULTABLE");
-    const existing = await readPublishedMaps(archive);
+    const existing = await readPublishedMaps(archive, undefined, "backfill");
     if (!existing) throw Error("MAP_NOT_PUBLISHED");
     if (process.argv.includes("--execute")) {
       const control=await editorialRPC<{emergency_stop:boolean}>("control");
@@ -55,7 +55,7 @@ async function main(){
     const control=await editorialRPC<{emergency_stop:boolean}>("control");
     if(control.emergency_stop)throw Error("EMERGENCY_STOP");
     // Machine qualification is explicit; this is not a human scientific certification.
-    const prior=await readPublishedMaps(archive);
+    const prior=await readPublishedMaps(archive, undefined, "nightly");
     if(prior){if(prior.sha256!==bundle.sha256)throw Error("MAP_IMMUTABLE_CONFLICT");await optionalJournalProjection(archive,prior);console.log(JSON.stringify({status:"already_published",edition_id:id}));return;}
     const approval:MapApproval={bundle_sha256:bundle.sha256,reviewer:"automatic:experimental-integrity-1",reviewed_at:new Date().toISOString(),scope:"descriptive_maps"};
     await publishMapBundle(bundle,approval);

@@ -5,7 +5,7 @@ import {gunzipSync} from "node:zlib";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {verifyBundle,sealBundle,sealMap,publicationPath,type EditionMapBundle,type MapApproval} from "./model";
-import {publishMapBundle,readPublishedMaps,editionMaps} from "../../lib/server/edition-maps";
+import {encodeMapBundle,publishMapBundle,readPublishedMaps,editionMaps} from "../../lib/server/edition-maps";
 import type {MapObjectStore} from "../../lib/server/immutable-map-storage";
 const real=JSON.parse(gunzipSync(readFileSync(new URL("../../../../docs/codex/INT-01/evidence/real-map-bundle.json.gz",import.meta.url))).toString()) as EditionMapBundle;
 const edition={edition_id:real.edition_id,checksum:real.edition_checksum,date:real.edition_date};
@@ -20,7 +20,7 @@ class MemoryStore implements MapObjectStore {
   }
 }
 const dirs:string[]=[];
-afterEach(()=>{vi.unstubAllEnvs();dirs.splice(0).forEach(p=>rmSync(p,{recursive:true,force:true}));});
+afterEach(()=>{vi.unstubAllGlobals();vi.unstubAllEnvs();dirs.splice(0).forEach(p=>rmSync(p,{recursive:true,force:true}));});
 describe("real frozen edition, immutable map companion",()=>{
   it("retains 713 official identities, six Corsican PRA, NULLs and original dates",()=>{
     expect(verifyBundle(real,edition)).toBe(real);
@@ -88,3 +88,43 @@ describe("real frozen edition, immutable map companion",()=>{
     expect(store.writes).toBe(2);expect(await readPublishedMaps(edition,store)).toEqual(small);
   });
 });
+
+it("reuses verified compressed bytes when cycling through more than three editions", async () => {
+  const store = new MemoryStore();
+  const {sha256, ...body} = real;
+  void sha256;
+  const editions = [];
+  let baseline = 0;
+  let coldManifestBytes = 0;
+  const passes = 13;
+  for (const sample of ["a", "b", "c", "d"]) {
+    const bundle = sealBundle({...body, edition_id:sample.repeat(64), maps:[real.maps[0]]});
+    const exact = {...edition, edition_id:bundle.edition_id};
+    await publishMapBundle(bundle, {...approval, bundle_sha256:bundle.sha256}, store);
+    editions.push(exact);
+    const encoded = encodeMapBundle(bundle);
+    baseline += encoded.bytes.byteLength * passes;
+    coldManifestBytes += store.objects.get(publicationPath(exact))!.byteLength;
+  }
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://storage.example.invalid");
+  vi.stubEnv("SUPABASE_SECRET_KEY", "test-key");
+  let bundleBytes = 0;
+  let manifestBytes = 0;
+  vi.stubGlobal("fetch", async (url: URL) => {
+    const key = url.pathname.split("/pra-climate-archives/")[1];
+    const raw = await store.read(key);
+    if (!raw) return new Response(null, {status:404});
+    if (key.endsWith(".gz")) bundleBytes += raw.byteLength;
+    else manifestBytes += raw.byteLength;
+    return new Response(new Uint8Array(raw));
+  });
+  for (let pass = 0; pass < passes; pass++) {
+    for (const exact of editions) {
+      expect((await readPublishedMaps(exact))?.maps).toEqual([real.maps[0]]);
+    }
+  }
+  expect(bundleBytes * passes).toBe(baseline);
+  expect(manifestBytes).toBe(coldManifestBytes * passes);
+  expect((bundleBytes + manifestBytes) / (baseline + manifestBytes)).toBeLessThan(0.1);
+  console.info(JSON.stringify({passes,bundles:editions.length,baseline,bundleBytes,manifestBytes}));
+}, 30_000);

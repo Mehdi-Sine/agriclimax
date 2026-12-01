@@ -40,8 +40,10 @@ def main():
         growth[name] = {
             "current": value,
             "observed_delta": delta,
+            "estimated_delta_1d": round(delta / days),
             "estimated_delta_7d": round(delta * 7 / days),
             "estimated_level_30d": round(value + max(delta, 0) * 30 / days),
+            "estimated_delta_365d": round(delta * 365 / days),
             "estimated_level_365d": round(value + max(delta, 0) * 365 / days),
         }
 
@@ -58,8 +60,21 @@ def main():
             quota_status[resource] = {
                 **item, "ratio": ratio, "remaining": quota - value, "threshold_percent": threshold,
             }
+    retention_review = None
+    if "retention_review" in current:
+        observed_at = datetime.fromisoformat(current["observed_at"])
+        candidates = current["retention_review"]
+        retention_review = {
+            "status": "dependency_review_required",
+            "windows_days": {
+                str(window): [candidate for candidate in candidates
+                              if (observed_at - datetime.fromisoformat(candidate["last_updated"])).days >= window]
+                for window in (7, 14, 30)
+            },
+        }
+
     print(json.dumps({"window_days": days, "metrics": growth, "openai": current["editorial_7d"],
-                      "confirmed_provider_usage": quota_status},
+                      "confirmed_provider_usage": quota_status, "retention_review": retention_review},
                      ensure_ascii=False, indent=2))
 
 

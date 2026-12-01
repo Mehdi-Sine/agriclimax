@@ -1,0 +1,16 @@
+# Optimisations et projections légères
+
+- Le lecteur conserve trois bundles décodés et jusqu'à 96 Mio d'octets compressés vérifiés en mémoire par instance. Les requêtes concurrentes pour la même référence partagent la lecture en cours. Les contrôles de taille, SHA-256, identité de l'édition et contenu scientifique restent au point de lecture. Les manifestes de publication sont toujours consultés. Le cache disparaît au redémarrage.
+- Les nouveaux index incluent le catalogue Cartes complet sans lignes ni géométries. La page Cartes et l'API catalogue le consomment directement. Les index précédents conservent le chemin de compatibilité. Les liens historiques sans SHA peuvent réutiliser un WebP vérifié de la bonne édition et conservent le rendu historique en cas d'absence.
+- La publication contrôle les octets renvoyés par les deux écritures immuables. Elle réutilise cette preuve au lieu de télécharger le même blob pour une deuxième validation. Les contrôles de révision, des 713 PRA, de provenance et de couverture du bundle subsistent.
+- Un index confirmé absent est mémorisé pendant 60 secondes par instance. Les erreurs restent réessayables immédiatement. La production nocturne active désormais la projection par défaut via son workflow. Le réglage explicite reste disponible pour le repli, et un incident projection conserve le signal `JOURNAL_PROJECTION_PENDING` et la voie historique.
+
+## Reprise ciblée
+
+Les cinq projections actuellement lues ont passé le contrôle index, révision, checksum et WebP. La projection supplémentaire par rapport au relevé OPTI-02 est le secours du 30 novembre, révision 2 (`104a6d28…`, six WebP). Sa raison d'absence au moment du premier relevé reste à confirmer dans le journal de publication. Le 30 novembre sert d'abord l'édition live récupérée (`2feaecc7…`, six WebP) et le 1er décembre sert le secours de révision 2 (`aaedcd06…`, cinq WebP). [Vérifications](evidence/projections-verifiees.json)
+
+La liste `consultable` du relevé patrimonial identifie les 16 révisions avec bundle et sans index, du 12 au 27 novembre. Quatre révisions antérieures ont une voie d'illustrations historiques et aucun manifeste de bundle à cette clé. Ne pas les passer au backfill de bundle sans preuve supplémentaire. [Identifiants et tailles](evidence/archives.json)
+
+1. Commencer par le 27 novembre, le chemin le plus lu (14 GET). La simulation de `scripts/int01_maps.ts journal-projection <id>` a lu son bundle une fois (6 330 949 octets). Elle a produit 49 985 octets d'index et 75 916 octets de WebP, sans acquisition ni appel OpenAI. [Résultat](evidence/simulation-projection-27.json)
+2. Après fusion approuvée, lancer le workflow existant **Edition maps** en `publish-projection` pour cet ID, sur `main` avec `AGRICLIMAX_JOURNAL_PROJECTION_ENABLED=true`. Puis contrôler le Journal historique, les vignettes et les liens Cartes de la même révision.
+3. Étendre en priorité du 22 au 26 novembre, puis du 12 au 21 selon le volume constaté. Le total des 16 bundles est 53 450 005 octets pour un passage. Compter en plus les petits manifestes et les échanges du registre. Vérifier après chaque lot le stock ajouté, les SHA des vignettes et les octets évités. Pour éviter une double lecture de chaque bundle, réserver la simulation distante aux premiers cas des lots.

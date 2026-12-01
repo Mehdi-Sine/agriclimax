@@ -23,7 +23,7 @@ async function ArchivedCarousel({edition}: {edition: ConsultableEdition}) {
   const cards = projection && publishedJournalCards(edition, projection);
   if (cards) return <JournalMapCarousel cards={cards}/>;
   const {editionMaps} = await import("../../lib/server/edition-maps");
-  const {view} = await editionMaps(edition);
+  const {view} = await editionMaps(edition, "journal_carousel");
   return <JournalMapCarousel
     cards={journalMapCards(view, edition.edition_id, edition.date, edition.map_selection)}
     preview={view.status === "preview"}

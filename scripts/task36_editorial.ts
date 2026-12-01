@@ -27,6 +27,9 @@ let phase="admission";
 function publishExperimentalMaps(archive:Archive|{edition_id:string}) {
  phase="experimental_maps";
  const result=spawnSync(process.execPath,["--conditions=react-server","apps/web/node_modules/tsx/dist/cli.mjs","scripts/int01_maps.ts","publish-experimental",archive.edition_id],{env:process.env,encoding:"utf8",timeout:300000,maxBuffer:1024*1024});
+ for(const line of result.stdout?.split("\n") ?? []) {
+   if(line.startsWith('{"event":"edition_map_bundle_read",')) console.info(line);
+ }
  if(result.status!==0)throw Error("EXPERIMENTAL_MAP_PUBLICATION_FAILED");
  if(result.stderr?.includes("JOURNAL_PROJECTION_PENDING")) console.warn("JOURNAL_PROJECTION_PENDING");
 }
@@ -159,7 +162,7 @@ async function main() {
     if(recovered) {
       phase="archive_recovery";
       const publicState=prior.state==="completed"||(prior.state==="outcome_unknown"&&recovered.mode==="fallback");
-      if(publicState && recovered.validation.status!=="rejected" && prior.archive_id===recovered.edition_id && await readPublishedMaps(recovered)) {
+      if(publicState && recovered.validation.status!=="rejected" && prior.archive_id===recovered.edition_id && await readPublishedMaps(recovered, undefined, "nightly")) {
         output({status:"no_op",reason:"already_consultable",id:recovered.edition_id,checksum:recovered.checksum,paid_calls:0});return;
       }
       if(recovered.validation.status==="rejected"){

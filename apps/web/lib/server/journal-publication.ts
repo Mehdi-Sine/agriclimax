@@ -2,7 +2,7 @@ import "server-only";
 import {createHash} from "node:crypto";
 import {verifyConsultable, type ConsultableEdition} from "../../features/editorial-ai/consultable";
 import {journalMapCards, THUMBNAIL_VERSION} from "../../features/edition-maps/carousel-model";
-import type {EditionMapsView} from "../../features/edition-maps/model";
+import type {EditionMapInfo, EditionMapsView} from "../../features/edition-maps/model";
 import type {MapObjectStore} from "./immutable-map-storage";
 
 import {journalObjectStore} from "./journal-object-storage";
@@ -19,6 +19,7 @@ export type JournalPublication = {
   edition: ConsultableEdition;
   view: EditionMapsView;
   thumbnails: Thumbnail[];
+  map_catalogue?: EditionMapInfo[];
 };
 
 export function journalIndexPath(id: string) {
@@ -45,10 +46,20 @@ function decode(raw: Uint8Array, id: string): JournalPublication {
         sha.test(t.sha256) && Number.isSafeInteger(t.bytes) && t.bytes > 0 && t.bytes <= journalThumbnailLimit) ||
       journalMapCards(p.view, id, edition.date, edition.map_selection).length !== p.view.maps.length)
     throw Error("JOURNAL_PUBLICATION_BINDING");
+  if (p.map_catalogue !== undefined) {
+    const catalogue = p.map_catalogue;
+    if (!Array.isArray(catalogue) || catalogue.length > 40 ||
+        new Set(catalogue.map(m => m.id)).size !== catalogue.length ||
+        catalogue.some(m => !sha.test(m.id) || !m.coverage ||
+          ![m.coverage.whole, m.coverage.partial, m.coverage.missing].every(n => Number.isInteger(n) && n >= 0) ||
+          m.coverage.whole + m.coverage.partial + m.coverage.missing !== 713) ||
+        p.view.maps.some(m => JSON.stringify(m) !== JSON.stringify(catalogue.find(c => c.id === m.id))))
+      throw Error("JOURNAL_MAP_CATALOGUE");
+  }
   return p;
 }
 
-const missingIndexTtlMs = 15_000;
+const missingIndexTtlMs = 60_000;
 const cache = new Map<string, {value: Promise<JournalPublication | null>; expiresAt: number}>();
 export async function readJournalPublication(id: string, store?: MapObjectStore): Promise<JournalPublication | null> {
   if (store) {
@@ -112,6 +123,13 @@ export async function readJournalThumbnail(p: JournalPublication, mapId: string,
   } finally {
     thumbnailReads.delete(path);
   }
+}
+
+export async function publishedMapCatalogue(edition: Pick<ConsultableEdition, "edition_id" | "checksum" | "date">): Promise<EditionMapsView | undefined> {
+  if (process.env.AGRICLIMAX_MAP_PREVIEW_ENABLED === "true") return;
+  const p = await readJournalPublication(edition.edition_id).catch(() => null);
+  if (p?.map_catalogue && p.edition.checksum === edition.checksum && p.edition.date === edition.date)
+    return {...p.view, maps: p.map_catalogue};
 }
 
 export function publishedJournalCards(edition: ConsultableEdition, p: JournalPublication) {
