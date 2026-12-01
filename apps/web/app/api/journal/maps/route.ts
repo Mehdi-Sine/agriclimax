@@ -1,6 +1,7 @@
 import {editionForecastRendering} from '../../../../lib/server/edition-forecast';
 import {operationalEditions} from "../../../../lib/server/editorial-published";
 import {editionMaps} from "../../../../lib/server/edition-maps";
+import {publishedMapCatalogue} from "../../../../lib/server/journal-publication";
 export async function GET(request:Request){
   const p=new URL(request.url).searchParams,id=p.get("id"),mapId=p.get("map"),date=p.get("date");
   const headers={"Cache-Control":"no-store"};
@@ -8,7 +9,9 @@ export async function GET(request:Request){
   try{
     const edition=(await operationalEditions(date||undefined)).find(a=>a.edition_id===id&&(!date||a.date===date));
     if(!edition)return Response.json({status:"absent",code:"EDITION_NOT_FOUND"},{status:404,headers});
-    const {view,bundle}=await editionMaps(edition);
+    const catalogue = !mapId ? await publishedMapCatalogue(edition) : undefined;
+    if (catalogue) return Response.json({edition_id:id,edition_checksum:edition.checksum,...catalogue},{headers});
+    const {view,bundle}=await editionMaps(edition, mapId ? "map_detail" : "map_catalogue");
     if(!mapId)return Response.json({edition_id:id,edition_checksum:edition.checksum,...view},{headers});
     const map=bundle?.maps.find(m=>m.id===mapId);
     if(!map)return Response.json({status:view.status,code:view.code},{status:view.status==="error"?503:404,headers});

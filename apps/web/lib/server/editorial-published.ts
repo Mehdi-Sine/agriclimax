@@ -81,7 +81,7 @@ async function readOperationalEditions(date?:string) {
       const projection = a.edition_id === id ? indexed : await readJournalPublication(a.edition_id).catch(() => null);
       if(projection?.edition.checksum !== edition.checksum || projection.edition.date !== edition.date) {
         const {readPublishedMaps}=await import("./edition-maps");
-        const maps=await readPublishedMaps(a);if(!maps)continue;
+        const maps=await readPublishedMaps(a, undefined, "editorial_registry");if(!maps)continue;
         if(a.map_selection)selectedMapIds(a.map_selection,maps);
       }
      }

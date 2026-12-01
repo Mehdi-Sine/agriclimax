@@ -3,6 +3,7 @@ import {EditorialHeader} from "../../components/navigation/editorial-header";
 import {DailyMapsCarousel,type ArchivedMap} from "../../components/navigation/daily-maps-carousel";
 import {operationalEditions} from "../../lib/server/editorial-published";
 import {editionMaps} from "../../lib/server/edition-maps";
+import {publishedMapCatalogue} from "../../lib/server/journal-publication";
 import {EditionMaps} from "../../features/edition-maps/view";
 import "../../app/journal/journal.css";
 export const dynamic="force-dynamic";
@@ -12,7 +13,7 @@ export default async function Page({searchParams}:{searchParams:Promise<{date?:s
   try{editions=await operationalEditions(p.date);}catch{/* Empty state; never synthesize maps. */}
   const edition=(p.date||p.id?editions.find(e=>(!p.date||e.date===p.date)&&(!p.id||e.edition_id===p.id)):editions[0]);
   const slides:ArchivedMap[]=edition?.illustrations.filter(m=>edition.draft.illustration_ids.includes(m.id)).slice(0,10).map(m=>({id:m.id,caption:m.caption,phenomenon:m.phenomenon,period:m.period,cycle:m.cycle,source:m.data.source}))??[];
-  const maps=edition?(await editionMaps(edition)).view:undefined;
+  const maps=edition?await publishedMapCatalogue(edition) ?? (await editionMaps(edition, "cartes_page")).view:undefined;
   return <><EditorialHeader active="cartes"/><main className="ux01-daily">
   <p className="ux01-kicker">LES CARTES DU JOUR · FRANCE MÉTROPOLITAINE ET CORSE</p>
   <h1>Le climat en cartes</h1><p className="ux01-deck">Une sélection de cartes réellement archivées, à la maille des 713 petites régions agricoles. Seuls les indicateurs et périodes disponibles sont présentés.</p>

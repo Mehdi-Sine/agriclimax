@@ -3,13 +3,16 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {afterEach, expect, it, vi} from "vitest";
 vi.mock("server-only", () => ({}));
+vi.mock("../../lib/server/editorial-published", () => ({operationalEditions: vi.fn()}));
 import {readArchivedMaps} from "../../../../scripts/edit03_archives";
 import {insertExact, mapObjectStore} from "../../lib/server/immutable-map-storage";
 import {journalObjectStore, s3JournalStore} from "../../lib/server/journal-object-storage";
+import {operationalEditions} from "../../lib/server/editorial-published";
 import {GET} from "../../app/api/journal/thumbnail/route";
 import {localJournalStore} from "../../lib/server/journal-local-storage";
+import {mapInfo} from "./model";
 import {publishJournal} from "../../../../scripts/opti01_journal_projection";
-import {publishedJournalCards, readJournalPublication, readJournalThumbnail} from "../../lib/server/journal-publication";
+import {publishedMapCatalogue, publishedJournalCards, readJournalPublication, readJournalThumbnail} from "../../lib/server/journal-publication";
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -64,12 +67,21 @@ it("publishes verified WebP and its index once, preserving edition and map ident
     vi.stubEnv("AGRICLIMAX_JOURNAL_PROJECTION_ENABLED","true");
     vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","local");
     vi.stubEnv("AGRICLIMAX_JOURNAL_LOCAL_DIRECTORY",root);
+    expect(await publishedMapCatalogue(publication.edition)).toEqual({...publication.view,maps:bundle.maps.map(mapInfo)});
+    expect(await publishedMapCatalogue({...publication.edition, checksum:"0".repeat(64)})).toBeUndefined();
+    vi.stubEnv("AGRICLIMAX_MAP_PREVIEW_ENABLED","true");
+    expect(await publishedMapCatalogue(publication.edition)).toBeUndefined();
+    vi.stubEnv("AGRICLIMAX_MAP_PREVIEW_ENABLED","false");
     const url = new URL(cards[0].thumbnail_url, "https://journal.example.invalid");
     const response = await GET(new Request(url));
     expect(response.headers.get("etag")).toBe(`"${ref.sha256}"`);
     expect(Buffer.from(await response.arrayBuffer())).toEqual(webp);
     expect((await GET(new Request(url,{headers:{"If-None-Match":`"${ref.sha256}"`}}))).status).toBe(304);
     url.searchParams.delete("sha");
+    vi.mocked(operationalEditions).mockResolvedValue([publication.edition]);
+    const legacy = await GET(new Request(url));
+    expect(legacy.headers.get("etag")).toBe(`"${ref.sha256}"`);
+    expect(Buffer.from(await legacy.arrayBuffer())).toEqual(webp);
     url.searchParams.set("cached","1");
     const report = await GET(new Request(url));
     expect(report.headers.get("cache-control")).toBe("no-store");
@@ -147,11 +159,11 @@ it("bounds repeated absence checks and retries storage errors immediately", asyn
   const id = "c".repeat(64);
   try {
     expect(await readJournalPublication(id)).toBeNull();
-    clock.mockReturnValue(114_999);
+    clock.mockReturnValue(159_999);
     expect(await readJournalPublication(id)).toBeNull();
     expect(fetchObject).toHaveBeenCalledTimes(1);
 
-    clock.mockReturnValue(115_000);
+    clock.mockReturnValue(160_000);
     await expect(readJournalPublication(id)).rejects.toThrow("MAP_STORAGE_READ");
     expect(await readJournalPublication(id)).toBeNull();
     expect(fetchObject).toHaveBeenCalledTimes(3);

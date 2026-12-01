@@ -1,0 +1,355 @@
+{
+  "start_utc": "2026-11-30T10:50:00Z",
+  "end_utc": "2026-12-01T10:50:00Z",
+  "paths": [
+    {
+      "key": "edition-maps/blobs/a12160d80687383db24fe313f885b8d280f89a2fc9c93f09fd8043810a3861ee.json.gz",
+      "date": "2026-11-27",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "0912d90a018f2bea5e890dd31ec0b86f9b09ff5675f32d14eb470a32ef699a6d",
+      "object_bytes": 6330949,
+      "reads": 14,
+      "declared_bytes": 88633286,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/5e107223e33f9881fc315a55a5f5618f3dfab542984070bdcc8fe316c09501bc.json.gz",
+      "date": "2026-11-22",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "7422369546f55e1ef5c33563a18f7b9da4bfdbc09bc88522f71d78fb56f50271",
+      "object_bytes": 6331780,
+      "reads": 13,
+      "declared_bytes": 82313140,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/d16751663d04b7b70e1048d15e0122457bd12cd4e5f819ea926f2e38192c902c.json.gz",
+      "date": "2026-11-23",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "fb5216ce23a36b9804824d8c998d4a4d20c0ae5d02db611cb18fe3f430368b48",
+      "object_bytes": 6331308,
+      "reads": 13,
+      "declared_bytes": 82307004,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/e725177f6ad1d987c7340111cd843a63d2496bb28d85eda6e35b89fc8852e67d.json.gz",
+      "date": "2026-11-24",
+      "revision": 1,
+      "mode": "fallback",
+      "edition_id": "7960b8a0ec648f12b703a90087819de0372843c10777a387ab2c9a0689de5849",
+      "object_bytes": 6331034,
+      "reads": 13,
+      "declared_bytes": 82303442,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/581e9623a7398f0901fee958c30d4d36ab1ce2d64023e656eb12e281f2853028.json.gz",
+      "date": "2026-11-26",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "8adbcac300a37cdee31052cf5b5d1bddc16eb2ab962d55b46ba38626a433ae45",
+      "object_bytes": 6330917,
+      "reads": 13,
+      "declared_bytes": 82301921,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/cabbe2b4e2b4d93826d8d837338a2dff974b5bf917c308210a5743890a8eca93.json.gz",
+      "date": "2026-12-01",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "aaedcd06b414cde1bd2a7af8683fc5b982c1898047705e1d47596f5d09bacf2e",
+      "object_bytes": 6330599,
+      "reads": 13,
+      "declared_bytes": 82297787,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/e71fb602c865e163cf3eb0b13fea93b47820a6848dc4dc3d6d9c5851425337a6.json.gz",
+      "date": "2026-11-25",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "f45f14d6670f16332b62ca26ae6f63700543d31b59e19700fa44fdcbf976fa26",
+      "object_bytes": 6330586,
+      "reads": 13,
+      "declared_bytes": 82297618,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/9a368da85c6b9c8bc775ff59394cf33c14e463adac212cb2df32775ec54180ea.json.gz",
+      "date": "2026-11-30",
+      "revision": 2,
+      "mode": "live",
+      "edition_id": "2feaecc76ab4dde75cc1baf0843100dea703e6aea27b8b8d3b6cd78d317f8a36",
+      "object_bytes": 6331404,
+      "reads": 6,
+      "declared_bytes": 37988424,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/45751bc69a160de52d8221035628bc5be91e414453e88f75fc10bdaa2848e031.json.gz",
+      "date": "2026-11-12",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "650ff674f40a90648b3e326b85c58e9bf7312e550c109e66ccea1e5a253597ee",
+      "object_bytes": 1554592,
+      "reads": 13,
+      "declared_bytes": 20209696,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/847bd3cb4f2e338aab404d11ded677410804b4ba409aa11dd742e18c3a6336bd.json.gz",
+      "date": "2026-11-13",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "35d91c82ce9e11e6d93526499955492f240d3704b5ea3ea242ddb859d8a28222",
+      "object_bytes": 1548728,
+      "reads": 13,
+      "declared_bytes": 20133464,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/4df411b80446ccbd99378b0ce3dae7185837298203f7c2bf08b1ba3d4e7ce6cc.json.gz",
+      "date": "2026-11-14",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "95d5128010125bd182510f6de4bfc4095e5b46b10ba78fd66e97c07eef5a52f4",
+      "object_bytes": 1546978,
+      "reads": 13,
+      "declared_bytes": 20110714,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/4846f2c466096edd718971a52789e1af05d9bc336f52fb1b22b2a27f77e16ba3.json.gz",
+      "date": "2026-11-21",
+      "revision": 1,
+      "mode": "fallback",
+      "edition_id": "1462992d2630a81770e588e064f43cac248c5832e16c8e99d2dcc9bb93eaffa6",
+      "object_bytes": 1545166,
+      "reads": 13,
+      "declared_bytes": 20087158,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/1de1e4932e4cc2a4f1d22cf3fd675ca89341bfa2bb36990496d92e2c58866271.json.gz",
+      "date": "2026-11-18",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "4866cc0f2544dfff158394012c2d2b5182ce2ae4014945002cbc4b2392f6cadf",
+      "object_bytes": 1545054,
+      "reads": 13,
+      "declared_bytes": 20085702,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/c6a3e10fcb774d128982f418943a881fdfff6ba45018a84354b28acbbb9fbd76.json.gz",
+      "date": "2026-11-19",
+      "revision": 1,
+      "mode": "fallback",
+      "edition_id": "7f9bb00203dc3d953dd6d8ab9a5388ca4503884c392c2f445f8bae40108d1ecd",
+      "object_bytes": 1544991,
+      "reads": 13,
+      "declared_bytes": 20084883,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/e2028dd93a2af8cae6d19fcf904a57f39f4309db4286c82a0b70a1acbcc85910.json.gz",
+      "date": "2026-11-17",
+      "revision": 1,
+      "mode": "live",
+      "edition_id": "3161a65ee8471321310c6288e18cca095f02fb07c91bf6726ec415c203bc905f",
+      "object_bytes": 1544665,
+      "reads": 13,
+      "declared_bytes": 20080645,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/9a3a6cf010fa7739326a60c2c9eda23161a9d0023467218a038f03683dec4714.json.gz",
+      "date": "2026-11-15",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "6e625f034fc43ff35021c71722766a768af71566be3edd7db58af6715ed0a2b0",
+      "object_bytes": 1544532,
+      "reads": 13,
+      "declared_bytes": 20078916,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/92716002fa0541ea98a4ab171c042a842cbc617b3b410b7ecd63a89535a05111.json.gz",
+      "date": "2026-11-16",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "e0b6868e3eea673226b2668bcd238de285d7b343d1cd119f0025ccb4debc1c14",
+      "object_bytes": 1544270,
+      "reads": 13,
+      "declared_bytes": 20075510,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/447f80fefcfddf05b1313b0feb9672f63bee960e6bce2b5e72a013bd48f48d0c.json.gz",
+      "date": "2026-11-30",
+      "revision": 2,
+      "mode": "fallback",
+      "edition_id": "104a6d28fee0fffb947cb0467a7f8ff3ee4c53f236b00d2400cc7d2f2d35f21b",
+      "object_bytes": 6331403,
+      "reads": 3,
+      "declared_bytes": 18994209,
+      "ua_classes": [
+        "node"
+      ]
+    },
+    {
+      "key": "edition-maps/blobs/57ab0998801f0060b4e0e3a901da4fe2b10ecd7e851e9f70468b989fa4486ef4.json.gz",
+      "date": "2026-11-20",
+      "revision": 1,
+      "mode": "fallback",
+      "edition_id": "55dd747d83ce5e242c5c10b867bb2572b66e8075f850196a42dac3b8d36d5e31",
+      "object_bytes": 1544455,
+      "reads": 12,
+      "declared_bytes": 18533460,
+      "ua_classes": [
+        "node"
+      ]
+    }
+  ],
+  "minutes_utc": [
+    {
+      "distinct_paths": 16,
+      "minute": "2026-11-30T14:38:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-11-30T16:15:00",
+      "reads": 1
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-11-30T17:26:00",
+      "reads": 32
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-11-30T19:06:00",
+      "reads": 1
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-11-30T19:09:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-11-30T19:15:00",
+      "reads": 2
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-12-01T05:17:00",
+      "reads": 1
+    },
+    {
+      "distinct_paths": 17,
+      "minute": "2026-12-01T05:18:00",
+      "reads": 17
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-12-01T05:19:00",
+      "reads": 7
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-12-01T05:45:00",
+      "reads": 32
+    },
+    {
+      "distinct_paths": 15,
+      "minute": "2026-12-01T05:50:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 2,
+      "minute": "2026-12-01T05:51:00",
+      "reads": 3
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-12-01T05:52:00",
+      "reads": 2
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-12-01T06:09:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-12-01T06:16:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 2,
+      "minute": "2026-12-01T06:18:00",
+      "reads": 2
+    },
+    {
+      "distinct_paths": 2,
+      "minute": "2026-12-01T06:20:00",
+      "reads": 2
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-12-01T07:23:00",
+      "reads": 16
+    },
+    {
+      "distinct_paths": 16,
+      "minute": "2026-12-01T10:45:00",
+      "reads": 31
+    },
+    {
+      "distinct_paths": 1,
+      "minute": "2026-12-01T10:46:00",
+      "reads": 1
+    }
+  ]
+}

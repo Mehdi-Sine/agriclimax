@@ -1,0 +1,23 @@
+{
+  "edition_id": "0912d90a018f2bea5e890dd31ec0b86f9b09ff5675f32d14eb470a32ef699a6d",
+  "status": "simulation",
+  "revision": 1,
+  "edition_checksum": "0848418f2336cee07cee5974fcb031f75e2198d0b274ceb39bddd9d1e986b200",
+  "bundle_sha256": "c49c3530dbb3763b080a82b4a37805b0596e49a540e92e794f82ffa7f4dd32af",
+  "index_sha256": "02916851e3fa99269515808f00a63e00348d09d7dca601437ad28b4c25b0e765",
+  "index_bytes": 49985,
+  "images": [
+    {
+      "map_id": "aa761c92dd61ae088e3c3d3ad23332aac8b12f28cf79d79258cb6e3c7848fd5d",
+      "sha256": "0a9989655b1d8a462c83a11ff64f8dbfca6578e7bec5a4acbe8ebfb8bf685554",
+      "bytes": 40048
+    },
+    {
+      "map_id": "3bde54b594d80bf82c028367931ad638b0a17b3914fe8735a22765a894563c8d",
+      "sha256": "c8531b6a8631fd9e07ebe4aba3cde0f3c8209a6a5ef80e0fda753c1380e44bc5",
+      "bytes": 35868
+    }
+  ],
+  "thumbnail_bytes": 75916,
+  "thumbnails": 2
+}

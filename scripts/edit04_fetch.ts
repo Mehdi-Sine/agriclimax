@@ -15,7 +15,7 @@ async function main(){
   for(const date of DATES){
    const original=readEdit04Archive(date),archive=await store.read(original.archive.edition_id);
    if(!archive||archive.checksum!==original.archive.checksum)throw Error("EDIT04_REMOTE_ARCHIVE_CHANGED");
-   const bundle=await readPublishedMaps(archive);
+   const bundle=await readPublishedMaps(archive, undefined, "map_selection");
    if(bundle?.sha256!==original.bundle.sha256)throw Error("EDIT04_REMOTE_MAPS_CHANGED");
    checked.push({date,edition_id:archive.edition_id,archive_checksum:archive.checksum,bundle_sha256:bundle.sha256,unchanged:true});
   }
@@ -26,7 +26,7 @@ async function main(){
  const archives=await Promise.all(candidates.map(r=>store.read(r.archive_id!)));
  const archive=archives.filter(a=>a!==null).sort((a,b)=>b.revision-a.revision)[0];
  if(!archive)throw Error("EDIT04_REAL_ARCHIVE_MISSING");
- const bundle=await readPublishedMaps(archive);if(!bundle)throw Error("EDIT04_REAL_MAPS_MISSING");
+ const bundle=await readPublishedMaps(archive, undefined, "map_selection");if(!bundle)throw Error("EDIT04_REAL_MAPS_MISSING");
  const raw=await mapObjectStore.read(publicationPath(archive),16*1024);if(!raw)throw Error("EDIT04_MANIFEST_MISSING");
  const publication=verifyPublication(JSON.parse(Buffer.from(raw).toString()),archive);
  const bytes=gzipSync(JSON.stringify({archive,bundle,publication}));

@@ -45,6 +45,7 @@ export async function publishJournal(
     version: "journal-publication-1", renderer: THUMBNAIL_VERSION, edition,
     view: {status: "published", code: "MAP_PUBLISHED", bundle_sha256: bundle.sha256, maps: infos},
     thumbnails: images.map(i => i.reference),
+    map_catalogue: bundle.maps.map(mapInfo),
   };
   const index = encodeJournalPublication(publication);
   if (execute) {
