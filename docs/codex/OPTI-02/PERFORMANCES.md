@@ -15,6 +15,8 @@
 
 Mesure HTTP de départ, une requête par date vers l’API publique, sans contrôle du CDN ni acquisition de métriques navigateur. TTFB 8,236 / 1,193 / 1,023 / 1,124 / 0,753 s du 27 novembre au 1er décembre. Corps 41 343 / 43 364 / 42 736 / 49 771 / 41 508 octets. L’échantillon ne mesure ni LCP, ni la durée d’affichage de l’article, ni les lectures Storage derrière Vercel.
 
+Sur le Journal public du 1er décembre, une visite par largeur a relevé 2,368 s à 390 px, 0,720 s à 768 px et 0,888 s à 1 440 px pour le LCP observé au chargement. Le débit, le CPU et le cache CDN étaient non contrôlés. Cette mesure ponctuelle sert à la recette d’affichage, la cible LCP du profil de référence reste non vérifiée.
+
 Reprendre le profil OPTI-01 390 × 844, CPU ×4, latence 150 ms et 1,6 Mbit/s. Comparer les mêmes éditions et les mêmes assets aux trois tailles, au moins cinq paires par état sur fixture locale avant sondage ciblé en production. Fixer la région et distinguer navigateur neuf, CDN et instance. Exporter HAR épuré, TTFB, LCP p75, apparition du chapeau, événements de chargement des vignettes, octets et requêtes web, GET Storage et RPC, lectures des bundles, et traces par fonction avec mêmes dépendances. Une réponse WebP à SHA et un titre visibles ne qualifient pas seuls le parcours. [Protocole OPTI-01](../OPTI-01/PERFORMANCES.md)
 
 Le traçage existant isole les ressources locales montées et les contours détaillés servis en statique. Le rendu Sharp reste utile au carrousel historique. Aucun fichier supplémentaire n’a été ajouté aux dépendances web. La ventilation Vercel réelle reste nécessaire pour prioriser les previews et les traces.

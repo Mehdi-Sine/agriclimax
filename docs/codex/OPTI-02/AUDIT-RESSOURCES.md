@@ -14,7 +14,7 @@ Relevé SQL le 1er décembre 2026 sur le projet `agriclimax-dev`, avec vérifica
 
 Les sous-totaux PostgreSQL sont inclus dans la taille du projet. Les plus grosses tables sont les climatologies quotidiennes (51,74 Mo) et les séries quotidiennes PRA (29,81 Mo). Les diagnostics éditoriaux occupent 8,91 Mo dont 8,34 Mo TOAST. Un relevé ponctuel ne mesure ni la croissance, ni la redondance d’index, ni le temps SQL cumulé. Comparer les signatures complètes des index et les plans des requêtes réellement coûteuses avant tout changement. Garder les séries, normales, référentiels, archives et preuves.
 
-L’organisation du connecteur contient aussi **Agent Emplois**, inactif. Son egress, son stockage facturé et les autres postes du compte restent à confirmer. L’alerte Acta portait sur 13,44 Go cached et un seuil communiqué de 5,5 Go. Le fournisseur publie des enveloppes cached et uncached distinctes. [Audit historique](../OPTI-01/AUDIT.md) · [Egress Supabase](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
+Le connecteur confirme un abonnement **Supabase Pro** pour l’organisation **Acta**. Cette organisation contient aussi **Agent Emplois**, inactif. Son egress, son stockage facturé et les autres postes du compte restent à confirmer. L’alerte Acta portait sur 13,44 Go cached et un seuil communiqué de 5,5 Go. Le fournisseur publie des enveloppes cached et uncached distinctes. [Audit historique](../OPTI-01/AUDIT.md) · [Egress Supabase](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
 
 ## Exports nécessaires
 
