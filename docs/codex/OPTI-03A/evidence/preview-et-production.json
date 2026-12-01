@@ -1,0 +1,34 @@
+[
+  {
+    "name": "preview",
+    "pass": 1,
+    "headersMs": 6188,
+    "completeMs": 6223,
+    "vercelCache": "MISS",
+    "regions": 713
+  },
+  {
+    "name": "preview",
+    "pass": 2,
+    "headersMs": 192,
+    "completeMs": 207,
+    "vercelCache": "HIT",
+    "regions": 713
+  },
+  {
+    "name": "production",
+    "pass": 1,
+    "headersMs": 6403,
+    "completeMs": 6438,
+    "vercelCache": "MISS",
+    "regions": 713
+  },
+  {
+    "name": "production",
+    "pass": 2,
+    "headersMs": 252,
+    "completeMs": 284,
+    "vercelCache": "HIT",
+    "regions": 713
+  }
+]
