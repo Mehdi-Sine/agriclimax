@@ -75,6 +75,21 @@ it("publishes verified WebP and its index once, preserving edition and map ident
     expect(report.headers.get("cache-control")).toBe("no-store");
     expect(Buffer.from(await report.arrayBuffer())).toEqual(webp);
     expect(await publishJournal(archive,bundle,restartedStore)).toMatchObject({status:"already_published"});
+    vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL","https://storage.example.invalid");
+    vi.stubEnv("SUPABASE_SECRET_KEY","test-key");
+    const storageRead = vi.fn()
+      .mockResolvedValueOnce(new Response(null,{status:503}))
+      .mockResolvedValueOnce(new Response(new Uint8Array(webp)));
+    vi.stubGlobal("fetch",storageRead);
+    const getThumbnail = () => readJournalThumbnail(publication,ref.map_id,ref.sha256);
+    const failed = await Promise.allSettled([getThumbnail(),getThumbnail()]);
+    expect(failed.map(result => result.status)).toEqual(["rejected","rejected"]);
+    expect(storageRead).toHaveBeenCalledTimes(1);
+    const retried = await Promise.all([getThumbnail(),getThumbnail()]);
+    expect(retried.map(raw => Buffer.from(raw!))).toEqual([webp,webp]);
+    expect(storageRead).toHaveBeenCalledTimes(2);
+    vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","local");
     await writeFile(join(root,"journal/v1",id,ref.map_id,`${ref.sha256}.webp`), Buffer.alloc(webp.length));
     await expect(readJournalThumbnail(publication,ref.map_id,ref.sha256,restartedStore)).rejects.toThrow("JOURNAL_THUMBNAIL_CHECKSUM");
     url.searchParams.delete("cached");
@@ -116,4 +131,31 @@ it("uses signed, conditional S3 writes and restores the Supabase default", async
   await expect(store.read(path,1)).rejects.toThrow("JOURNAL_S3_BUDGET");
   vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
   expect(journalObjectStore()).toBe(mapObjectStore);
+});
+
+it("bounds repeated absence checks and retries storage errors immediately", async () => {
+  vi.stubEnv("AGRICLIMAX_JOURNAL_PROJECTION_ENABLED","true");
+  vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL","https://storage.example.invalid");
+  vi.stubEnv("SUPABASE_SECRET_KEY","test-key");
+  const fetchObject = vi.fn()
+    .mockResolvedValueOnce(new Response(null,{status:404}))
+    .mockResolvedValueOnce(new Response(null,{status:503}))
+    .mockResolvedValueOnce(new Response(null,{status:404}));
+  vi.stubGlobal("fetch",fetchObject);
+  const clock = vi.spyOn(Date,"now").mockReturnValue(100_000);
+  const id = "c".repeat(64);
+  try {
+    expect(await readJournalPublication(id)).toBeNull();
+    clock.mockReturnValue(114_999);
+    expect(await readJournalPublication(id)).toBeNull();
+    expect(fetchObject).toHaveBeenCalledTimes(1);
+
+    clock.mockReturnValue(115_000);
+    await expect(readJournalPublication(id)).rejects.toThrow("MAP_STORAGE_READ");
+    expect(await readJournalPublication(id)).toBeNull();
+    expect(fetchObject).toHaveBeenCalledTimes(3);
+  } finally {
+    clock.mockRestore();
+  }
 });

@@ -1,0 +1,32 @@
+-- Supabase Logs Explorer unified logs. Set start and end to a 24 h window.
+select family, count() as events, countIf(method='GET') as gets,
+ countIf(method='GET' and status in (200,206)) as successful_gets,
+ countIf(method='GET' and status in (200,206) and isNull(bytes)) as gets_without_length,
+ sumIf(ifNull(bytes,0),method='GET' and status in (200,206)) as get_declared_bytes,
+ sumIf(ifNull(bytes,0),method='GET' and status in (200,206) and cache='HIT') as hit_declared_bytes,
+ sumIf(ifNull(bytes,0),method='GET' and status in (200,206) and cache!='HIT') as other_cache_declared_bytes,
+ countIf(status in (402,503)) as status_402_503,
+ countIf(method='GET' and status in (400,404)) as get_400_404
+from (select multiIf(object_family='edition-maps' and position(path,'/blobs/')>0,'edition-maps bundles',
+ object_family='edition-maps','edition-maps manifestes',
+ object_family='forecast-masks' and position(path,'/geometries/')>0,'forecast-masks geometries',
+ object_family='forecast-masks' and position(path,'/indexes/')>0,'forecast-masks index',
+ object_family='forecast-masks','forecast-masks blobs',
+ object_family='forecast-native' and position(path,'/forecast-masks/')>0,'forecast-native masques',
+ object_family='forecast-native' and endsWith(path,'/binding.json'),'forecast-native liaisons',
+ object_family='forecast-native' and match(path,'/manifest[^/]*[.]json$'),'forecast-native manifestes',
+ object_family='forecast-native','forecast-native tranches et autres',
+ object_family='journal' and endsWith(path,'/index.json'),'journal index',
+ object_family='journal','journal WebP',
+ object_family in ('editorial-inputs','weather','era5','support','candidates','catalogues','catalogue.json','current.json'),object_family,
+ startsWith(path,'/storage/v1/'),'Storage autres operations',
+ startsWith(path,'/rest/v1/rpc/'),'PostgREST RPC',
+ startsWith(path,'/rest/v1/'),'PostgREST autres',
+ startsWith(path,'/auth/'),'Auth','Autres') as family, method,cache,status,bytes
+from (select log_attributes['request.path'] as path,
+ log_attributes['request.method'] as method,
+ upper(log_attributes['response.headers.cf_cache_status']) as cache,
+ toUInt16OrZero(log_attributes['response.status_code']) as status,
+ toUInt64OrNull(log_attributes['response.headers.content_length']) as bytes,
+ extract(log_attributes['request.path'], '^/storage/v1/object/(?:authenticated/|public/|sign/)?pra-climate-archives/([^/?]+)') as object_family
+from logs where source='edge_logs') as edge) as families group by family order by get_declared_bytes desc,events desc limit 25

@@ -1,0 +1,12 @@
+{
+  "postgresql": "17.12",
+  "postgis": "3.5.2",
+  "dump_bytes": 1264613,
+  "identical_after_restore": true,
+  "public_editions": [
+    {"date": "2026-11-30", "revision": 2, "response_sha256": "bba2a6e5c3648d288a2bf991e614cfbb30265f8f94a20a3abcd662830418c81e"},
+    {"date": "2026-12-01", "revision": 2, "response_sha256": "d0e24cbb3b6dbc08fe20f34378ead0da7e94e40043b520f971725032c5381c97"}
+  ],
+  "public_pra": {"count": 713, "nonempty": 713, "srid": 4326, "ordered_ewkb_hex_sha256": "5545d7b70ff93b3cf6721734a8c35915bc8166097092a5af2a03a4f1b6ea5453"},
+  "webp_filesystem_restore": {"verified_objects": 15, "bytes": 605078}
+}

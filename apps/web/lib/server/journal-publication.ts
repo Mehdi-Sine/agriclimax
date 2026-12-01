@@ -48,22 +48,30 @@ function decode(raw: Uint8Array, id: string): JournalPublication {
   return p;
 }
 
-const cache = new Map<string, Promise<JournalPublication | null>>();
+const missingIndexTtlMs = 15_000;
+const cache = new Map<string, {value: Promise<JournalPublication | null>; expiresAt: number}>();
 export async function readJournalPublication(id: string, store?: MapObjectStore): Promise<JournalPublication | null> {
   if (store) {
     const raw = await store.read(journalIndexPath(id), journalIndexLimit);
     return raw ? decode(raw, id) : null;
   }
   if (process.env.AGRICLIMAX_JOURNAL_PROJECTION_ENABLED !== "true") return null;
-  const backend = journalObjectStore();
   const existing = cache.get(id);
-  if (existing) return existing;
-  const pending = backend.read(journalIndexPath(id), journalIndexLimit).then(raw => raw ? decode(raw, id) : null);
+  if (existing && existing.expiresAt > Date.now()) return existing.value;
+  if (existing) cache.delete(id);
+
+  const backend = journalObjectStore();
+  const value = backend.read(journalIndexPath(id), journalIndexLimit).then(raw => raw ? decode(raw, id) : null);
+  const entry = {value, expiresAt: Infinity};
   if (cache.size >= 48) cache.delete(cache.keys().next().value!);
-  cache.set(id, pending);
-  const forget = () => {if (cache.get(id) === pending) cache.delete(id);};
-  void pending.then(value => {if (!value) forget();}, forget);
-  return pending;
+  cache.set(id, entry);
+  void value.then(publication => {
+    // Older editions can lack an index. Keep polling bounded while allowing recovery by INT-01.
+    if (!publication) entry.expiresAt = Date.now() + missingIndexTtlMs;
+  }, () => {
+    if (cache.get(id) === entry) cache.delete(id);
+  });
+  return value;
 }
 
 export function encodeJournalPublication(publication: JournalPublication) {
@@ -74,12 +82,36 @@ export function encodeJournalPublication(publication: JournalPublication) {
   return index;
 }
 
-export async function readJournalThumbnail(p: JournalPublication, mapId: string, checksum: string, store = journalObjectStore()) {
+const thumbnailReads = new Map<string, Promise<Uint8Array>>();
+
+export async function readJournalThumbnail(p: JournalPublication, mapId: string, checksum: string, store?: MapObjectStore) {
   const ref = p.thumbnails.find(t => t.map_id === mapId && t.sha256 === checksum);
   if (!ref) return null;
-  const raw = await store.read(journalImagePath(p.edition.edition_id, ref), journalThumbnailLimit);
-  if (!raw || raw.byteLength !== ref.bytes || journalObjectDigest(raw) !== ref.sha256) throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
-  return raw;
+  const path = journalImagePath(p.edition.edition_id, ref);
+  async function verifiedRead(backend: MapObjectStore, expectedBytes: number) {
+    const raw = await backend.read(path, journalThumbnailLimit);
+    if (!raw || raw.byteLength !== expectedBytes || journalObjectDigest(raw) !== checksum)
+      throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
+    return raw;
+  }
+  // Publisher and verification commands explicitly read back from their own store.
+  if (store) return verifiedRead(store, ref.bytes);
+  const existing = thumbnailReads.get(path);
+  if (existing) {
+    const raw = await existing;
+    if (raw.byteLength !== ref.bytes) throw Error("JOURNAL_THUMBNAIL_CHECKSUM");
+    return raw;
+  }
+
+  const backend = journalObjectStore();
+  if (thumbnailReads.size >= 48) return verifiedRead(backend, ref.bytes);
+  const pending = verifiedRead(backend, ref.bytes);
+  thumbnailReads.set(path, pending);
+  try {
+    return await pending;
+  } finally {
+    thumbnailReads.delete(path);
+  }
 }
 
 export function publishedJournalCards(edition: ConsultableEdition, p: JournalPublication) {
