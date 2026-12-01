@@ -15,6 +15,7 @@ import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from 
 import {consultableEdition} from "./consultable";
 import {dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
 import {fallbackDraft} from "./fallback";
+import {resolveLocalFigureReferences} from "./local-figure";
 
 export interface AttemptStore {
  claimAttempt(run:Run,manualRetry:boolean):Promise<Run>;
@@ -121,12 +122,13 @@ export async function archiveFactualFallback(source:Archive,store:AttemptStore):
 export async function archiveOperationalResult(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;run:Run;result:ProviderResult;generatedAt:string;durationMs:number;mapSelection?:DailySelection}) {
  const {briefing:b,config:c,run,result}=o;const now=o.generatedAt;
   if(result.model!==c.model||!result.response_id) throw Error("PROVIDER_MODEL_OR_ID_MISMATCH");
-  let validation=validateDraft(result.draft,b,[]);
+  const resolved = resolveLocalFigureReferences(result.draft, b);
+  let validation=validateDraft(resolved,b,[]);
   if(validation.status==="rejected") {
    await o.store.diagnostic(hash([run.id,"validation"]),{kind:"scientific_validation",run_id:run.id,validation});
   }
-  assertDraft(result.draft);
-  let draft=result.draft;
+  assertDraft(resolved);
+  let draft=resolved;
   // Remove optional agronomic questions only if the remaining draft passes every existing check.
   const agriculturalIds = new Set(b.agronomic_selection?.situations.map(row => row.weatherFactId) ?? []);
   if (validation.status === "rejected" && agriculturalIds.size) {

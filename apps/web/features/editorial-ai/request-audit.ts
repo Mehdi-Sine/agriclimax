@@ -9,6 +9,10 @@ export function auditSchema(schema: unknown) {
   function visit(value: unknown, depth: number) {
     if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("INVALID_PROVIDER_SCHEMA");
     const s = value as Record<string, unknown>;
+    if (Object.keys(s).length === 1 && Array.isArray(s.anyOf) && s.anyOf.length >= 2 && depth > 1) {
+      for (const variant of s.anyOf) visit(variant, depth);
+      return;
+    }
     if (Object.keys(s).some(k => !keywords.has(k))) throw Error("UNSUPPORTED_PROVIDER_SCHEMA_KEYWORD");
     const types = Array.isArray(s.type) ? s.type : [s.type];
     if (!types.length || types.some(t => typeof t !== "string" || ![...scalarTypes, "object", "array"].includes(t))) throw Error("PROVIDER_SCHEMA_TYPE_REQUIRED");
@@ -56,6 +60,7 @@ export function rejectionReason(message: unknown, schema: unknown) {
     const v = s as Record<string, unknown>;
     if (v.properties && typeof v.properties === "object") for (const [k, child] of Object.entries(v.properties)) {vocabulary.add(k); collect(child);}
     collect(v.items);
+    if (Array.isArray(v.anyOf)) v.anyOf.forEach(collect);
   }
   collect(schema);
   const context = text.match(/In context=\(([^)]{0,1200})\)/i)?.[1];

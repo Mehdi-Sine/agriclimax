@@ -14,7 +14,7 @@ export type ConsultableEdition=Pick<Archive,"edition_id"|"revision"|"date"|"gene
 };
 // Editorial evidence resolution affects certification, not experimental text access.
 // Identity, structured figures and map bindings still fail closed.
-const incompatible=new Set(["DRAFT_CONTRACT","DRAFT_IDENTITY","CANDIDATE_REFERENCE","DOCUMENTARY_REFERENCE","REGION_REFERENCE","PRODUCTION_REFERENCE","FIGURE_MISMATCH","FIGURE_REGION","FIGURE_SCOPE","FIGURE_NATURE","PRA_ATTRIBUTION","ILLUSTRATION_CONTEXT","FORECAST_WITHOUT_EVIDENCE"]);
+const incompatible=new Set(["DRAFT_CONTRACT","DRAFT_IDENTITY","CANDIDATE_REFERENCE","DOCUMENTARY_REFERENCE","REGION_REFERENCE","PRODUCTION_REFERENCE","FIGURE_MISMATCH","FIGURE_REGION","FIGURE_SCOPE","FIGURE_NATURE","PRA_ATTRIBUTION","AGRONOMIC_FIGURE_SCOPE","AGRONOMIC_QUESTION_SCOPE","ILLUSTRATION_CONTEXT","FORECAST_WITHOUT_EVIDENCE"]);
 export function consultableEdition(a:Archive):ConsultableEdition {
  verifyArchive(a,false);
  if(a.briefing.territorial_watch?.length) throw Error("AGRO04_PREVIEW_ONLY");

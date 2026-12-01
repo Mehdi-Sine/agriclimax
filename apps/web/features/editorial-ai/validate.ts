@@ -11,6 +11,31 @@ import {
   type Validation,
 } from "./model";
 import type { EditorialBriefingBundle } from "../editorial/briefing";
+import { localFigure } from "./local-figure";
+
+const frenchCounts = ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept"];
+const frenchDate = (date: string) => new Intl.DateTimeFormat("fr-FR", {
+  day: "numeric", month: "long", timeZone: "UTC",
+}).format(new Date(date));
+const localEvidenceLimitation = "La réanalyse ERA5-Land décrit une période historique et n’est pas une observation de terrain. Les déclarations historiques du RPG ne prouvent pas la présence actuelle d’une culture ni son stade.";
+
+// Historical drafts sometimes append a single explanation to their question.
+// Check the entire explanation against the cited local measure.
+function localQuestionShape(text: string, fact: EditorialBriefingBundle["national"]["facts"][number]) {
+  const [question, explanation, extra] = text.trim().split("?");
+  if (!question.trim() || explanation === undefined || extra !== undefined) return false;
+  const trailing = explanation.trim();
+  if (!trailing) return true;
+  const [start, end] = fact.period.map(frenchDate);
+  if (fact.weather_support?.indicator === "wet_sequence1") {
+    const period = start === end ? `le ${start}` :
+      start.split(" ")[1] === end.split(" ")[1] ? `du ${start.split(" ")[0]} au ${end}` : `du ${start} au ${end}`;
+    return [String(fact.value), frenchCounts[fact.value]].some(count => count &&
+      trailing === `La réanalyse ERA5-Land indique une suite de ${count} jours humides ${period} ; elle ne décrit pas l’état actuel du sol.`);
+  }
+  return fact.weather_support?.indicator === "field_frost" && start === end && fact.value === 1 &&
+    trailing === `La réanalyse ERA5-Land indique du gel météorologique le ${start}, sans renseigner les conditions à la parcelle.`;
+}
 const check = new Ajv({ strict: true }).compile<EditorialDraft>(schema);
 export function assertDraft(value: unknown): asserts value is EditorialDraft {
   if (!check(value))
@@ -80,7 +105,7 @@ export function validateDraft(
   for (const f of d.key_figures) {
     const source = facts.get(f.fact_id),
       related = b.candidates.filter((c) => c.evidence_ids.includes(f.fact_id));
-    if (agronomicFacts.has(f.fact_id)) errors.push("AGRONOMIC_FIGURE_SCOPE");
+    const local = localFigure(source, agronomicFacts.get(f.fact_id));
     if (
       !source ||
       f.value !== source.value ||
@@ -88,6 +113,14 @@ export function validateDraft(
       JSON.stringify(f.period) !== JSON.stringify(source.period)
     )
       errors.push("FIGURE_MISMATCH");
+    if (local) {
+      if (f.scope !== local.scope) errors.push("AGRONOMIC_FIGURE_SCOPE");
+      if (f.region !== local.region) errors.push("FIGURE_REGION");
+      if (f.pra_id !== local.pra_id) errors.push("PRA_ATTRIBUTION");
+      if (f.nature !== local.nature) errors.push("FIGURE_NATURE");
+      if (source?.quality_flags.some((q) => /partial/i.test(q))) review.add("PARTIAL_SUPPORT");
+      continue;
+    }
     if (
       f.region !== null &&
       (!regions.has(f.region) ||
@@ -129,7 +162,10 @@ export function validateDraft(
       /(?:pr[eé]vu|pr[eé]vision|demain|prochains? jours?|attendu|devrait|sera|seront)/i.test(block.text))
       errors.push("FORECAST_WITHOUT_EVIDENCE");
     const agronomic = block.evidence_ids.flatMap(id => agronomicFacts.get(id) ?? []);
-    if (agronomic.length && (block.kind !== "question" || !block.text.trimEnd().endsWith("?") ||
+    const localLimitation = d.limitations.includes(block) && block.kind === "limitation" &&
+      agronomic.length === block.evidence_ids.length && !block.seasonal_ids.length && block.text === localEvidenceLimitation;
+    if (agronomic.length && !localLimitation && (block.kind !== "question" ||
+      agronomic.some(row => !localQuestionShape(block.text, facts.get(row.weatherFactId)!)) ||
       agronomic.some(row => !block.text.includes(row.territoryLabel)) ||
       /(?:aujourd.hui|actuellement|en ce moment|pr[eé]visions?|demain|prochains? jours?)/i.test(block.text) ||
       unqualifiedAssertion(block.text, /(?:sont|est|ont [ée]t[ée])\s+(?:en cours de (?:tallag|semis|lev[ée]e|floraison)|en (?:tallage|floraison|[ée]piaison)|achev|d[ée]truit|implant[ée]|sem[ée]|affect[ée]|endommag[ée])/i) ||

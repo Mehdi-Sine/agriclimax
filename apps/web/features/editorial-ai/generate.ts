@@ -11,6 +11,7 @@ import {
 import { checkConfig, cost, type AIConfig } from "./config";
 import { sealArchive, type Run, type GenerationStore } from "./archive";
 import { validateDraft, assertDraft } from "./validate";
+import { resolveLocalFigureReferences } from "./local-figure";
 import { fallbackDraft } from "./fallback";
 import { ProviderFailure, type Provider } from "./provider";
 import { BudgetRefusal, budgetReport, editorialPayload } from "./budget";
@@ -224,6 +225,7 @@ export async function generate(o: GenerateOptions): Promise<Archive> {
         mode = "fallback";
       }
     }
+    draft = resolveLocalFigureReferences(draft, b);
     let validation = validateDraft(draft, b, assets);
     if (validation.status === "rejected") {
       run.error = "DRAFT_REJECTED:" + validation.errors.join(",");
