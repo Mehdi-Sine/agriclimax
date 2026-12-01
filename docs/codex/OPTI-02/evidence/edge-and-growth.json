@@ -1,0 +1,269 @@
+{
+  "window": {
+    "start": "2026-11-30T10:50:00Z",
+    "end": "2026-12-01T10:50:00Z"
+  },
+  "totals": {
+    "events": 2818,
+    "gets": 1193,
+    "successful_gets": 846,
+    "get_400_404": 347,
+    "get_declared_bytes": 901009038,
+    "hit_declared_bytes": 866959564,
+    "other_cache_declared_bytes": 34049474,
+    "status_402_503": 0
+  },
+  "families": [
+    {
+      "events": 234,
+      "family": "edition-maps bundles",
+      "get_400_404": 2,
+      "get_declared_bytes": 838916979,
+      "gets": 232,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 819924377,
+      "other_cache_declared_bytes": 18992602,
+      "status_402_503": 0,
+      "successful_gets": 230
+    },
+    {
+      "events": 129,
+      "family": "era5",
+      "get_400_404": 1,
+      "get_declared_bytes": 30141561,
+      "gets": 128,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 23176216,
+      "other_cache_declared_bytes": 6965345,
+      "status_402_503": 0,
+      "successful_gets": 127
+    },
+    {
+      "events": 14,
+      "family": "editorial-inputs",
+      "get_400_404": 1,
+      "get_declared_bytes": 12899719,
+      "gets": 13,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 8600365,
+      "other_cache_declared_bytes": 4299354,
+      "status_402_503": 0,
+      "successful_gets": 12
+    },
+    {
+      "events": 17,
+      "family": "weather",
+      "get_400_404": 1,
+      "get_declared_bytes": 8401775,
+      "gets": 16,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 6728942,
+      "other_cache_declared_bytes": 1672833,
+      "status_402_503": 0,
+      "successful_gets": 15
+    },
+    {
+      "events": 409,
+      "family": "journal index",
+      "get_400_404": 301,
+      "get_declared_bytes": 5230708,
+      "gets": 407,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 5078471,
+      "other_cache_declared_bytes": 152237,
+      "status_402_503": 0,
+      "successful_gets": 106
+    },
+    {
+      "events": 85,
+      "family": "journal WebP",
+      "get_400_404": 11,
+      "get_declared_bytes": 2537768,
+      "gets": 74,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 1895124,
+      "other_cache_declared_bytes": 642644,
+      "status_402_503": 0,
+      "successful_gets": 63
+    },
+    {
+      "events": 12,
+      "family": "support",
+      "get_400_404": 1,
+      "get_declared_bytes": 2071264,
+      "gets": 11,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 1009482,
+      "other_cache_declared_bytes": 1061782,
+      "status_402_503": 0,
+      "successful_gets": 10
+    },
+    {
+      "events": 10,
+      "family": "candidates",
+      "get_400_404": 0,
+      "get_declared_bytes": 304805,
+      "gets": 8,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 163426,
+      "other_cache_declared_bytes": 141379,
+      "status_402_503": 0,
+      "successful_gets": 8
+    },
+    {
+      "events": 12,
+      "family": "catalogue.json",
+      "get_400_404": 0,
+      "get_declared_bytes": 287579,
+      "gets": 10,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 200615,
+      "other_cache_declared_bytes": 86964,
+      "status_402_503": 0,
+      "successful_gets": 10
+    },
+    {
+      "events": 268,
+      "family": "edition-maps manifestes",
+      "get_400_404": 23,
+      "get_declared_bytes": 171315,
+      "gets": 266,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 169200,
+      "other_cache_declared_bytes": 2115,
+      "status_402_503": 0,
+      "successful_gets": 243
+    },
+    {
+      "events": 8,
+      "family": "catalogues",
+      "get_400_404": 2,
+      "get_declared_bytes": 19571,
+      "gets": 6,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 0,
+      "other_cache_declared_bytes": 19571,
+      "status_402_503": 0,
+      "successful_gets": 4
+    },
+    {
+      "events": 878,
+      "family": "forecast-native masques",
+      "get_400_404": 1,
+      "get_declared_bytes": 12489,
+      "gets": 4,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 8321,
+      "other_cache_declared_bytes": 4168,
+      "status_402_503": 0,
+      "successful_gets": 3
+    },
+    {
+      "events": 7,
+      "family": "current.json",
+      "get_400_404": 0,
+      "get_declared_bytes": 10613,
+      "gets": 5,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 4248,
+      "other_cache_declared_bytes": 6365,
+      "status_402_503": 0,
+      "successful_gets": 5
+    },
+    {
+      "events": 191,
+      "family": "Storage autres operations",
+      "get_400_404": 0,
+      "get_declared_bytes": 1856,
+      "gets": 6,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 0,
+      "other_cache_declared_bytes": 1856,
+      "status_402_503": 0,
+      "successful_gets": 6
+    },
+    {
+      "events": 8,
+      "family": "forecast-native liaisons",
+      "get_400_404": 3,
+      "get_declared_bytes": 1036,
+      "gets": 7,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 777,
+      "other_cache_declared_bytes": 259,
+      "status_402_503": 0,
+      "successful_gets": 4
+    },
+    {
+      "events": 536,
+      "family": "PostgREST RPC",
+      "get_400_404": 0,
+      "get_declared_bytes": 0,
+      "gets": 0,
+      "gets_without_length": 0,
+      "hit_declared_bytes": 0,
+      "other_cache_declared_bytes": 0,
+      "status_402_503": 0,
+      "successful_gets": 0
+    }
+  ],
+  "postgresql_and_storage": {
+    "index_counts": {
+      "total": 238,
+      "zero_scan": 153
+    },
+    "last_stats_reset": "2026-10-02T18:01:15.201525+00:00",
+    "definition_candidates": null,
+    "cohorts": [
+      {
+        "date": "2026-11-25",
+        "objects": 8,
+        "bytes": 8213569
+      },
+      {
+        "date": "2026-11-26",
+        "objects": 8,
+        "bytes": 8207919
+      },
+      {
+        "date": "2026-11-27",
+        "objects": 6,
+        "bytes": 7658720
+      },
+      {
+        "date": "2026-11-28",
+        "objects": 11,
+        "bytes": 8341454
+      },
+      {
+        "date": "2026-11-29",
+        "objects": 11,
+        "bytes": 8354157
+      },
+      {
+        "date": "2026-11-30",
+        "objects": 298,
+        "bytes": 171560396
+      },
+      {
+        "date": "2026-12-01",
+        "objects": 316,
+        "bytes": 190575930
+      }
+    ]
+  },
+  "repeat_reads": [
+    {
+      "distinct_paths": 19,
+      "family": "bundle",
+      "max_reads_on_one_path": 14,
+      "total_reads": 230
+    },
+    {
+      "distinct_paths": 26,
+      "family": "journal_index",
+      "max_reads_on_one_path": 17,
+      "total_reads": 301
+    }
+  ]
+}

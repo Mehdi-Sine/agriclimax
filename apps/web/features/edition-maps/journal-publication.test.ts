@@ -132,3 +132,30 @@ it("uses signed, conditional S3 writes and restores the Supabase default", async
   vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
   expect(journalObjectStore()).toBe(mapObjectStore);
 });
+
+it("bounds repeated absence checks and retries storage errors immediately", async () => {
+  vi.stubEnv("AGRICLIMAX_JOURNAL_PROJECTION_ENABLED","true");
+  vi.stubEnv("AGRICLIMAX_JOURNAL_STORE","supabase");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL","https://storage.example.invalid");
+  vi.stubEnv("SUPABASE_SECRET_KEY","test-key");
+  const fetchObject = vi.fn()
+    .mockResolvedValueOnce(new Response(null,{status:404}))
+    .mockResolvedValueOnce(new Response(null,{status:503}))
+    .mockResolvedValueOnce(new Response(null,{status:404}));
+  vi.stubGlobal("fetch",fetchObject);
+  const clock = vi.spyOn(Date,"now").mockReturnValue(100_000);
+  const id = "c".repeat(64);
+  try {
+    expect(await readJournalPublication(id)).toBeNull();
+    clock.mockReturnValue(114_999);
+    expect(await readJournalPublication(id)).toBeNull();
+    expect(fetchObject).toHaveBeenCalledTimes(1);
+
+    clock.mockReturnValue(115_000);
+    await expect(readJournalPublication(id)).rejects.toThrow("MAP_STORAGE_READ");
+    expect(await readJournalPublication(id)).toBeNull();
+    expect(fetchObject).toHaveBeenCalledTimes(3);
+  } finally {
+    clock.mockRestore();
+  }
+});

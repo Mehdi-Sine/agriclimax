@@ -31,3 +31,11 @@ Aucun export de facturation courante ni compteurs de calcul Vercel/Supabase n’
 ## GitHub Actions observé
 
 L’API du dépôt public retourne **4 124 artifacts non expirés pour 6 195 633 360 octets** à l’instant du relevé. Cette somme est le stock d’artifacts visibles de tout le dépôt, sans ventilation des téléchargements ni des caches. Les trois runs opérationnels du 1er décembre durent environ 3 min 26 s, 22 min 11 s et 22 min 52 s entre création et dernière mise à jour. Ces durées incluent l’attente et ne sont pas des minutes facturées. [Runs opérationnels](https://github.com/Mehdi-Sine/agriclimax/actions/workflows/operational-journal.yml)
+
+## Index et croissance observée
+
+PostgreSQL recense 238 index statistiques, dont 153 avec `idx_scan=0`. Aucun groupe de définitions strictement identiques n’a été détecté dans le schéma applicatif par la présélection des index valides, non primaires et non uniques. Le dernier reset de l’agrégat de base est daté du 2 octobre. Les périodes par index, les dépendances, les plans et les traces de requêtes restent nécessaires avant toute recommandation de retrait.
+
+La taille des objets encore présents créés du 25 novembre au 1er décembre change d’ordre de grandeur les deux derniers jours. Les cohortes du 25 au 29 totalisent chacune 7,66 à 8,35 Mo. Le 30 compte **171,56 Mo**, le 1er **190,58 Mo** avant le relevé de midi. Il s’agit du stock attribué par date de création, avec une dernière journée partielle. Le delta net du bucket dépend aussi des remplacements et suppressions. [Cohortes et index](evidence/edge-and-growth.json)
+
+Les journaux edge donnent 901,01 Mo de longueurs GET déclarées en 24 h, dominés par les bundles cartographiques. Les données de facturation sont nécessaires pour confirmer les montants mensuels et la réduction. [Classement](FLUX-EGRESS.md)
