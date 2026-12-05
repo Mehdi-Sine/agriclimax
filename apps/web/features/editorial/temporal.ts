@@ -146,7 +146,7 @@ export interface TemporalComparison {
   id: string;
   region: string;
   phenomenon: string;
-  horizon: 3 | 7 | 14 | 30;
+  horizon: Change["horizon"];
   kind:
     | "historical_evolution"
     | "forecast_revision"
@@ -193,15 +193,18 @@ export function compareHistory(
   evidence: DailyEvidence[],
   end: string,
   places: Place[],
+  includeDaily = false,
 ): TemporalComparison[] {
   const indexed = new Map(
     evidence.map((e) => [`${e.date}/${e.pra}/${e.phenomenon}`, e]),
   );
   const availableDates = new Set(evidence.map((e) => e.date));
   const output: TemporalComparison[] = [];
+  const horizons: Change["horizon"][] = includeDaily ? [1, 3, 7, 14, 30] : [3, 7, 14, 30];
   for (const region of [...new Set(places.map((p) => p.region))].sort())
     for (const p of descriptors)
-      for (const h of [3, 7, 14, 30] as const) {
+      for (const h of horizons) {
+        if (h === 1 && p.id === "dry") continue;
         const all = places
             .filter((v) => v.region === region)
             .map((v) => v.id)

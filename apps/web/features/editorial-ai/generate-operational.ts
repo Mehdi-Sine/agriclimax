@@ -14,7 +14,8 @@ import {readConfig,cost,type AIConfig} from "./config";
 import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from "./provider";
 import {consultableEdition} from "./consultable";
 import {dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
-import {fallbackDraft} from "./fallback";
+import {EDITION_CAP_EUR, EDITORIAL_LINE_VERSION, type EditorialMemory} from "./editorial-line";
+import {editorialFallback, fallbackDraft} from "./fallback";
 import {resolveLocalFigureReferences} from "./local-figure";
 
 export interface AttemptStore {
@@ -31,16 +32,16 @@ export function operationalConfig(model:string):AIConfig {
  return {...readConfig({AGRICLIMAX_EDITORIAL_MODEL:model}),enabled:true,max_output_tokens:6000,timeout_ms:120000,
  request_profile:"gpt6-standard-explicit-cache",pricing:{model,version:"diagnostic-estimate-2026-11-09",verified_at:"2026-11-09",input_eur_per_million:model==="gpt-6.1-terra"?1.1:.11,output_eur_per_million:model==="gpt-6.1-terra"?5.5:.55}};
 }
-export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection) {
+export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection, memory?: EditorialMemory[]) {
  const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?dailyRequest(maps.ranking):undefined;
- const combined=editorialPayload(briefing,[],proposal);
- if(!briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
- const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=config.max_edition_eur;
+ const combined=editorialPayload(briefing,[],proposal,memory);
+ if(!memory && !briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
+ const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=(memory ? Math.min(config.max_edition_eur, EDITION_CAP_EUR) : config.max_edition_eur);
  if(fits(combined)) return {payload:combined,map_request_included:!!proposal};
- const editorial=editorialPayload(briefing);
+ const editorial=editorialPayload(briefing,[],undefined,memory);
  return {payload:fits(editorial)?editorial:null,map_request_included:false};
 }
-export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
+export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;memory?:EditorialMemory[];mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
  const b=o.briefing,c=o.config;assertBriefing(b);
  if(b.territorial_watch?.length) throw Error("AGRO04_PREVIEW_ONLY");
  const now=new Date().toISOString();
@@ -60,9 +61,9 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
  try {
   const candidate=o.prepareSelection?await o.prepareSelection(run.id):o.mapSelection;
   maps=candidate;
-  const {payload,map_request_included}=operationalPayload(b,c,candidate);
-  if(candidate)await o.store.diagnostic(hash([run.id,"map-selection"]),{
-   kind:"map_selection_request",run_id:run.id,selection:candidate,map_request_included,
+  const {payload,map_request_included}=operationalPayload(b,c,candidate,o.memory);
+  if(candidate || o.memory)await o.store.diagnostic(hash([run.id,"map-selection"]),{
+   kind:"map_selection_request",run_id:run.id,selection:candidate,map_request_included,memory:o.memory,
   });
   if(payload===null) throw Error("AGRO09_EDITION_COST_BOUND");
   phase="PROVIDER";
@@ -78,7 +79,7 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
   phase="ARCHIVE";
   archiving=true;
   original=await archiveOperationalResult({...o,run,result:{...result,draft:map_request_included?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
-  archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store):original;
+  archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store,o.memory):original;
   consultableEdition(archive);
  } catch(error) {
   run.error=error instanceof ProviderFailure?error.code:
@@ -92,9 +93,9 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
    // An archive write may have committed before the response was lost.
    const saved=original??(archiving?await o.store.read(run.id):null);
    if(saved) {
-    archive=saved.validation.status==="rejected"?await archiveFactualFallback(saved,o.store):saved;
+    archive=saved.validation.status==="rejected"?await archiveFactualFallback(saved,o.store,o.memory):saved;
    } else {
-    archive=await archiveProviderFactualFallback({briefing:b,config:c,store:o.store,runId:run.id,generatedAt:now,mapSelection:maps});
+    archive=await archiveProviderFactualFallback({briefing:b,config:c,store:o.store,runId:run.id,generatedAt:now,mapSelection:maps,memory:o.memory});
    }
    consultableEdition(archive);
   } catch(failure) {
@@ -107,11 +108,11 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
 }
 
 /** A new immutable archive, derived only from verified facts. Provider failures never reach here. */
-export async function archiveFactualFallback(source:Archive,store:AttemptStore):Promise<Archive> {
- const draft=fallbackDraft(source.briefing),validation=validateDraft(draft,source.briefing,[]);
+export async function archiveFactualFallback(source:Archive,store:AttemptStore,memory?:EditorialMemory[]):Promise<Archive> {
+ const draft=memory ? editorialFallback(source.briefing,memory) : fallbackDraft(source.briefing),validation=validateDraft(draft,source.briefing,[]);
  if(validation.status==="rejected")throw Error("FACTUAL_FALLBACK_REJECTED");
  const {checksum,...body}=source;void checksum;
- const archive=sealArchive({...body,edition_id:hash([source.checksum,"experimental-factual-fallback-1"]),
+ const archive=sealArchive({...body,edition_id:hash([source.checksum,memory ? EDITORIAL_LINE_VERSION : "experimental-factual-fallback-1"]),
   // Text rejection does not invalidate the independently checked map selection in body.
   revision:source.revision+1,supersedes:source.edition_id,mode:"fallback",draft,validation,status:validation.status,receipt:null,illustrations:[]});
  await store.save(archive);
@@ -119,7 +120,7 @@ export async function archiveFactualFallback(source:Archive,store:AttemptStore):
 }
 
 /** Rebuild only from a persisted provider response; never invokes a provider. */
-export async function archiveOperationalResult(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;run:Run;result:ProviderResult;generatedAt:string;durationMs:number;mapSelection?:DailySelection}) {
+export async function archiveOperationalResult(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;run:Run;result:ProviderResult;generatedAt:string;durationMs:number;memory?:EditorialMemory[];mapSelection?:DailySelection}) {
  const {briefing:b,config:c,run,result}=o;const now=o.generatedAt;
   if(result.model!==c.model||!result.response_id) throw Error("PROVIDER_MODEL_OR_ID_MISMATCH");
   const resolved = resolveLocalFigureReferences(result.draft, b);
@@ -161,7 +162,7 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
     break;
    }
   }
-  const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
+  const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length,!!o.memory);
   const estimate=result.usage?cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing):null;
   const archive=sealArchive({version:"editorial-archive-1",edition_id:run.id,revision:1,supersedes:null,date:b.edition_date,generated_at:now,
    ...(o.mapSelection?{map_selection:o.mapSelection}:{}),
@@ -173,9 +174,9 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
 }
 
 /** A provider failure has no prior archive: reuse its existing attempt FK, never create a paid attempt. */
-export async function archiveProviderFactualFallback(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;runId:string;generatedAt:string;mapSelection?:DailySelection;standaloneReason?:string}) {
- const b=o.briefing,c=o.config,draft=fallbackDraft(b),validation=validateDraft(draft,b);
- const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length);
+export async function archiveProviderFactualFallback(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;runId:string;generatedAt:string;mapSelection?:DailySelection;standaloneReason?:string;memory?:EditorialMemory[]}) {
+ const b=o.briefing,c=o.config,draft=o.memory ? editorialFallback(b,o.memory) : fallbackDraft(b),validation=validateDraft(draft,b);
+ const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length,!!o.memory);
  const archive=sealArchive({version:"editorial-archive-1",edition_id:o.runId,revision:1,supersedes:null,date:b.edition_date,generated_at:o.generatedAt,
   engine:ENGINE,prompt_version:prompt.version,config_version:CONFIG_VERSION,mode:"fallback",status:validation.status,draft,briefing:b,illustrations:[],validation,receipt:null,
   ...(o.mapSelection?{map_selection:chooseDaily(o.mapSelection.ranking,o.mapSelection.maps_sha256)}:{}),prompt_sha256:hash(prompt.instructions),parameters:{model:c.model,max_output_tokens:c.max_output_tokens}});

@@ -7,7 +7,9 @@ import simulated from "../../../../docs/codex/task35/evidence/simulated-edition.
 import type { EditorialBriefingBundle } from "../editorial/briefing";
 import { hash } from "../editorial/temporal";
 import { validateDraft } from "./validate";
-import { fallbackDraft } from "./fallback";
+import { EDITION_CAP_EUR, rankEditorialEvents, type EditorialMemory } from "./editorial-line";
+import { operationalConfig, operationalPayload } from "./generate-operational";
+import { editorialFallback, fallbackDraft } from "./fallback";
 import { EditorialStore, verifyArchive } from "./archive";
 import { generate } from "./generate";
 import { readConfig, cost, type AIConfig } from "./config";
@@ -600,5 +602,35 @@ describe("archived map coherence and daily boundaries", () => {
       }),
     ).rejects.toThrow("EXPERIMENT_BUDGET");
     expect(provider).not.toHaveBeenCalled();
+  });
+});
+
+describe("EDIT-11 bounded editorial request and fallback", () => {
+  it("uses only prior memory to penalize repetition without excluding candidates", () => {
+    const first = rankEditorialEvents(b, [])[0];
+    const row: EditorialMemory = {
+      date: "2000-01-01", edition_id: "fixture", checksum: "fixture", angle: "Fixture",
+      topic_key: first.candidate.topic_key, regions: [], productions: [], seasonal_ids: [], facts: [],
+    };
+    const repeated = rankEditorialEvents(b, [row]).find(x => x.candidate.id === first.candidate.id);
+    expect(repeated?.score).toBeLessThan(first.score);
+    expect(rankEditorialEvents(b, [{ ...row, date: b.edition_date }])).toEqual(rankEditorialEvents(b, []));
+  });
+
+  it("keeps all fact identifiers and enforces the request ceiling", () => {
+    const c = operationalConfig("gpt-6.1-terra");
+    const { payload } = operationalPayload(b, c, undefined, []);
+    expect(payload).not.toBeNull();
+    expect(cost(inputTokenBound(payload!, c), c.max_output_tokens, c.pricing)).toBeLessThanOrEqual(EDITION_CAP_EUR);
+    expect(JSON.parse(payload!).briefing.national.facts.map((fact: { id: string }) => fact.id))
+      .toEqual(b.national.facts.map(fact => fact.id));
+    expect(operationalPayload(b, { ...c, max_edition_eur: 0.0001 }, undefined, []).payload).toBeNull();
+  });
+
+  it("builds a titled fallback with referentially valid contrasting facts", () => {
+    const draft = editorialFallback(b, []);
+    expect(draft.headline.text).not.toBe(fallbackDraft(b).headline.text);
+    expect(draft.lead.text).toContain("secours");
+    expect(validateDraft(draft, b).errors).toEqual([]);
   });
 });

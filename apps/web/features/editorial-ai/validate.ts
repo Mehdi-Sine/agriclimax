@@ -6,6 +6,7 @@ import { hash } from "../editorial/temporal";
 import {numericTokens,unsupportedFrenchDate,unqualifiedAssertion} from "./scientific-language";
 import {
   allBlocks,
+  type Block,
   type EditorialDraft,
   type Illustration,
   type Validation,
@@ -53,6 +54,7 @@ export function validateDraft(
   value: unknown,
   b: EditorialBriefingBundle,
   assets: Illustration[] = [],
+  blockErrors?: Map<Block, string[]>,
 ): Validation {
   assertBriefing(b);
   try {
@@ -155,105 +157,110 @@ export function validateDraft(
       review.add("PARTIAL_SUPPORT");
   }
   for (const block of allBlocks(d)) {
-    const fs = block.evidence_ids.map((id) => facts.get(id));
-    if (fs.some((f) => !f) || block.seasonal_ids.some((id) => !windows.has(id)))
-      errors.push("BLOCK_REFERENCE");
-    if (block.kind === "fact" && !block.evidence_ids.length)
-      errors.push("UNSUPPORTED_ASSERTION");
-    if (
-      block.kind === "context" &&
-      !block.seasonal_ids.length &&
-      !block.evidence_ids.length
-    )
-      errors.push("UNSUPPORTED_CONTEXT");
-    if (!b.candidates.some(c=>c.nature==="forecast") && block.kind==="fact" &&
-      /(?:pr[eé]vu|pr[eé]vision|demain|prochains? jours?|attendu|devrait|sera|seront)/i.test(block.text))
-      errors.push("FORECAST_WITHOUT_EVIDENCE");
-    const agronomic = block.evidence_ids.flatMap(id => agronomicFacts.get(id) ?? []);
-    const localLimitation = d.limitations.includes(block) && block.kind === "limitation" &&
-      agronomic.length === block.evidence_ids.length && !block.seasonal_ids.length && (block.text === localEvidenceLimitation ||
-        (block.text === novemberEvidenceLimitation && agronomic.every(row =>
-          row.period.every(date => date.slice(5, 7) === "11"))));
-    if (agronomic.length && !localLimitation && (block.kind !== "question" ||
-      agronomic.some(row => !localQuestionShape(block.text, facts.get(row.weatherFactId)!)) ||
-      agronomic.some(row => !block.text.includes(row.territoryLabel)) ||
-      /(?:aujourd.hui|actuellement|en ce moment|pr[eé]visions?|demain|prochains? jours?)/i.test(block.text) ||
-      unqualifiedAssertion(block.text, /(?:sont|est|ont [ée]t[ée])\s+(?:en cours de (?:tallag|semis|lev[ée]e|floraison)|en (?:tallage|floraison|[ée]piaison)|achev|d[ée]truit|implant[ée]|sem[ée]|affect[ée]|endommag[ée])/i) ||
-      citedForecast(block.evidence_ids))) errors.push("AGRONOMIC_QUESTION_SCOPE");
-    if (fs.some((f) => f?.text === block.text)) continue;
-    const text = block.text,
-      normalized = text.replace(/,/g, ".");
-    const allowed = fs
-      .filter((f) => f !== undefined)
-      .map((f) => `${f.text} ${f.value} ${f.period.join(" ")}`)
-      .join(" ")
-      .replace(/,/g, ".");
-    const numbers = numericTokens(normalized);
-    const allowedNumbers = new Set(numericTokens(allowed));
-    if (numbers.some((n) => !allowedNumbers.has(n))||unsupportedFrenchDate(text,allowed))
-      errors.push("TEXT_NUMBER_OR_DATE");
-    const citedCandidates = b.candidates.filter((c) =>
-      c.evidence_ids.some((id) => block.evidence_ids.includes(id)),
-    );
-    const allowedRegions = new Set([...citedCandidates.flatMap((c) => c.regions), ...agronomic.map(row => row.region)]);
-    for (const r of regions)
-      if (text.includes(r) && !allowedRegions.has(r))
-        errors.push("TEXT_REGION");
-    const allRegions = [...regions];
-    if (
-      /\ben\s+[A-ZÀ-Ÿ][a-zà-ÿ-]+/.test(text) &&
-      !allRegions.some((r) => text.includes(r))
-    )
-      review.add("GEOGRAPHY_REVIEW");
-    if (/\bpra[:\s-]*\d+/i.test(text))
-      errors.push("TEXT_PRA_REQUIRES_EXPLICIT_PROOF");
-    if (
-      unqualifiedAssertion(text,/(?:caus[eé]|entra[iî]n|provoqu|perte de rendement|dommages? agricoles?|mortalit[eé]|maladie|ont sem[eé]|sont en floraison|vendanges? (?:achev|r[eé]alis)|risque (?:[a-zà-ÿ]+ )?(?:agronomique|[eé]lev[eé]))/i)
-    )
-      errors.push("UNPROVEN_AGRONOMY");
-    if (
-      unqualifiedAssertion(
-        // A comma-led nominal denial can end a sentence without changing
-        // the scope of any other proposition in the block.
-        text.replace(/, pas (?:une (?:température représentative de toute la région|moyenne régionale)|sur les hectares agricoles)(?=\s*[.!?]|$)/gi, ""),
-        /(?:toute la r[eé]gion|moyenne r[eé]gionale|surface agricole affect[eé]e|hectares?)/i)
-    )
-      errors.push("REGIONAL_EXTRAPOLATION");
-    if (
-      /(?:confirme|confirmation scientifique)/i.test(text) &&
-      !/(?:ne .{0,30}pas|jamais|sans|aucune)/i.test(text)
-    )
-      errors.push("DOCUMENTARY_CONFIRMATION");
-    if (
-      citedCandidates.some((c) => c.nature === "forecast") &&
-      unqualifiedAssertion(text,/(?:observ[eé]|a [eé]t[eé] mesur[eé])/i)
-    )
-      errors.push("FORECAST_AS_OBSERVATION");
-    if (
-      citedCandidates.some((c) => c.period[1] < b.edition_date) &&
-      /(?:aujourd'hui|actuellement|en ce moment)/i.test(text)
-    )
-      errors.push("OLD_AS_CURRENT");
-    if (
-      fs.some((f) => f?.quality_flags.some((q) => /partial/i.test(q))) &&
-      !/partiel|couverture|incomplet/i.test(text)
-    )
-      errors.push("UNQUALIFIED_PARTIAL");
-    if (
-      block.seasonal_ids.length &&
-      !/th[eé]ori|habituel|saison|hypoth[eè]se|documentaire|exploratoire|\?/i.test(
-        text,
+    const start = errors.length;
+    try {
+      const fs = block.evidence_ids.map((id) => facts.get(id));
+      if (fs.some((f) => !f) || block.seasonal_ids.some((id) => !windows.has(id)))
+        errors.push("BLOCK_REFERENCE");
+      if (block.kind === "fact" && !block.evidence_ids.length)
+        errors.push("UNSUPPORTED_ASSERTION");
+      if (
+        block.kind === "context" &&
+        !block.seasonal_ids.length &&
+        !block.evidence_ids.length
       )
-    )
-      {if(block.kind==="fact"||(/semis|r[eé]colte|vendange|floraison|mise [aà] l.herbe/i.test(text)&&unqualifiedAssertion(text,/(?:sont|est|ont [eé]t[eé]).{0,20}(?:termin|achev|r[eé]alis|commenc|en cours|en floraison)/i))) errors.push("SEASON_AS_OBSERVATION");else review.add("SEASONAL_CONTEXT_REVIEW");}
-    if (
-      (text.includes("°C") && !fs.some((f) => f?.unit.includes("°C")||f?.text.includes("°C"))) ||
-      (/\bmm(?:\/j)?\b/.test(text) && !fs.some((f) => f?.unit.includes("mm")||/\bmm(?:\/j)?\b/.test(f?.text??"")))
-    )
-      errors.push("TEXT_UNIT");
-    // Exact source text can be verified deterministically. New prose always requires editorial review.
-    if (!fs.some((f) => f?.text === text))
-      review.add("SEMANTIC_REVIEW_REQUIRED");
+        errors.push("UNSUPPORTED_CONTEXT");
+      if (!b.candidates.some(c=>c.nature==="forecast") && block.kind==="fact" &&
+        /(?:pr[eé]vu|pr[eé]vision|demain|prochains? jours?|attendu|devrait|sera|seront)/i.test(block.text))
+        errors.push("FORECAST_WITHOUT_EVIDENCE");
+      const agronomic = block.evidence_ids.flatMap(id => agronomicFacts.get(id) ?? []);
+      const localLimitation = d.limitations.includes(block) && block.kind === "limitation" &&
+        agronomic.length === block.evidence_ids.length && !block.seasonal_ids.length && (block.text === localEvidenceLimitation ||
+          (block.text === novemberEvidenceLimitation && agronomic.every(row =>
+            row.period.every(date => date.slice(5, 7) === "11"))));
+      if (agronomic.length && !localLimitation && (block.kind !== "question" ||
+        agronomic.some(row => !localQuestionShape(block.text, facts.get(row.weatherFactId)!)) ||
+        agronomic.some(row => !block.text.includes(row.territoryLabel)) ||
+        /(?:aujourd.hui|actuellement|en ce moment|pr[eé]visions?|demain|prochains? jours?)/i.test(block.text) ||
+        unqualifiedAssertion(block.text, /(?:sont|est|ont [ée]t[ée])\s+(?:en cours de (?:tallag|semis|lev[ée]e|floraison)|en (?:tallage|floraison|[ée]piaison)|achev|d[ée]truit|implant[ée]|sem[ée]|affect[ée]|endommag[ée])/i) ||
+        citedForecast(block.evidence_ids))) errors.push("AGRONOMIC_QUESTION_SCOPE");
+      if (fs.some((f) => f?.text === block.text)) continue;
+      const text = block.text,
+        normalized = text.replace(/,/g, ".");
+      const allowed = fs
+        .filter((f) => f !== undefined)
+        .map((f) => `${f.text} ${f.value} ${f.period.join(" ")}`)
+        .join(" ")
+        .replace(/,/g, ".");
+      const numbers = numericTokens(normalized);
+      const allowedNumbers = new Set(numericTokens(allowed));
+      if (numbers.some((n) => !allowedNumbers.has(n))||unsupportedFrenchDate(text,allowed))
+        errors.push("TEXT_NUMBER_OR_DATE");
+      const citedCandidates = b.candidates.filter((c) =>
+        c.evidence_ids.some((id) => block.evidence_ids.includes(id)),
+      );
+      const allowedRegions = new Set([...citedCandidates.flatMap((c) => c.regions), ...agronomic.map(row => row.region)]);
+      for (const r of regions)
+        if (text.includes(r) && !allowedRegions.has(r))
+          errors.push("TEXT_REGION");
+      const allRegions = [...regions];
+      if (
+        /\ben\s+[A-ZÀ-Ÿ][a-zà-ÿ-]+/.test(text) &&
+        !allRegions.some((r) => text.includes(r))
+      )
+        review.add("GEOGRAPHY_REVIEW");
+      if (/\bpra[:\s-]*\d+/i.test(text))
+        errors.push("TEXT_PRA_REQUIRES_EXPLICIT_PROOF");
+      if (
+        unqualifiedAssertion(text,/(?:caus[eé]|entra[iî]n|provoqu|perte de rendement|dommages? agricoles?|mortalit[eé]|maladie|ont sem[eé]|sont en floraison|vendanges? (?:achev|r[eé]alis)|risque (?:[a-zà-ÿ]+ )?(?:agronomique|[eé]lev[eé]))/i)
+      )
+        errors.push("UNPROVEN_AGRONOMY");
+      if (
+        unqualifiedAssertion(
+          // A comma-led nominal denial can end a sentence without changing
+          // the scope of any other proposition in the block.
+          text.replace(/, pas (?:une (?:température représentative de toute la région|moyenne régionale)|sur les hectares agricoles)(?=\s*[.!?]|$)/gi, ""),
+          /(?:toute la r[eé]gion|moyenne r[eé]gionale|surface agricole affect[eé]e|hectares?)/i)
+      )
+        errors.push("REGIONAL_EXTRAPOLATION");
+      if (
+        /(?:confirme|confirmation scientifique)/i.test(text) &&
+        !/(?:ne .{0,30}pas|jamais|sans|aucune)/i.test(text)
+      )
+        errors.push("DOCUMENTARY_CONFIRMATION");
+      if (
+        citedCandidates.some((c) => c.nature === "forecast") &&
+        unqualifiedAssertion(text,/(?:observ[eé]|a [eé]t[eé] mesur[eé])/i)
+      )
+        errors.push("FORECAST_AS_OBSERVATION");
+      if (
+        citedCandidates.some((c) => c.period[1] < b.edition_date) &&
+        /(?:aujourd'hui|actuellement|en ce moment)/i.test(text)
+      )
+        errors.push("OLD_AS_CURRENT");
+      if (
+        fs.some((f) => f?.quality_flags.some((q) => /partial/i.test(q))) &&
+        !/partiel|couverture|incomplet/i.test(text)
+      )
+        errors.push("UNQUALIFIED_PARTIAL");
+      if (
+        block.seasonal_ids.length &&
+        !/th[eé]ori|habituel|saison|hypoth[eè]se|documentaire|exploratoire|\?/i.test(
+          text,
+        )
+      )
+        {if(block.kind==="fact"||(/semis|r[eé]colte|vendange|floraison|mise [aà] l.herbe/i.test(text)&&unqualifiedAssertion(text,/(?:sont|est|ont [eé]t[eé]).{0,20}(?:termin|achev|r[eé]alis|commenc|en cours|en floraison)/i))) errors.push("SEASON_AS_OBSERVATION");else review.add("SEASONAL_CONTEXT_REVIEW");}
+      if (
+        (text.includes("°C") && !fs.some((f) => f?.unit.includes("°C")||f?.text.includes("°C"))) ||
+        (/\bmm(?:\/j)?\b/.test(text) && !fs.some((f) => f?.unit.includes("mm")||/\bmm(?:\/j)?\b/.test(f?.text??"")))
+      )
+        errors.push("TEXT_UNIT");
+      // Exact source text can be verified deterministically. New prose always requires editorial review.
+      if (!fs.some((f) => f?.text === text))
+        review.add("SEMANTIC_REVIEW_REQUIRED");
+    } finally {
+      if (errors.length > start) blockErrors?.set(block, [...new Set(errors.slice(start))]);
+    }
   }
   for (const id of d.illustration_ids) {
     const a = assets.find((a) => a.id === id);
