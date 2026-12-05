@@ -73,3 +73,43 @@ Des pluies dépassant le seuil retenu apparaissent sur quelques territoires éva
 | 5 | Gel en Auvergne-Rhône-Alpes | Pluie forte parmi les candidats | Pluies localisées et contraste de précipitations |
 
 La maquette montre cinq angles et mobilise deux éclairages agronomiques, le mécanisme de l’excès d’eau et les conditions de récolte. Elle conserve les dates d’origine et la fraîcheur effective des séries. La prose est soumise à la revue éditoriale manuelle. Le coût OpenAI de la recette est nul. [Coûts et volumes](COUTS-ET-PERFORMANCES.md)
+
+## Traçabilité des maquettes
+
+### 1 décembre
+
+- forecast/dry/Nouvelle-Aquitaine · `fact-12a099b75ae24292c3b5df39` · 2026-12-01 → 2026-12-07
+- forecast/dry/Bretagne · `fact-4770427e74cbcc76baf6e617` · 2026-12-01 → 2026-12-07
+- forecast/dry/Pays de la Loire · `fact-881e5beccf514df9119ec504` · 2026-12-01 → 2026-12-07
+- forecast/frost/Grand Est · `fact-5b290228f83791efdd4cc617` · 2026-12-01 → 2026-12-07
+- forecast/frost/Occitanie · `fact-532af7c8d7e09de6863efa0b` · 2026-12-01 → 2026-12-07
+- Éclairage agronomique · `fact-854fcfcdc8d50f484d4858c7` · 2026-11-18 → 2026-11-24. [Source technique](https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau)
+
+### 2 décembre
+
+- forecast/frost/Nouvelle-Aquitaine · `fact-7c38ef9edf8e19fe5c68ac60` · 2026-12-02 → 2026-12-08
+- forecast/dry/Nouvelle-Aquitaine · `fact-6f8ef33547ddf0585fc281b6` · 2026-12-02 → 2026-12-08
+- forecast/frost/Grand Est · `fact-6719cd7493eafcc250c43a39` · 2026-12-02 → 2026-12-08
+- forecast/frost/Occitanie · `fact-645ed85817a255de95818771` · 2026-12-02 → 2026-12-08
+- reanalysis/rain/Provence-Alpes-Côte d'Azur · `fact-2e995aa827012779e13fcc64595f1f97b229fb4c3a864a12120369eb900ad328` · 2026-11-25 → 2026-11-25
+
+### 3 décembre
+
+- forecast/dry/Auvergne-Rhône-Alpes · `fact-202fd972675d67056b668da2` · 2026-12-03 → 2026-12-09
+- forecast/frost/Auvergne-Rhône-Alpes · `fact-5f03e27bcc55e8e58675da74` · 2026-12-03 → 2026-12-09
+- forecast/frost/Nouvelle-Aquitaine · `fact-2c2c72596abb862185bbbe9d` · 2026-12-03 → 2026-12-09
+- Éclairage agronomique · `fact-d7227c0232adad3f2f7390a7` · 2026-11-20 → 2026-11-26. [Source technique](https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau)
+
+### 4 décembre
+
+- forecast/frost/Grand Est · `fact-6354fa03ede5dd0c3b899fa7` · 2026-12-04 → 2026-12-10
+- forecast/frost/Nouvelle-Aquitaine · `fact-785dd144b126875bf82ab8fc` · 2026-12-04 → 2026-12-10
+- forecast/frost/Occitanie · `fact-7a279f44cdca62f40a55003e` · 2026-12-04 → 2026-12-10
+
+### 5 décembre
+
+- forecast/rain/Bourgogne-Franche-Comté · `fact-6dc8adeaa75c16ab33980fbd` · 2026-12-05 → 2026-12-11
+- forecast/dry/Provence-Alpes-Côte d'Azur · `fact-c660b254d781f9ef9483d2b5` · 2026-12-05 → 2026-12-11
+- forecast/frost/Grand Est · `fact-b7ce9122258f5b0d23e982ea` · 2026-12-05 → 2026-12-11
+- forecast/frost/Nouvelle-Aquitaine · `fact-845dd521d622d05379e87d7c` · 2026-12-05 → 2026-12-11
+- Éclairage agronomique · `fact-af485696694e59417511a0a4` · 2026-11-22 → 2026-11-28. [Source technique](https://www.arvalis.fr/infos-techniques/les-cereales-vont-elles-pouvoir-compenser-face-aux-exces-deau)
