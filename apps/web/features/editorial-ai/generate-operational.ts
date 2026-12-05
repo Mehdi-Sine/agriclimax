@@ -13,7 +13,7 @@ import {editorialPayload} from "./budget";
 import {readConfig,cost,type AIConfig} from "./config";
 import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from "./provider";
 import {consultableEdition} from "./consultable";
-import {dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
+import {compactDailyRequest,dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
 import {EDITION_CAP_EUR, EDITORIAL_LINE_VERSION, type EditorialMemory} from "./editorial-line";
 import {editorialFallback, fallbackDraft} from "./fallback";
 import {resolveLocalFigureReferences} from "./local-figure";
@@ -33,7 +33,7 @@ export function operationalConfig(model:string):AIConfig {
  request_profile:"gpt6-standard-explicit-cache",pricing:{model,version:"diagnostic-estimate-2026-11-09",verified_at:"2026-11-09",input_eur_per_million:model==="gpt-6.1-terra"?1.1:.11,output_eur_per_million:model==="gpt-6.1-terra"?5.5:.55}};
 }
 export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection, memory?: EditorialMemory[]) {
- const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?dailyRequest(maps.ranking):undefined;
+ const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?(memory ? compactDailyRequest(maps.ranking) : dailyRequest(maps.ranking)):undefined;
  const combined=editorialPayload(briefing,[],proposal,memory);
  if(!memory && !briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
  const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=(memory ? Math.min(config.max_edition_eur, EDITION_CAP_EUR) : config.max_edition_eur);

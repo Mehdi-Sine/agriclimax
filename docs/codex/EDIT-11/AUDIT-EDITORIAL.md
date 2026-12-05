@@ -1,6 +1,6 @@
 # Audit éditorial du 22 novembre au 5 décembre 2026
 
-Lecture du registre opérationnel et des archives éditoriales sur 14 dates, sans acquisition ni appel OpenAI. Les états ci-dessous sont ceux des documents immuables examinés. Le registre ne contenait pas de révision IA récupérée le 1ᵉʳ décembre quand il a été lu. Cela ne contredit pas une éventuelle reprise déjà visible via la projection expérimentale, qui doit être contrôlée séparément. Le 24 novembre, seul un secours et une tentative à issue inconnue ont été retrouvés.
+Lecture du registre opérationnel et des archives éditoriales sur 14 dates, sans acquisition ni appel OpenAI. Les états ci-dessous sont ceux des documents immuables examinés. Le registre ne contenait pas de révision IA récupérée le 1ᵉʳ décembre quand il a été lu. La preview Vercel de la branche a également servi le secours de révision 2 pour le 1ᵉʳ décembre. Le statut sur le domaine de production reste indépendant. Le 24 novembre, seul un secours et une tentative à issue inconnue ont été retrouvés.
 
 ## Diagnostic
 

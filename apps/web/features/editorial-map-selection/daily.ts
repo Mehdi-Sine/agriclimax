@@ -29,6 +29,37 @@ export function dailyRequest(s:Simulation) {
   return {...request,cards,shared,version:"edit04-board-fr-2",mode:"daily_selection",publication_enabled:true,instructions:"Les limitation_ids, production_ids et seasonal_ids de chaque carte renvoient au dictionnaire shared, dont toutes les réserves et sources s’appliquent. Une principale et jusqu’à cinq complémentaires ; aucune obligation de remplissage. Cartes admissibles dont le score total atteint le plancher ; recommended est une suggestion. Un seul reason_id par choix ou rejet ; zéro ou un seasonal_id. Classe chaque carte proposée exactement une fois : priority, complementary ou excluded, y compris les cartes recommended que tu ne retiens pas. Chaque reason_id doit être copié dans reasons de la carte concernée ; ne jamais fabriquer un suffixe :excluded. Références fournies uniquement.",
     response_schema:{...request.response_schema,properties:{...request.response_schema.properties,hero_map_id:{type:["string","null"],enum:[null,...request.cards.map(c=>c.card.id)]},priority:{type:"array",maxItems:1,items:choice},complementary:{type:"array",maxItems:5,items:choice},excluded:{type:"array",maxItems:40,items:choice}}}};
 }
+/** Compact only the provider handoff. Full cards and scientific checks stay archived. */
+export function compactDailyRequest(s: Simulation) {
+  const request = dailyRequest(s);
+  const cards = request.cards.map(({card, scores, reasons}) => ({
+    id: card.id, indicator: card.indicator, title: card.title, nature: card.nature,
+    period: card.period, family: card.family, qualified: card.coverage.qualified,
+    total: card.coverage.total, comparison: card.comparison.status, score: scores.total,
+    reason_id: reasons.find(reason => reason.id.endsWith(":coverage"))!.id,
+  }));
+  const properties = request.response_schema.properties;
+  const items = properties.priority.items;
+  const selection = {
+    ...items, properties: {
+      ...items.properties,
+      map_id: { type: "string" },
+      reason_ids: { type: "array", maxItems: 1, items: { type: "string" } },
+      seasonal_ids: { type: "array", maxItems: 0, items: { type: "string" } },
+    },
+  };
+  return {
+    version: request.version, cards, min_score: s.policy.min_score,
+    instructions: "Classe chaque carte une fois. Copie son reason_id et laisse seasonal_ids vide. Choisis au plus une principale et cinq complémentaires. Seules les cartes au plancher peuvent être retenues.",
+    response_schema: { ...request.response_schema, properties: {
+      ...properties,
+      priority: { ...properties.priority, items: selection },
+      complementary: { ...properties.complementary, items: selection },
+      excluded: { ...properties.excluded, items: selection },
+    } },
+  };
+}
+
 export function chooseDaily(ranking:Simulation,maps_sha256:string,raw?:unknown):DailySelection {
   let response:CommitteeResponse,mode:DailySelection["mode"]="deterministic";
   try {

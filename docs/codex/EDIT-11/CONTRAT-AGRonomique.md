@@ -1,6 +1,6 @@
 # Contrat agronomique
 
-AGRO-09 alimente des situations admises avec fait météo local, règle versionnée, période, PRA, source, année et échelle du RPG, mécanisme et conditions. Le dossier V11 expose ces références telles que préparées par le serveur. Les identifiants de chiffres locaux restent résolus côté serveur. Les contributions de la rubrique productions restent les seules références autorisées dans ce tableau structuré. Le champ wheat décrit le blé au niveau de l’espèce dans une situation et ne vaut pas pour toutes les céréales d’hiver.
+AGRO-09 alimente des situations admises avec fait météo local, règle versionnée, période, PRA, source, année et échelle du RPG, mécanisme et conditions. Le dossier V11 expose ces références telles que préparées par le serveur. Les identifiants de chiffres locaux restent résolus côté serveur. Les contributions de la rubrique productions alimentent l’énumération du schéma fournisseur V11. Le tableau est vide lorsqu’aucune contribution n’est admise. Le champ wheat décrit le blé au niveau de l’espèce dans une situation et ne vaut pas pour toutes les céréales d’hiver.
 
 | Niveau | Preuve |
 |---|---|

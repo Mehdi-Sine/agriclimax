@@ -627,6 +627,20 @@ describe("EDIT-11 bounded editorial request and fallback", () => {
     expect(operationalPayload(b, { ...c, max_edition_eur: 0.0001 }, undefined, []).payload).toBeNull();
   });
 
+  it("restricts provider production references to concrete contributions", () => {
+    const productionSchema = (contributions: { production: string }[]) => {
+      const payload = JSON.stringify({ editorial_line: {}, briefing: { contributions } });
+      const response = requestBody(payload, config());
+      return (response.text.format.schema as {
+        properties: { productions: { maxItems: number; items: { properties: {
+          production_id: { enum?: string[] };
+        } } } };
+      }).properties.productions;
+    };
+    expect(productionSchema([]).maxItems).toBe(0);
+    expect(productionSchema([{ production: "wheat" }]).items.properties.production_id.enum).toEqual(["wheat"]);
+  });
+
   it("builds a titled fallback with referentially valid contrasting facts", () => {
     const draft = editorialFallback(b, []);
     expect(draft.headline.text).not.toBe(fallbackDraft(b).headline.text);
