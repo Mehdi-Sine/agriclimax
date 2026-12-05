@@ -1,5 +1,6 @@
 import "server-only";
 import type { EditorialBriefingBundle } from "../editorial/briefing";
+import { agriculturalReferences, rankEditorialEvents, type EditorialMemory } from "./editorial-line";
 import type { Illustration } from "./model";
 import type { Run } from "./archive";
 import { cost, type AIConfig } from "./config";
@@ -8,9 +9,16 @@ export function editorialPayload(
   briefing: EditorialBriefingBundle,
   assets: Illustration[] = [],
   mapSelection?: unknown,
+  memory?: EditorialMemory[],
 ) {
   return JSON.stringify({
-    briefing,
+    briefing: memory ? compactBriefing(briefing) : briefing,
+    ...(memory ? { editorial_line: {
+      memory,
+      ranking: rankEditorialEvents(briefing, memory).map(({ candidate, score, factors }) =>
+        ({ id: candidate.id, score, factors })),
+      agricultural_references: agriculturalReferences(briefing),
+    } } : {}),
     ...(mapSelection ? {map_selection: mapSelection} : {}),
     illustrations: assets.map(({ data, ...v }) => {
       void data;
@@ -18,6 +26,38 @@ export function editorialPayload(
     }),
   });
 }
+// Only the provider request is compacted. The archive and independent validator
+// retain the complete original evidence, provenance, admission and diagnostics.
+function compactBriefing(b: EditorialBriefingBundle) {
+  const ag = b.agronomic_selection;
+  const linkedNews = new Set(b.candidates.flatMap(candidate => candidate.news_ids));
+  return {
+    bundle_id: b.bundle_id,
+    edition_date: b.edition_date,
+    validity: b.validity,
+    national: {
+      coverage: b.national.coverage,
+      comparisons: b.national.comparisons.filter(row =>
+        row.kind === "historical_evolution" || row.kind === "forecast_revision"),
+      facts: b.national.facts.map(({ id, text, value, unit, period, weather_support, quality_flags }) =>
+        ({ id, text, value, unit, period, weather_support, quality_flags })),
+    },
+    candidates: b.candidates.map(({ id, title, topic_key, nature, period, evidence_ids, temporal_ids,
+      regions, phenomenon, seasonal_window_ids, news_ids }) =>
+      ({ id, title, topic_key, nature, period, evidence_ids, temporal_ids,
+        regions, phenomenon, seasonal_window_ids, news_ids })),
+    contributions: b.contributions,
+    seasonal: b.seasonal,
+    previous_seasonal_ids: b.previous_seasonal_ids,
+    documentary: {
+      publications: b.documentary.publications.filter(row => linkedNews.has(row.id)),
+      links: b.documentary.links.filter(row => linkedNews.has(row.publication_id)),
+    },
+    agronomic_selection: ag && { situations: ag.situations.map(({ weatherFactId }) => ({ weatherFactId })) },
+    limitations: b.limitations,
+  };
+}
+
 export function budgetReport(
   payload: string,
   c: AIConfig,

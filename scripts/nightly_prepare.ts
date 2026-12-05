@@ -15,7 +15,7 @@ import { enrichWithAgronomy } from "../apps/web/features/editorial/agronomic-enr
 import { BRIEFING_MAX_BYTES } from "../apps/web/features/editorial/validate";
 import { parisDate } from "../apps/web/features/editorial/almanac";
 import { freezeSnapshot, verifySnapshot, cutoffUTC, selectCycles, modelFamily, POLICY, type AgronomyDiagnostics, type Cycle } from "../apps/web/features/nightly/snapshot";
-import { editorialRPC, publishedEditions } from "../apps/web/features/editorial-ai/supabase-store";
+import { editorialRPC, publishedEditions, readEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
 import { assessHistory, qualityLimitations } from "../apps/web/features/nightly/data-quality";
 import geography from "../apps/web/data/operational/pra-watch-places.json";
 import type { Archive } from "../apps/web/features/editorial-ai/model";
@@ -31,10 +31,11 @@ export async function prepareDossier(options:PreparationOptions) {
   const now = options.now??new Date().toISOString();
   const cutoff = options.recover&&parisDate(now)===date?now:cutoffUTC(date);
   phase("previous_editions");
-  const previous:Archive[]=options.readOnly?[]:await publishedEditions();
+  const memory=options.readOnly || process.env.AGRICLIMAX_EDIT11_ENABLED!=="true" ? undefined : await readEditorialMemory(date);
+  const previous:Archive[]=options.readOnly||memory?[]:await publishedEditions();
   const prior=previous.filter(a=>a.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
-  const previousTopicKeys=prior?.briefing.candidates.filter(c=>[prior.draft.main_candidate_id,...prior.draft.secondary_candidate_ids].includes(c.id)).map(c=>c.topic_key)??[];
-  const previousSeasonalIds = [...new Set(prior?.draft.article.flatMap(block => block.seasonal_ids) ?? [])].slice(0, 16);
+  const previousTopicKeys=memory ? [...new Set(memory.flatMap(row=>row.topic_key ? [row.topic_key] : []))] : prior?.briefing.candidates.filter(c=>[prior.draft.main_candidate_id,...prior.draft.secondary_candidate_ids].includes(c.id)).map(c=>c.topic_key)??[];
+  const previousSeasonalIds = [...new Set(memory?.[0]?.seasonal_ids ?? prior?.draft.article.flatMap(block => block.seasonal_ids) ?? [])].slice(0, 16);
   phase("catalogue");
   const catalogue = await archiveCatalogue();
   if(!catalogue) throw Error("NO_REAL_CATALOGUE");
@@ -61,7 +62,7 @@ export async function prepareDossier(options:PreparationOptions) {
   const historyCutoff = rows.map(r=>r.valid_date).sort().at(-1) ?? date;
   const history = adaptHistory(rows,geography.places,HISTORY_ADAPTER_VERSION);
   const historyQuality = assessHistory(history,date);
-  const comparisons = compareHistory(history,historyCutoff,geography.places);
+  const comparisons = compareHistory(history,historyCutoff,geography.places,!!memory);
   const episodes = reconstructEpisodes(history,historyCutoff);
   phase("acquisition_report");
   const report=options.readOnly ? {acquisitions:[]} : await editorialRPC<{acquisitions:{source:string;state:string;edition_date:string;checkpoint:{report?:NewsContext}}[]}>("edition_context",{edition_date:date});
@@ -113,7 +114,7 @@ export async function prepareDossier(options:PreparationOptions) {
     let news = options.newsPath ? JSON.parse(readFileSync(options.newsPath,"utf8")) as NewsContext : archivedNews;
     if(news && Date.parse(news.generated_at)>Date.parse(cutoff)) news=undefined;
     const base:BriefingInput={date,generated_at:now,history_cutoff:historyCutoff,
-      source_fingerprint:options.extraHistory?hash([forecast?.entry??null,historyEntries,options.extraHistory.map(r=>[r.pra_id,r.valid_date,r.batch_key])]):hash([forecast?.entry??null,historyEntries]),history,comparisons,episodes,episode_archive_sha256:hash(episodes),edition,contributions:options.calculate?await options.calculate(rows,forecast?.doc??null):options.contributions,previous_topic_keys:previousTopicKeys};
+      source_fingerprint:options.extraHistory?hash([forecast?.entry??null,historyEntries,options.extraHistory.map(r=>[r.pra_id,r.valid_date,r.batch_key])]):hash([forecast?.entry??null,historyEntries]),history,comparisons,episodes,episode_archive_sha256:hash(episodes),edition,contributions:options.calculate?await options.calculate(rows,forecast?.doc??null):options.contributions,previous_topic_keys:previousTopicKeys,editorial_line:!!memory};
     if (previousSeasonalIds.length) base.previous_seasonal_ids = previousSeasonalIds;
     if (territorialWatch) base.territorial_watch = territorialWatch.selected;
     if(news) {
@@ -167,7 +168,7 @@ export async function prepareDossier(options:PreparationOptions) {
         console.warn("COUV06_HISTORICAL_SUPPORT_UNAVAILABLE_ORIGINAL_MAPS_PRESERVED");
       }
     }
-    const previous_edition=prior?{id:prior.edition_id,date:prior.date,checksum:prior.checksum}:null;
+    const previous_edition=memory?.[0]?{id:memory[0].edition_id,date:memory[0].date,checksum:memory[0].checksum}:prior?{id:prior.edition_id,date:prior.date,checksum:prior.checksum}:null;
     const context={quality:historyQuality,acquisitions:report.acquisitions,news:news??null,previous_edition};
     const inline={catalogue,document:forecast?.doc??null,history:rows,episodes,comparisons,...context};
     // Isolated manual captures may contain data without an already retained Storage object.

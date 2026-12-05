@@ -3,7 +3,7 @@ export interface Snapshot {
  nature:'forecast'|'reanalysis'|'observation'; source:string; model:string; version:string; unit:string;
  period:[string,string]; date:string; complete:boolean; pra_ids:string[]; evaluated_ids:string[]; magnitude:number; episode_id:string;
 }
-export interface Change {horizon:3|7|14|30; status:Evolution; reason:string; nature:Snapshot['nature']; previous_date:string|null}
+export interface Change {horizon:1|3|7|14|30; status:Evolution; reason:string; nature:Snapshot['nature']; previous_date:string|null}
 export function compare(current:Snapshot,previous:Snapshot|undefined,horizon:Change['horizon']):Change {
  const result=(status:Evolution,reason:string):Change=>({horizon,status,reason,nature:current.nature,previous_date:previous?.date??null});
  if(!Number.isFinite(Date.parse(current.date))||current.period.some(d=>!Number.isFinite(Date.parse(d)))||current.period[0]>current.period[1]||!Number.isFinite(current.magnitude))return result('unknown','Contrat temporel invalide.');

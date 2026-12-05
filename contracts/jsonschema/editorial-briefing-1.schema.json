@@ -479,6 +479,7 @@
               },
               "horizon": {
                 "enum": [
+                  1,
                   3,
                   7,
                   14,
@@ -498,6 +499,7 @@
                 "properties": {
                   "horizon": {
                     "enum": [
+                      1,
                       3,
                       7,
                       14,
@@ -611,6 +613,7 @@
             "properties": {
               "horizon": {
                 "enum": [
+                  1,
                   3,
                   7,
                   14,

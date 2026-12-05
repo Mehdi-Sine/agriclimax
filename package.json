@@ -35,6 +35,7 @@
   "pnpm": {
     "overrides": {
       "ajv>fast-uri": "3.1.9",
+      "cross-spawn@^7": "7.1.1",
       "vitest": "4.1.12",
       "tinypool": "2.1.2"
     }
