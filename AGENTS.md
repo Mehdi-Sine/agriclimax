@@ -42,5 +42,12 @@ Ces règles s'appliquent à tout agent de codage.
 - Marquer visiblement le contenu généré avec assistance IA.
 - Conserver le payload factuel, le modèle/version si disponible, le prompt template version et le timestamp.
 
+## Configuration et activation
+
+- Conserver les secrets et les clés API dans les variables protégées, ainsi que les interrupteurs permanents d’acquisition, d’appel fournisseur, de publication, de budget et d’arrêt d’urgence.
+- Une fonctionnalité expérimentale peut utiliser un interrupteur temporaire. Documenter sa condition de retrait dès son introduction.
+- Activer par défaut une fonctionnalité validée et destinée à durer après vérification de ses prérequis. Une variable temporaire absente doit laisser fonctionner la fonctionnalité stabilisée.
+- Pour une opération ponctuelle, privilégier les paramètres de lancement explicites. Limiter les interventions manuelles du propriétaire.
+
 ## Done
 Une tâche n'est terminée qu'avec tests, documentation impactée, vérification responsive si UI, et résumé PR conforme.
