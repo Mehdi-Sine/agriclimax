@@ -10,15 +10,17 @@ export function editorialPayload(
   assets: Illustration[] = [],
   mapSelection?: unknown,
   memory?: EditorialMemory[],
+  skill?: {version: string; agronomy: unknown[]; territory: unknown[]},
 ) {
   return JSON.stringify({
     briefing: memory ? compactBriefing(briefing) : briefing,
     ...(memory ? { editorial_line: {
       memory,
       ranking: rankEditorialEvents(briefing, memory).map(({ candidate, score, factors }) =>
-        ({ id: candidate.id, score, factors })),
+        ({ id: candidate.id, score, ...(skill ? {} : { factors }) })),
       agricultural_references: agriculturalReferences(briefing),
     } } : {}),
+    ...(skill ? {editorial_skill: skill} : {}),
     ...(mapSelection ? {map_selection: mapSelection} : {}),
     illustrations: assets.map(({ data, ...v }) => {
       void data;

@@ -3,6 +3,7 @@ import schema from "../../../../contracts/jsonschema/editorial-draft-1.schema.js
 import type { AIConfig } from "./config";
 import type { Usage } from "./model";
 import { editorialPrompt } from "./prompt";
+import { skillInstructions, skillManifest } from "./editorial-skill";
 import {randomUUID} from "node:crypto";
 import {auditSchema, rejectionReason, sha256} from "./request-audit";
 export interface RequestMetadata {client_request_id:string;request_sha256:string;schema_sha256:string;model:string;max_output_tokens:number;started_at:string}
@@ -53,6 +54,7 @@ export function requestBody(payload: string, c: AIConfig) {
     };
     map_selection?: { response_schema?: unknown };
     editorial_line?: unknown;
+    editorial_skill?: { version?: string };
   } = {};
   try {const value:unknown=JSON.parse(payload);if(value&&typeof value==="object")dossier=value;}catch{/* Legacy plain-text payloads use the original draft schema. */}
   const situations = dossier.briefing?.agronomic_selection?.situations;
@@ -93,6 +95,12 @@ export function requestBody(payload: string, c: AIConfig) {
     void response_schema;
     input = JSON.stringify({ ...dossier, map_selection: mapSelection });
   }
+  const base = editorialPrompt(!!dossier.briefing?.territorial_watch?.length, !!dossier.briefing?.agronomic_selection?.situations?.length, !!dossier.editorial_line);
+  const instructions = dossier.editorial_line && dossier.editorial_skill?.version === skillManifest.version
+    ? skillManifest.version + "\n" + skillInstructions() + "\n" + base.instructions
+      .replace(/^Tu es le comité[^\n]*\n/m, "")
+      .replace(", ou avec le weatherFactId de la situation admise", "")
+    : base.instructions;
   return {
     model: c.model,
     store: false,
@@ -103,7 +111,7 @@ export function requestBody(payload: string, c: AIConfig) {
           prompt_cache_options: { mode: "explicit", ttl: "30m" },
         }
       : {}),
-    instructions: editorialPrompt(!!dossier.briefing?.territorial_watch?.length, !!dossier.briefing?.agronomic_selection?.situations?.length, !!dossier.editorial_line).instructions,
+    instructions,
     input: [{ role: "user", content: [{ type: "input_text", text: input }] }],
     max_output_tokens: c.max_output_tokens,
     text: {

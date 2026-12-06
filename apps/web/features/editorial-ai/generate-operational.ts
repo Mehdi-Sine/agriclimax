@@ -11,11 +11,12 @@ import {editorialPrompt} from "./prompt";
 import {validateDraft,assertDraft} from "./validate";
 import {editorialPayload} from "./budget";
 import {readConfig,cost,type AIConfig} from "./config";
-import {inputTokenBound,ProviderFailure,type Provider,type ProviderResult} from "./provider";
+import {inputTokenBound,requestBody,ProviderFailure,type Provider,type ProviderResult} from "./provider";
 import {consultableEdition} from "./consultable";
 import {compactDailyRequest,dailyRequest,chooseDaily,type DailySelection} from "../editorial-map-selection/daily";
 import {EDITION_CAP_EUR, EDITORIAL_LINE_VERSION, type EditorialMemory} from "./editorial-line";
 import {editorialFallback, fallbackDraft} from "./fallback";
+import { selectSkillKnowledge, skillManifest } from "./editorial-skill";
 import {resolveLocalFigureReferences} from "./local-figure";
 
 export interface AttemptStore {
@@ -32,16 +33,33 @@ export function operationalConfig(model:string):AIConfig {
  return {...readConfig({AGRICLIMAX_EDITORIAL_MODEL:model}),enabled:true,max_output_tokens:6000,timeout_ms:120000,
  request_profile:"gpt6-standard-explicit-cache",pricing:{model,version:"diagnostic-estimate-2026-11-09",verified_at:"2026-11-09",input_eur_per_million:model==="gpt-6.1-terra"?1.1:.11,output_eur_per_million:model==="gpt-6.1-terra"?5.5:.55}};
 }
-export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection, memory?: EditorialMemory[]) {
+export function operationalPayload(briefing: EditorialBriefingBundle, config: AIConfig, maps?: DailySelection, memory?: EditorialMemory[], useSkill = false) {
  const proposal=maps?.ranking.ranked.some(row=>row.card.admission.eligible)?(memory ? compactDailyRequest(maps.ranking) : dailyRequest(maps.ranking)):undefined;
  const combined=editorialPayload(briefing,[],proposal,memory);
  if(!memory && !briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
  const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=(memory ? Math.min(config.max_edition_eur, EDITION_CAP_EUR) : config.max_edition_eur);
+ if (useSkill && memory) {
+  try {
+   const {agronomy, territory} = selectSkillKnowledge(briefing, memory);
+   const profiles = [
+    ...(proposal ? [{count: 3, maps: proposal}] : []),
+    {count: 3}, {count: 2}, {count: 1},
+   ];
+   for (const profile of profiles) {
+    const skill = {version: skillManifest.version, agronomy: agronomy.slice(0, profile.count), territory: territory.slice(0, 1)};
+    const payload = editorialPayload(briefing, [], profile.maps, memory, skill);
+    if (fits(payload)) return {payload, map_request_included: !!profile.maps, skill};
+   }
+   console.warn("EDIT12_CONTEXT_OVER_BUDGET");
+  } catch {
+   console.warn("EDIT12_CONTEXT_UNAVAILABLE");
+  }
+ }
  if(fits(combined)) return {payload:combined,map_request_included:!!proposal};
  const editorial=editorialPayload(briefing,[],undefined,memory);
  return {payload:fits(editorial)?editorial:null,map_request_included:false};
 }
-export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;memory?:EditorialMemory[];mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
+export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;memory?:EditorialMemory[];useSkill?:boolean;mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
  const b=o.briefing,c=o.config;assertBriefing(b);
  if(b.territorial_watch?.length) throw Error("AGRO04_PREVIEW_ONLY");
  const now=new Date().toISOString();
@@ -61,7 +79,9 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
  try {
   const candidate=o.prepareSelection?await o.prepareSelection(run.id):o.mapSelection;
   maps=candidate;
-  const {payload,map_request_included}=operationalPayload(b,c,candidate,o.memory);
+  const {payload,map_request_included,skill}=operationalPayload(b,c,candidate,o.memory,o.useSkill);
+  const wire = skill && payload ? requestBody(payload,c) : undefined;
+  const savedPrompt = skill && wire ? {version: skill.version, instructions: wire.instructions} : undefined;
   if(candidate || o.memory)await o.store.diagnostic(hash([run.id,"map-selection"]),{
    kind:"map_selection_request",run_id:run.id,selection:candidate,map_request_included,memory:o.memory,
   });
@@ -69,7 +89,7 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
   phase="PROVIDER";
   const started=performance.now();
   const result=await o.provider(payload,c,{usageOptional:true,beforeRequest:async metadata=>{
-   await o.store.diagnostic(hash([run.id,"request"]),{kind:"provider_request",run_id:run.id,metadata});
+   await o.store.diagnostic(hash([run.id,"request"]),{kind:"provider_request",run_id:run.id,metadata,...(savedPrompt ? {skill_prompt:savedPrompt, request:JSON.stringify(wire)} : {})});
   }});
   // Preserve actual output before scientific/contract admission; diagnostics remain private.
   await o.store.diagnostic(hash([run.id,"response"]),{kind:"provider_response",run_id:run.id,received_at:new Date().toISOString(),result});
@@ -78,7 +98,7 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
   const selection=maps?chooseDaily(maps.ranking,maps.maps_sha256,map_request_included?envelope?.map_selection:undefined):undefined;
   phase="ARCHIVE";
   archiving=true;
-  original=await archiveOperationalResult({...o,run,result:{...result,draft:map_request_included?envelope?.draft:result.draft},mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
+  original=await archiveOperationalResult({...o,run,result:{...result,draft:map_request_included?envelope?.draft:result.draft},savedPrompt,mapSelection:selection,generatedAt:now,durationMs:Math.round(performance.now()-started)});
   archive=original.validation.status==="rejected"?await archiveFactualFallback(original,o.store,o.memory):original;
   consultableEdition(archive);
  } catch(error) {
@@ -120,7 +140,7 @@ export async function archiveFactualFallback(source:Archive,store:AttemptStore,m
 }
 
 /** Rebuild only from a persisted provider response; never invokes a provider. */
-export async function archiveOperationalResult(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;run:Run;result:ProviderResult;generatedAt:string;durationMs:number;memory?:EditorialMemory[];mapSelection?:DailySelection}) {
+export async function archiveOperationalResult(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;run:Run;result:ProviderResult;generatedAt:string;durationMs:number;memory?:EditorialMemory[];savedPrompt?:{version:string;instructions:string};mapSelection?:DailySelection}) {
  const {briefing:b,config:c,run,result}=o;const now=o.generatedAt;
   if(result.model!==c.model||!result.response_id) throw Error("PROVIDER_MODEL_OR_ID_MISMATCH");
   const resolved = resolveLocalFigureReferences(result.draft, b);
@@ -162,7 +182,7 @@ export async function archiveOperationalResult(o:{briefing:EditorialBriefingBund
     break;
    }
   }
-  const prompt=editorialPrompt(false,!!b.agronomic_selection?.situations.length,!!o.memory);
+  const prompt=o.savedPrompt ?? editorialPrompt(false,!!b.agronomic_selection?.situations.length,!!o.memory);
   const estimate=result.usage?cost(result.usage.input_tokens,result.usage.output_tokens,c.pricing):null;
   const archive=sealArchive({version:"editorial-archive-1",edition_id:run.id,revision:1,supersedes:null,date:b.edition_date,generated_at:now,
    ...(o.mapSelection?{map_selection:o.mapSelection}:{}),
