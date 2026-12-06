@@ -3,8 +3,8 @@ update agriclimax_private.editorial_control set emergency_stop=false;
 do $$
 declare
  d date := '2026-12-02';
- original_id text := repeat('a',64);
- revised_id text := repeat('b',64);
+ original_id text := encode(sha256(convert_to('edit11-original','UTF8')), 'hex');
+ revised_id text := encode(sha256(convert_to('edit11-revision','UTF8')), 'hex');
  source_checksum text := repeat('c',64);
  original jsonb := '{"mode":"live","status":"rejected","revision":1,"draft":{"article":[{"text":"local","evidence_ids":["local"]},{"text":"weather","evidence_ids":["national"]}],"regions":[],"productions":[]},"briefing":{"agronomic_selection":{"situations":[{"weatherFactId":"local"}]}}}';
  revised jsonb;
@@ -13,7 +13,7 @@ declare
  check_case record;
 begin
  insert into agriclimax_private.editorial_snapshots(edition_date,id,quality,frozen_at,body,serialized)
- values(d,repeat('e',64),'fallback_valid',now(),'{}','{}');
+ values(d,encode(sha256(convert_to('edit11-snapshot','UTF8')), 'hex'),'fallback_valid',now(),'{}','{}');
  insert into agriclimax_private.editorial_runs(id,edition_date,month,state,reserved_eur,actual_eur,body)
  values(original_id,d,'2026-12','validation_failed',0,.04,'{"scope":"daily"}');
  insert into agriclimax_private.editorial_archives(id,edition_date,checksum,body,serialized)
