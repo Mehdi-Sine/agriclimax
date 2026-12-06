@@ -46,7 +46,10 @@ function output(value: unknown) {
   writeFileSync(join(out,command+".json"),JSON.stringify(value,null,2)+"\n");
   const result=value as Record<string,unknown>;
   resultForLedger=result;
-  const receipt={command,status:result.status??result.quality??"completed",edition_id:result.id??null,snapshot_id:result.snapshot_id??null,error:result.error??null};
+  const receipt={command,status:result.status??result.quality??"completed",edition_id:result.id??null,snapshot_id:result.snapshot_id??null,error:result.error??null,
+    ...(command==="run" && result.prompt_version ? {prompt_version:result.prompt_version,mode:result.mode,
+      validation_status:result.validation_status,map_selection_mode:result.map_selection_mode,
+      actual_eur:result.actual_eur,fallback_reason:result.fallback_reason} : {})};
   writeFileSync(join(out,"receipt.json"),JSON.stringify(receipt));
   // Detailed operational reports remain in the private Supabase diagnostic store.
   console.log(JSON.stringify(command==="report"?receipt:value));
@@ -211,6 +214,7 @@ async function main() {
   if(!generationOnly)publishExperimentalMaps(archive);
   const live=archive.mode==="live"&&!!archive.receipt&&run?.state==="completed"&&archive.validation.status!=="rejected";
   output({id:archive.edition_id,mode:archive.mode,status:generationOnly?(live?"awaiting_review":"live_generation_failed"):"consultable",
+    prompt_version:archive.prompt_version,map_selection_mode:archive.map_selection?.mode??null,
     validation_status:archive.status,provider_receipt_archived:!!archive.receipt,checksum:archive.checksum,run_state:run?.state,fallback_reason:fallbackReason,
     error:run?.error??null,actual_eur:run?.actual_eur??null});
   if(generationOnly&&!live)process.exitCode=1;

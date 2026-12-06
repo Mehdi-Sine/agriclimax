@@ -2,7 +2,7 @@
 
 ## Avant la une
 
-Lire la mémoire EDIT-11 comme le sommaire de ce que le journal a déjà expliqué. Vérifier ce qui change dans les preuves du jour. Une fenêtre glissante de prévision, même sur une zone identique, n'est pas une révision sur support commun. Une édition calme peut mettre en avant une question de filière bien documentée. Un sujet persistant revient s'il apporte un élément nouveau ou une comparaison légitime.
+Lire la mémoire EDIT-11 comme le sommaire de ce que le journal a déjà expliqué. Vérifier ce qui change dans les preuves du jour. Vérifier quels jours entrent et sortent des fenêtres glissantes et si le support change. Comparer les jours communs avant de parler de révision. Une édition calme peut mettre en avant une question de filière bien documentée. Un sujet persistant revient pour un fait nouveau ou une comparaison légitime. Une prévision de pluie, une mesure de pluie et un état du sol renseignent trois étapes différentes.
 
 ## Raconter le mécanisme
 

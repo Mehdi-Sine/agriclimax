@@ -36,16 +36,18 @@ export function selectSkillKnowledge(b: EditorialBriefingBundle, memory: Editori
     ...(b.agronomic_selection?.situations.map(row => row.cropScope) ?? []),
   ].join(" ").toLocaleLowerCase("fr");
   const winter = [11, 12, 1, 2].includes(Number(b.edition_date.slice(5, 7)));
+  const livestock = /ovin|bovin|caprin|prairie|fourrag|élevage|volaille|porc|laiti|allait/.test(subject);
+  const perennial = /vign|verger|arbor|fruiti|pommier|poirier/.test(subject);
   const priorities: Record<string, number> = {
     "Sol, pluies et accès aux parcelles": signals.has("rain") ? 6 : /portance|ressuyage/.test(subject) ? 3 : 0,
     "Céréales, gel et chaleur": Number(signals.has("frost") || signals.has("heat")) * 5,
     "Colza, maïs et tournesol": Number(/colza|maïs|tournesol/.test(subject) || (!winter && signals.has("dry"))) * 3,
-    "Betterave, pomme de terre et légumes": Number(/betterave|pomme de terre|légumes/.test(subject)) * 4,
-    "Vigne et arboriculture": Number(/vigne|verger|fruit/.test(subject)) * 4,
-    "Herbe, fourrages et élevage": Number(/ovin|bovin|prairie|fourrag|élevage/.test(subject)) * 4,
+    "Betterave, pomme de terre et légumes": Number(/betterave|pomme de terre|légum|maraîch|horticol/.test(subject)) * 7,
+    "Vigne et arboriculture": Number(perennial) * 9,
+    "Herbe, fourrages et élevage": Number(livestock) * 8,
     "Grandes cultures et cultures industrielles": Number(["Grand Est", "Hauts-de-France", "Centre-Val de Loire"].some(r => regions.has(r))),
     "Ouest laitier et élevage allaitant": Number(["Bretagne", "Normandie", "Pays de la Loire", "Nouvelle-Aquitaine", "Auvergne-Rhône-Alpes"].some(r => regions.has(r))) * 2,
-    "Vignes, vergers et légumes": Number(/vigne|verger|fruit/.test(subject) || regions.has("Occitanie")) * 2,
+    "Vignes, vergers et légumes": perennial ? 3 : Number(regions.has("Occitanie")) * 2,
   };
   const relevant = (name: string) => sections(name)
     .filter(row => priorities[row.title] > 0)

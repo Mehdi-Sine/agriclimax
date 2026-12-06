@@ -32,6 +32,29 @@ describe("EDIT-12", () => {
     expect(operationalPayload(b, config, undefined, undefined, true)).toEqual(operationalPayload(b, config));
   });
 
+  it.each([
+    ["maraîchage", "Betterave, pomme de terre et légumes"],
+    ["vigne", "Vigne et arboriculture"],
+    ["pommier", "Vigne et arboriculture"],
+    ["prairies", "Herbe, fourrages et élevage"],
+    ["bovins allaitants", "Herbe, fourrages et élevage"],
+  ])("includes the %s knowledge in the actual wire request", (production, title) => {
+    const briefing = {
+      ...b, candidates: b.candidates.map(candidate => ({...candidate, phenomenon: "frost"})),
+      seasonal: {...b.seasonal, windows: [{...b.seasonal.windows[0], title: production, productions: [production]}]},
+    };
+    const assembled = operationalPayload(briefing, config, undefined, [], true);
+    expect(assembled.skill?.agronomy[0]?.title).toBe(title);
+    expect(requestBody(assembled.payload!, config).input[0].content[0].text).toContain(title);
+  });
+
+  it("recovers the unchanged EDIT-11 request when enrichment exceeds the cap", () => {
+    const baseline = operationalPayload(b, config, undefined, []);
+    const limit = cost(inputTokenBound(baseline.payload!, config), config.max_output_tokens, config.pricing);
+    const fallback = operationalPayload(b, {...config, max_edition_eur: limit}, undefined, [], true);
+    expect(fallback).toEqual(baseline);
+  });
+
   it("lets a seasonal agricultural subject contribute even with no ranked weather candidates", () => {
     const seasonal = {
       ...b, candidates: [], contributions: [],
