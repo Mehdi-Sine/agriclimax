@@ -20,9 +20,15 @@ Le rejeu du dossier compact sur ces six dates transmet uniquement les faits et l
 
 ## Budget et transferts
 
+La preview et la production ont rendu les mêmes octets et les mêmes SHA-256 pour la projection légère du 6 décembre (42 563 octets), la vignette WebP (38 382 octets) et la carte à 713 PRA (996 718 octets). Ce relevé compare les réponses HTTP sur le même secours, avec un MISS CDN de chaque côté. Il ne mesure pas directement les octets facturés par Supabase.
+
 La borne maximale sur les six dossiers est de 0,103477 € avec dix cartes, pour un plafond de 0,105873 €. Le 6 décembre, le dossier fournisseur compact fait 34 354 octets avant le dossier des cartes, contre 65 940 octets pour le chemin précédent. Le JSON de mémoire simulée contient 8 175 octets sur 14 dates. Ce résultat porte sur la taille du dossier et une borne prudente de la requête, distinctes du coût réellement facturé.
 
 Le chemin public de lecture n’est pas modifié par EDIT-11A. La préparation V11 substitue une réponse bornée de mémoire à la lecture intégrale des archives publiées. La génération ajoute une lecture de la même RPC, soit environ 16,4 ko au total pour les deux lectures dans le rejeu du 6 décembre, avant en-têtes et compression. Aucun bundle scientifique supplémentaire n’est requis par ces lectures. Le trafic facturé et le coût réel du fournisseur avec V11 activé seront observables à la première édition autorisée. [Mesures EDIT-11](COUTS-ET-PERFORMANCES.md)
+
+## Audit de la chaîne de vérification
+
+Le premier audit Python du 6 décembre signale 30 avis pour filelock 4.2.1 dans les dépendances des outils Quality. Le verrou de ces outils passe à 4.3.0, qui couvre les versions corrigées indiquées. Le changement porte sur le fichier de dépendances des outils Quality.
 
 ## Décision de mise en service
 
