@@ -77,6 +77,8 @@ export async function promoteEdition(id: string) {
   return editorialRPC("promote", { id, checksum: a.checksum });
 }
 
-export function readEditorialMemory(date: string) {
-  return editorialRPC<EditorialMemory[]>("recent", { edition_date: date });
+export function configuredEditorialMemory(date: string) {
+  return process.env.AGRICLIMAX_EDIT11_ENABLED === "true"
+    ? editorialRPC<EditorialMemory[]>("recent", { edition_date: date })
+    : undefined;
 }

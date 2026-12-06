@@ -15,7 +15,7 @@ import { enrichWithAgronomy } from "../apps/web/features/editorial/agronomic-enr
 import { BRIEFING_MAX_BYTES } from "../apps/web/features/editorial/validate";
 import { parisDate } from "../apps/web/features/editorial/almanac";
 import { freezeSnapshot, verifySnapshot, cutoffUTC, selectCycles, modelFamily, POLICY, type AgronomyDiagnostics, type Cycle } from "../apps/web/features/nightly/snapshot";
-import { editorialRPC, publishedEditions, readEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
+import { editorialRPC, publishedEditions, configuredEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
 import { assessHistory, qualityLimitations } from "../apps/web/features/nightly/data-quality";
 import geography from "../apps/web/data/operational/pra-watch-places.json";
 import type { Archive } from "../apps/web/features/editorial-ai/model";
@@ -31,7 +31,7 @@ export async function prepareDossier(options:PreparationOptions) {
   const now = options.now??new Date().toISOString();
   const cutoff = options.recover&&parisDate(now)===date?now:cutoffUTC(date);
   phase("previous_editions");
-  const memory=options.readOnly || process.env.AGRICLIMAX_EDIT11_ENABLED!=="true" ? undefined : await readEditorialMemory(date);
+  const memory=options.readOnly ? undefined : await configuredEditorialMemory(date);
   const previous:Archive[]=options.readOnly||memory?[]:await publishedEditions();
   const prior=previous.filter(a=>a.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const previousTopicKeys=memory ? [...new Set(memory.flatMap(row=>row.topic_key ? [row.topic_key] : []))] : prior?.briefing.candidates.filter(c=>[prior.draft.main_candidate_id,...prior.draft.secondary_candidate_ids].includes(c.id)).map(c=>c.topic_key)??[];

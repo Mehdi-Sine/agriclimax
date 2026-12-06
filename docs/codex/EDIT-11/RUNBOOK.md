@@ -27,14 +27,27 @@ NODE_OPTIONS=--conditions=react-server apps/web/node_modules/.bin/tsx \
   scripts/int01_maps.ts publish-experimental "$candidate_id"
 ```
 
-## Activation progressive
+## Déploiement et première édition autorisée
 
-Déployer les migrations après recette SQL. Conserver AGRICLIMAX_EDIT11_ENABLED absent ou sur false pendant la revue. Relire les cinq maquettes avec le propriétaire. Une fois la ligne approuvée, activer sur une première édition autorisée, vérifier le reçu, la sélection des cartes, la navigation et la projection, puis suivre les rejets et la volumétrie sur une semaine. Pour revenir au chemin précédent, retirer la variable avant la préparation de la prochaine édition. Une tentative déjà commencée se rejoue avec son dossier archivé et sans nouvel appel.
+Le propriétaire a validé le principe de la ligne éditoriale. AGRO-10 traitera l’enrichissement agroclimatique. Les opérations suivantes restent soumises à l’autorisation d’écriture et d’appel en production.
 
-## Verdicts
+1. Fusionner manuellement la PR #130 après validation du dernier commit. Déployer l’application et appliquer les deux migrations EDIT-11 avec le circuit Supabase habituel. Garder la variable Actions AGRICLIMAX_EDIT11_ENABLED sur false pendant cette étape. Vérifier en lecture seule que la RPC mémoire répond au rôle service_role et que la projection OPTI-03A est servie.
+2. Relire le diff exact des quatre révisions, puis utiliser --stage-reviewed pour enregistrer chaque révision autorisée. Vérifier l’ID et le checksum du retour et publier sa projection avec la commande ci-dessus. Vérifier la révision sur le domaine public et le lien de retour depuis Cartes. [Diffs exacts](DIFF-RECUPERATION.md)
+3. Pour la prochaine édition nocturne autorisée, mettre AGRICLIMAX_EDIT11_ENABLED à true avant la préparation du dossier et utiliser la cadence habituelle. Le verrou d’édition fait foi. Dans l’option d’exécution supervisée ci-dessous, utiliser le snapshot déjà gelé et déclencher seulement si le registre ne contient aucune tentative payante pour cette date. Une tentative qui a déjà commencé appelle le circuit de reprise, sans réémission.
+4. Contrôler le reçu unique, le modèle, le coût, la révision, le titre, les cartes et le secours. Comparer les lectures de bundles et les octets de projection avec les relevés OPTI-03A. En cas d’écart, retirer la variable avant la préparation suivante. Un dossier de tentative reste rejouable avec la mémoire déjà enregistrée.
 
-| Décision | Verdict |
-|---|---|
-| Fusion technique | NO-GO jusqu’aux checks Quality et Security audits et recette SQL et navigateur de la branche |
-| Récupération historique | GO pour la préparation hors ligne des quatre révisions. NO-GO pour l’écriture et la projection avant revue, migration et recette |
-| Activation de la ligne | NO-GO jusqu’à l’accord du propriétaire et à la qualification des comparaisons, des cartes et de la fraîcheur sur la recette opérationnelle |
+Pour une exécution supervisée autorisée et uniquement sur le snapshot gelé de la date, sans acquisition supplémentaire :
+
+```bash
+gh workflow run operational-journal.yml --ref main \
+  -f stage=run -f edition_date="$date" \
+  -f generation_only=true -f authorized_snapshot="$snapshot_id"
+```
+
+Le mode generation_only laisse le résultat en revue. Vérifier ensuite la projection selon la procédure existante. Éviter de lancer ce mode et la génération normale en parallèle. Le verrou reste une protection contre un démarrage concurrent.
+
+## Statut du 1ᵉʳ et du 6 décembre
+
+Le 1ᵉʳ décembre, le registre relie la tentative au secours de révision 2 et le domaine public sert ce même secours. Le brouillon IA d’origine a un statut stocké rejeté, mais passe le validateur actuel sans retouche. Après autorisation, utiliser la commande existante pnpm editorial:nightly revalidate avec la date, l’identifiant 96f7e5961c9b5e0043238d16ae24d766ea293d41ce1d8f8bac2c1898047705e1d47596f5d09bacf2e et le checksum c33c588f87059e7b37e79f2da1e2041e60c352fe1faa1622012a2afc30316df6. [Domaine public](https://agriclimax.vercel.app/journal?date=2026-12-01) · [Procédure de revalidation](../EDIT-10/README.md)
+
+Le 6 décembre, le registre et le domaine public désignent le même secours de révision 2. Le brouillon IA 772d3668c1e4e414476879f3b4313dc8ca114dc067e1e161a881a901b5484a4e échoue avec PRODUCTION_REFERENCE et AGRONOMIC_QUESTION_SCOPE. Il faut une reprise ciblée si l’on veut publier son texte IA. La RPC des 2 au 5 décembre refuse cette date. Le reçu d’origine indique 0,040466 €. [Domaine public](https://agriclimax.vercel.app/journal?date=2026-12-06)

@@ -12,12 +12,21 @@ declare
   removed jsonb;
   lead_suffix constant text := ' Ces prévisions décrivent un seuil météorologique, pas un dommage agricole.';
   audit_id text;
+  serialized text := p_payload->>'archive_json';
+  checksum_tail text;
 begin
   if p_action is distinct from 'edit11_stage' or d is null
     or d not between date '2026-12-02' and date '2026-12-05'
     or jsonb_typeof(p_payload->'paths') is distinct from 'array'
     or jsonb_array_length(p_payload->'paths') not between 1 and 20 then
     raise exception 'EDIT11_RECOVERY_INPUT';
+  end if;
+  if exists (
+    select 1 from jsonb_array_elements_text(p_payload->'paths') p(value)
+    where value is null or value !~ '^(article|limitations)/(0|[1-9][0-9]?)$|^(productions|regions)/(0|[1-9][0-9]?)/blocks/(0|[1-9][0-9]?)$'
+  ) or (select count(distinct value) from jsonb_array_elements_text(p_payload->'paths'))
+       <> jsonb_array_length(p_payload->'paths') then
+    raise exception 'EDIT11_RECOVERY_PATH';
   end if;
   perform pg_advisory_xact_lock(hashtextextended('editorial-attempt-'||d::text,0));
   if (select emergency_stop from agriclimax_private.editorial_control where singleton)
@@ -29,7 +38,7 @@ begin
     where a.id = source_id and a.edition_date = d and a.checksum = p_payload->>'source_checksum';
   if previous is null or previous->>'mode' is distinct from 'live'
     or previous->>'status' is distinct from 'rejected' or item is null
-    or (p_payload->>'archive_json')::jsonb is distinct from item
+    or serialized::jsonb is distinct from item
     or coalesce(item->>'edition_id','') !~ '^[a-f0-9]{64}$'
     or coalesce(item->>'checksum','') !~ '^[a-f0-9]{64}$'
     or item->>'supersedes' is distinct from source_id
@@ -49,9 +58,6 @@ begin
       order by split_part(value,'/',1), split_part(value,'/',2)::int desc,
         nullif(split_part(value,'/',4),'')::int desc
   loop
-    if array_to_string(path,'/') !~ '^(article|limitations)/[0-9]{1,2}$|^(productions|regions)/[0-9]{1,2}/blocks/[0-9]{1,2}$' then
-      raise exception 'EDIT11_RECOVERY_PATH';
-    end if;
     removed := candidate #> path;
     if removed is null or jsonb_array_length(removed->'evidence_ids') = 0 or exists (
       select 1 from jsonb_array_elements_text(removed->'evidence_ids') fact
@@ -77,6 +83,15 @@ begin
   end if;
   if candidate is distinct from item->'draft' then raise exception 'EDIT11_RECOVERY_DIFF'; end if;
 
+  -- sealArchive appends checksum to the compact JSON bytes that it hashed.
+  checksum_tail := ',"checksum":"' || (item->>'checksum') || '"}';
+  if right(serialized,length(checksum_tail)) is distinct from checksum_tail
+    or (left(serialized,-length(checksum_tail)) || '}')::jsonb is distinct from item - 'checksum'
+    or encode(sha256(convert_to(left(serialized,-length(checksum_tail)) || '}', 'UTF8')), 'hex')
+       is distinct from item->>'checksum' then
+    raise exception 'EDIT11_RECOVERY_CHECKSUM';
+  end if;
+
   audit_id := item->>'edition_id';
   insert into agriclimax_private.editorial_runs(id,edition_date,month,state,reserved_eur,actual_eur,body)
     values(audit_id,d,to_char(now(),'YYYY-MM'),'completed',0,0,
@@ -84,6 +99,13 @@ begin
         'state','completed','reserved_eur',0,'actual_eur',0,'archive_id',audit_id,'error',null,
         'original_run_id',source_id,'validation_version','edit11-local-deletion-1'))
     on conflict(id) do nothing;
+  if not exists (
+    select 1 from agriclimax_private.editorial_runs
+    where id=audit_id and edition_date=d and state='completed'
+      and reserved_eur=0 and actual_eur=0 and body->>'scope'='revalidation'
+      and body->>'original_run_id'=source_id and body->>'archive_id'=audit_id
+      and body->>'validation_version'='edit11-local-deletion-1'
+  ) then raise exception 'EDIT11_RECOVERY_LEDGER_CONFLICT'; end if;
   insert into agriclimax_private.editorial_archives(id,edition_date,checksum,body,serialized)
     values(audit_id,d,item->>'checksum',item,p_payload->>'archive_json') on conflict(id) do nothing;
   if (select body from agriclimax_private.editorial_archives where id=audit_id) is distinct from item then

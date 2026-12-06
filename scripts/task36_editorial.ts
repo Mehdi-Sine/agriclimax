@@ -10,8 +10,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parisDate } from "../apps/web/features/editorial/almanac";
 import { verifySnapshot, type DailyEditorialSnapshot } from "../apps/web/features/nightly/snapshot";
-import { editorialRPC, SupabaseEditorialStore, promoteEdition, readEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
-import {archiveProviderFactualFallback,archiveFactualFallback,archiveOperationalResult,generateOperational,operationalConfig} from "../apps/web/features/editorial-ai/generate-operational";
+import { editorialRPC, SupabaseEditorialStore, promoteEdition, configuredEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
+import {archiveProviderFactualFallback,archiveFactualFallback,archiveOperationalResult,generateOperational,operationalConfig,operationalPayload} from "../apps/web/features/editorial-ai/generate-operational";
 import type { EditorialMemory } from "../apps/web/features/editorial-ai/editorial-line";
 import type { Archive } from "../apps/web/features/editorial-ai/model";
 import type {Run} from "../apps/web/features/editorial-ai/archive";
@@ -124,7 +124,13 @@ async function main() {
   const config = operationalConfig(process.env.AGRICLIMAX_EDITORIAL_MODEL??"gpt-6.1-terra");
   const store = new SupabaseEditorialStore(snapshot.id,date);
   if(command==="preflight"||command==="qualify") {
-    output({snapshot_id:snapshot.id,quality:snapshot.quality,facts:snapshot.briefing.national.facts.length,model:config.model,financial_control:"openai_project",
+    const memory=await configuredEditorialMemory(date);
+    const editorial_line=memory ? {
+      enabled:true, memory_editions:memory.length,
+      memory_bytes:Buffer.byteLength(JSON.stringify(memory)),
+      request_within_cap:operationalPayload(snapshot.briefing,config,undefined,memory).payload!==null,
+    } : {enabled:false};
+    output({editorial_line,snapshot_id:snapshot.id,quality:snapshot.quality,facts:snapshot.briefing.national.facts.length,model:config.model,financial_control:"openai_project",
       api_key_present:!!process.env.OPENAI_API_KEY,control:await editorialRPC("control"),paid_calls:0});return;
   }
   if(command!=="run") throw Error("UNKNOWN_NIGHTLY_COMMAND");
@@ -185,7 +191,7 @@ async function main() {
   if(generationOnly&&fallbackReason)throw Error("LIVE_GENERATION_NOT_CONFIGURED");
   if(generationOnly&&process.env.AGRICLIMAX_EDITORIAL_MAP_SELECTION==="false")throw Error("LIVE_GENERATION_MAP_VALIDATION_REQUIRED");
   phase="generation";
-  const memory=process.env.AGRICLIMAX_EDIT11_ENABLED==="true" ? await readEditorialMemory(date) : undefined;
+  const memory=await configuredEditorialMemory(date);
   let archive:Archive;
   if(fallbackReason) {
     if(history.runs.length) throw Error("EXISTING_ATTEMPT_REQUIRES_RECOVERY");
