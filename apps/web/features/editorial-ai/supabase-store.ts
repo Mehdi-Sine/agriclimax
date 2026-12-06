@@ -1,6 +1,7 @@
 import "server-only";
 import { verifyArchive, type GenerationStore, type Run } from "./archive";
 import type { Archive } from "./model";
+import type { EditorialMemory } from "./editorial-line";
 import { hash } from "../editorial/temporal";
 /** Server-only, bounded RPC. Modern secret keys belong in apikey, never in a bearer JWT. */
 export async function editorialRPC<T>(action: string, payload: unknown = {}): Promise<T> {
@@ -10,7 +11,8 @@ export async function editorialRPC<T>(action: string, payload: unknown = {}): Pr
   const url = new URL(base);
   if (url.protocol !== "https:" || url.username || url.password || url.pathname !== "/" || url.search || url.hash)
     throw Error("EDITORIAL_STORE_ORIGIN");
-  const rpc = action.startsWith("admin_report:") ? "agriclimax_admin_report" :
+  const rpc = action === "edit11_stage" ? "agriclimax_edit11_recover" :
+    action === "recent" ? "agriclimax_editorial_memory" : action.startsWith("admin_report:") ? "agriclimax_admin_report" :
     ["edition_context","fallback_save"].includes(action) ? "agriclimax_editorial_ops08b" :
     ["attempt_claim","attempt_write"].includes(action) ? "agriclimax_editorial_attempt" : "agriclimax_editorial";
   url.pathname = "/rest/v1/rpc/"+rpc;
@@ -73,4 +75,10 @@ export async function promoteEdition(id: string) {
     !a.briefing.national.facts.filter(f => i.evidence_ids.includes(f.id)).every(f => f.period[0] >= i.period[0] && f.period[1] <= i.period[1])))
     throw Error("PUBLICATION_MAP_BINDING");
   return editorialRPC("promote", { id, checksum: a.checksum });
+}
+
+export function configuredEditorialMemory(date: string) {
+  return process.env.AGRICLIMAX_EDIT11_ENABLED === "true"
+    ? editorialRPC<EditorialMemory[]>("recent", { edition_date: date })
+    : undefined;
 }

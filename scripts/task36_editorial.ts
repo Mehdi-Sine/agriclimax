@@ -10,8 +10,9 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parisDate } from "../apps/web/features/editorial/almanac";
 import { verifySnapshot, type DailyEditorialSnapshot } from "../apps/web/features/nightly/snapshot";
-import { editorialRPC, SupabaseEditorialStore, promoteEdition } from "../apps/web/features/editorial-ai/supabase-store";
-import {archiveProviderFactualFallback,archiveFactualFallback,archiveOperationalResult,generateOperational,operationalConfig} from "../apps/web/features/editorial-ai/generate-operational";
+import { editorialRPC, SupabaseEditorialStore, promoteEdition, configuredEditorialMemory } from "../apps/web/features/editorial-ai/supabase-store";
+import {archiveProviderFactualFallback,archiveFactualFallback,archiveOperationalResult,generateOperational,operationalConfig,operationalPayload} from "../apps/web/features/editorial-ai/generate-operational";
+import type { EditorialMemory } from "../apps/web/features/editorial-ai/editorial-line";
 import type { Archive } from "../apps/web/features/editorial-ai/model";
 import type {Run} from "../apps/web/features/editorial-ai/archive";
 import type {ProviderResult} from "../apps/web/features/editorial-ai/provider";
@@ -123,14 +124,20 @@ async function main() {
   const config = operationalConfig(process.env.AGRICLIMAX_EDITORIAL_MODEL??"gpt-6.1-terra");
   const store = new SupabaseEditorialStore(snapshot.id,date);
   if(command==="preflight"||command==="qualify") {
-    output({snapshot_id:snapshot.id,quality:snapshot.quality,facts:snapshot.briefing.national.facts.length,model:config.model,financial_control:"openai_project",
+    const memory=await configuredEditorialMemory(date);
+    const editorial_line=memory ? {
+      enabled:true, memory_editions:memory.length,
+      memory_bytes:Buffer.byteLength(JSON.stringify(memory)),
+      request_within_cap:operationalPayload(snapshot.briefing,config,undefined,memory).payload!==null,
+    } : {enabled:false};
+    output({editorial_line,snapshot_id:snapshot.id,quality:snapshot.quality,facts:snapshot.briefing.national.facts.length,model:config.model,financial_control:"openai_project",
       api_key_present:!!process.env.OPENAI_API_KEY,control:await editorialRPC("control"),paid_calls:0});return;
   }
   if(command!=="run") throw Error("UNKNOWN_NIGHTLY_COMMAND");
   // An interrupted process may have persisted the response before saving the
   // edition. Replay only that response through the same validator/archive engine.
   phase="edition_history";
-  const history=await editorialRPC<{runs:Run[];publications:{archive_id:string}[];diagnostics:{kind?:string;run_id?:string;result?:ProviderResult;received_at?:string;metadata?:{started_at?:string};selection?:DailySelection;map_request_included?:boolean}[]}>("edition_context",{edition_date:date});
+  const history=await editorialRPC<{runs:Run[];publications:{archive_id:string}[];diagnostics:{kind?:string;run_id?:string;result?:ProviderResult;received_at?:string;metadata?:{started_at?:string};selection?:DailySelection;map_request_included?:boolean;memory?:EditorialMemory[]}[]}>("edition_context",{edition_date:date});
   if(history.publications.length) {
     output({status:"no_op",reason:"already_consultable",id:history.publications[0].archive_id,paid_calls:0});return;
   }
@@ -139,6 +146,7 @@ async function main() {
     let recovered=await store.read(prior.archive_id??prior.id);
     const savedMapRequest=history.diagnostics.find(d=>d.kind==="map_selection_request"&&d.run_id===prior.id);
     const savedMaps=savedMapRequest?.selection;
+    const savedMemory=savedMapRequest?.memory;
     const mapRequestIncluded=savedMapRequest?.map_request_included??savedMaps?.ranking.ranked.some(r=>r.card.admission.eligible);
     if(!recovered) {
       const saved=history.diagnostics.find(d=>d.kind==="provider_response"&&d.run_id===prior.id);
@@ -149,14 +157,14 @@ async function main() {
        const envelope=response.draft as {draft?:unknown;map_selection?:unknown}|null;
        const selection=savedMaps?chooseDaily(savedMaps.ranking,savedMaps.maps_sha256,mapRequestIncluded?envelope?.map_selection:undefined):undefined;
        try {recovered=await archiveOperationalResult({mapSelection:selection,briefing:snapshot.briefing,config,store,run:prior,result:{...response,draft:mapRequestIncluded?envelope?.draft:response.draft},
-        generatedAt,durationMs:0});}catch(error){
+        generatedAt,durationMs:0,memory:savedMemory});}catch(error){
         if(!(error instanceof Error)||!(error.message.startsWith("DRAFT_CONTRACT")||error.message==="PROVIDER_MODEL_OR_ID_MISMATCH"))throw error;
-        recovered=await archiveProviderFactualFallback({briefing:snapshot.briefing,config,store,runId:prior.id,generatedAt,mapSelection:savedMaps});
+        recovered=await archiveProviderFactualFallback({briefing:snapshot.briefing,config,store,runId:prior.id,generatedAt,mapSelection:savedMaps,memory:savedMemory});
        }
      } else if(["running","outcome_unknown"].includes(prior.state)) {
        const startedAt=history.diagnostics.find(d=>d.kind==="provider_request"&&d.run_id===prior.id)?.metadata?.started_at;
        recovered=await archiveProviderFactualFallback({briefing:snapshot.briefing,config,store,runId:prior.id,
-        generatedAt:startedAt??snapshot.frozen_at,mapSelection:savedMaps??await prepareFallbackSelection(snapshot,prior.id)});
+        generatedAt:startedAt??snapshot.frozen_at,memory:savedMemory,mapSelection:savedMaps??await prepareFallbackSelection(snapshot,prior.id)});
      }
     }
     if(recovered) {
@@ -166,7 +174,7 @@ async function main() {
         output({status:"no_op",reason:"already_consultable",id:recovered.edition_id,checksum:recovered.checksum,paid_calls:0});return;
       }
       if(recovered.validation.status==="rejected"){
-        const fallback=await archiveFactualFallback(recovered,store);
+        const fallback=await archiveFactualFallback(recovered,store,savedMemory);
         publishExperimentalMaps(fallback);
         output({status:"experimental_fallback",id:fallback.edition_id,checksum:fallback.checksum,paid_calls:0});return;
       }
@@ -183,15 +191,16 @@ async function main() {
   if(generationOnly&&fallbackReason)throw Error("LIVE_GENERATION_NOT_CONFIGURED");
   if(generationOnly&&process.env.AGRICLIMAX_EDITORIAL_MAP_SELECTION==="false")throw Error("LIVE_GENERATION_MAP_VALIDATION_REQUIRED");
   phase="generation";
+  const memory=await configuredEditorialMemory(date);
   let archive:Archive;
   if(fallbackReason) {
     if(history.runs.length) throw Error("EXISTING_ATTEMPT_REQUIRES_RECOVERY");
     const id=hash([snapshot.id,"standalone-factual-fallback-1"]);
     const selection=await prepareFallbackSelection(snapshot,id);
     archive=await archiveProviderFactualFallback({briefing:snapshot.briefing,config,store,runId:id,
-      generatedAt:snapshot.frozen_at,mapSelection:selection,standaloneReason:fallbackReason});
+      generatedAt:snapshot.frozen_at,mapSelection:selection,standaloneReason:fallbackReason,memory});
   } else {
-    archive=await generateOperational({briefing:snapshot.briefing,config,store,provider:openAIProvider(key!),manualRetry:false,
+    archive=await generateOperational({briefing:snapshot.briefing,config,store,provider:openAIProvider(key!),manualRetry:false,memory,
       prepareSelection:process.env.AGRICLIMAX_EDITORIAL_MAP_SELECTION==="false"?undefined:id=>prepareDailySelection(snapshot,id)});
   }
   const run=await store.readRun(archive.edition_id);

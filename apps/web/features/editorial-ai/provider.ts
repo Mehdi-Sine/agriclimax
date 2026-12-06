@@ -45,7 +45,15 @@ export function requestBody(payload: string, c: AIConfig) {
   const { $schema: dialect, title, ...outputSchema } = schema;
   void dialect;
   void title;
-  let dossier:{briefing?: {territorial_watch?: unknown[];agronomic_selection?: {situations?: {weatherFactId?: unknown}[]}};map_selection?: {response_schema: unknown}}={};
+  let dossier: {
+    briefing?: {
+      territorial_watch?: unknown[];
+      agronomic_selection?: { situations?: { weatherFactId?: unknown }[] };
+      contributions?: { production?: unknown }[];
+    };
+    map_selection?: { response_schema?: unknown };
+    editorial_line?: unknown;
+  } = {};
   try {const value:unknown=JSON.parse(payload);if(value&&typeof value==="object")dossier=value;}catch{/* Legacy plain-text payloads use the original draft schema. */}
   const situations = dossier.briefing?.agronomic_selection?.situations;
   const localIds = (Array.isArray(situations) ? situations : []).flatMap(row =>
@@ -59,8 +67,32 @@ export function requestBody(payload: string, c: AIConfig) {
       }],
     } } },
   } : outputSchema;
-  const normalized=providerSchema(dossier.map_selection ? {type:"object",additionalProperties:false,required:["draft","map_selection"],properties:{draft:draftSchema,map_selection:dossier.map_selection.response_schema}} : draftSchema);
+  const productions = outputSchema.properties.productions;
+  const contributions = dossier.briefing?.contributions;
+  const productionIds = [...new Set((Array.isArray(contributions) ? contributions : []).flatMap(row =>
+    typeof row?.production === "string" && row.production ? [row.production] : []))];
+  const scopedDraft = !dossier.editorial_line ? draftSchema : {
+    ...draftSchema, properties: {
+      ...draftSchema.properties,
+      productions: productionIds.length ? {
+        ...productions, items: {
+          ...productions.items, properties: {
+            ...productions.items.properties,
+            production_id: { ...productions.items.properties.production_id, enum: productionIds },
+          },
+        },
+      } : { ...productions, maxItems: 0 },
+    },
+  };
+  const normalized=providerSchema(dossier.map_selection ? {type:"object",additionalProperties:false,required:["draft","map_selection"],properties:{draft:scopedDraft,map_selection:dossier.map_selection.response_schema}} : scopedDraft);
   auditSchema(normalized);
+  let input = payload;
+  if (dossier.editorial_line && dossier.map_selection) {
+    // The response schema is sent separately under text.format.
+    const { response_schema, ...mapSelection } = dossier.map_selection;
+    void response_schema;
+    input = JSON.stringify({ ...dossier, map_selection: mapSelection });
+  }
   return {
     model: c.model,
     store: false,
@@ -71,8 +103,8 @@ export function requestBody(payload: string, c: AIConfig) {
           prompt_cache_options: { mode: "explicit", ttl: "30m" },
         }
       : {}),
-    instructions: editorialPrompt(!!dossier.briefing?.territorial_watch?.length, !!dossier.briefing?.agronomic_selection?.situations?.length).instructions,
-    input: [{ role: "user", content: [{ type: "input_text", text: payload }] }],
+    instructions: editorialPrompt(!!dossier.briefing?.territorial_watch?.length, !!dossier.briefing?.agronomic_selection?.situations?.length, !!dossier.editorial_line).instructions,
+    input: [{ role: "user", content: [{ type: "input_text", text: input }] }],
     max_output_tokens: c.max_output_tokens,
     text: {
       format: {

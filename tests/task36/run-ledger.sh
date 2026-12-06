@@ -46,3 +46,7 @@ docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/tests/
 docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/supabase/migrations/20261119164136_ops08c_gmail_smtp.sql"
 docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/tests/task36/ops08c.sql"
 python "$root/tests/task36/ops08c_concurrency.py" "$name"
+
+docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/supabase/migrations/20261205120000_edit11_editorial_memory.sql"
+docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/supabase/migrations/20261205120100_edit11_local_recovery.sql"
+docker_local exec -i "$name" psql -U postgres -v ON_ERROR_STOP=1 < "$root/tests/task36/edit11.sql"

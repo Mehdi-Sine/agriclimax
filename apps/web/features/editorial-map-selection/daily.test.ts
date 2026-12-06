@@ -3,7 +3,7 @@ vi.mock("server-only",()=>({}));
 import {DATES,readEdit04Archive} from "../../../../scripts/edit04_archives";
 import {buildCatalogue} from "./catalogue";
 import {rankCatalogue} from "./rank";
-import {chooseDaily,dailyRequest,mapsDigest,selectedMapIds,verifyDailySelection,type DailySelection} from "./daily";
+import {chooseDaily,compactDailyRequest,dailyRequest,mapsDigest,selectedMapIds,verifyDailySelection,type DailySelection} from "./daily";
 import {mapInfo,sealMap,sealBundle} from "../edition-maps/model";
 import {journalMapCards} from "../edition-maps/carousel-model";
 import {hash} from "../editorial/temporal";
@@ -111,4 +111,24 @@ it("forwards the enriched daily request despite historical budget estimates, wit
  const archive=await generateOperational({briefing:b,config:c,store:s.api,provider,manualRetry:false,prepareSelection:async id=>{maps=forAttempt(id);return maps;}});
  expect(provider).toHaveBeenCalledTimes(1);expect(archive.mode).toBe("live");expect(archive.map_selection?.mode).toBe("ai");
  expect(archive.receipt?.usage).toBeNull();expect(archive.receipt?.cost_eur).toBeNull();
+});
+
+it("keeps all eligible cards and validates choices from the compact EDIT-11 handoff", () => {
+  const selection = forAttempt("c".repeat(64));
+  const compact = compactDailyRequest(selection.ranking);
+  const payload = editorialPayload(sources[2].archive.briefing, [], compact, []);
+  const body = requestBody(payload, operationalConfig("gpt-6.1-terra"));
+  const sent = JSON.parse(body.input[0].content[0].text);
+  expect(sent.map_selection.response_schema).toBeUndefined();
+  expect(compact.cards.map(card => card.id)).toEqual(dailyRequest(selection.ranking).cards.map(row => row.card.id));
+  const response = {
+    ...selection.response,
+    ...Object.fromEntries((["priority", "complementary", "excluded"] as const).map(key =>
+      [key, selection.response[key].map(item => ({
+        ...item, seasonal_ids: [], reason_ids: [compact.cards.find(card => card.id === item.map_id)!.reason_id],
+      }))])),
+  };
+  expect(chooseDaily(selection.ranking, selection.maps_sha256, response).mode).toBe("ai");
+  response.priority[0].reason_ids = ["unknown-coverage"];
+  expect(chooseDaily(selection.ranking, selection.maps_sha256, response).mode).toBe("deterministic");
 });

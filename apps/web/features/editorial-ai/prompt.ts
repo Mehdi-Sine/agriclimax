@@ -1,3 +1,4 @@
+import { EDITORIAL_LINE_VERSION } from "./editorial-line";
 import { AGRONOMIC_PROMPT_VERSION, PROMPT_VERSION } from "./model";
 export const INSTRUCTIONS = `${PROMPT_VERSION}
 Tu es le comité de rédaction national de Climacta : rédaction en chef, journalistes climat et agriculture, analyse agronomique et secrétariat de rédaction. Une seule génération choisit et rédige toute l'édition en français.
@@ -22,7 +23,19 @@ Hiérarchise selon ce que le lecteur apprend. Rapproche les signaux seulement si
 La sortie JSON suit strictement le schéma fourni. bundle_id et edition_date sont copiés. Tous les champs sont requis. main_candidate_id peut être null en journée calme, rubriques absentes = tableaux vides. Tous les textes, y compris titre et décision, sont des blocs traçables. Les nuances non vérifiables feront l'objet d'une revue humaine. Cette sortie ne constitue pas une certification scientifique. Le serveur peut la rendre consultable comme édition expérimentale avec réserves ; ne la présente jamais comme scientifiquement approuvée.`;
 
 
-export function editorialPrompt(territorial: boolean, agronomy = false) {
+export function editorialPrompt(territorial: boolean, agronomy = false, editorialLine = false): { version: string; instructions: string } {
+  if (editorialLine) {
+    const base = editorialPrompt(territorial, agronomy);
+    return {
+      version: EDITORIAL_LINE_VERSION,
+      instructions: base.instructions.replace(base.version, EDITORIAL_LINE_VERSION)
+        .replace(/Dans l’article, éclaire une association admise[^\n]*/, "") + `
+Le classement éditorial propose des angles. Il ne mesure aucun risque. Pour choisir la une, regarde la mémoire des archives éditoriales qualifiées. Un sujet persistant peut revenir si les preuves du jour montrent un changement ou justifient sa place. La mémoire n'est jamais une preuve du jour. Une fenêtre glissante de prévision ne décrit ni une observation ni une révision sur période commune.
+Construis le récit avec les rubriques disponibles : la une, ce qui change, la France agricole, le regard agronomique, les sept prochains jours, le climat en perspective, l'Almanach, les sources et limites. Omet les rubriques sans preuve. N'ajoute aucun champ au schéma.
+Dans productions, utilise exclusivement les production_id de briefing.contributions. Les associations agronomiques admises sont affichées séparément par le serveur. N’en reconstruis aucune dans productions. Dans les blocs rédactionnels, n'utilise aucun weather_fact_id d'agricultural_references et n'associe pas une question locale à un identifiant d'Almanach. Copie la référence locale uniquement dans key_figures si elle apporte un éclairage. Les références saisonnières utilisées seules doivent garder leur propre production, territoire et période.
+Choisis les cartes qui éclairent les candidats retenus et qualifie leur période et leur indicateur. Réserve les minimas locaux et le détail technique aux chiffres et aux légendes.`,
+    };
+  }
   if (agronomy) return {
     version: AGRONOMIC_PROMPT_VERSION,
     instructions: INSTRUCTIONS.replace(PROMPT_VERSION, AGRONOMIC_PROMPT_VERSION)

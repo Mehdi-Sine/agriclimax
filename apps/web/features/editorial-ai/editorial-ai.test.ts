@@ -7,7 +7,9 @@ import simulated from "../../../../docs/codex/task35/evidence/simulated-edition.
 import type { EditorialBriefingBundle } from "../editorial/briefing";
 import { hash } from "../editorial/temporal";
 import { validateDraft } from "./validate";
-import { fallbackDraft } from "./fallback";
+import { EDITION_CAP_EUR, rankEditorialEvents, type EditorialMemory } from "./editorial-line";
+import { operationalConfig, operationalPayload } from "./generate-operational";
+import { editorialFallback, fallbackDraft } from "./fallback";
 import { EditorialStore, verifyArchive } from "./archive";
 import { generate } from "./generate";
 import { readConfig, cost, type AIConfig } from "./config";
@@ -601,4 +603,70 @@ describe("archived map coherence and daily boundaries", () => {
     ).rejects.toThrow("EXPERIMENT_BUDGET");
     expect(provider).not.toHaveBeenCalled();
   });
+});
+
+describe("EDIT-11 bounded editorial request and fallback", () => {
+  it("uses only prior memory to penalize repetition without excluding candidates", () => {
+    const first = rankEditorialEvents(b, [])[0];
+    const row: EditorialMemory = {
+      date: "2000-01-01", edition_id: "fixture", checksum: "fixture", angle: "Fixture",
+      topic_key: first.candidate.topic_key, regions: [], productions: [], seasonal_ids: [], facts: [],
+    };
+    const repeated = rankEditorialEvents(b, [row]).find(x => x.candidate.id === first.candidate.id);
+    expect(repeated?.score).toBeLessThan(first.score);
+    expect(rankEditorialEvents(b, [{ ...row, date: b.edition_date }])).toEqual(rankEditorialEvents(b, []));
+  });
+
+  it("keeps all fact identifiers and enforces the request ceiling", () => {
+    const c = operationalConfig("gpt-6.1-terra");
+    const { payload } = operationalPayload(b, c, undefined, []);
+    expect(payload).not.toBeNull();
+    expect(cost(inputTokenBound(payload!, c), c.max_output_tokens, c.pricing)).toBeLessThanOrEqual(EDITION_CAP_EUR);
+    expect(JSON.parse(payload!).briefing.national.facts.map((fact: { id: string }) => fact.id))
+      .toEqual(b.national.facts.map(fact => fact.id));
+    expect(operationalPayload(b, { ...c, max_edition_eur: 0.0001 }, undefined, []).payload).toBeNull();
+  });
+
+  it("restricts provider production references to concrete contributions", () => {
+    const productionSchema = (contributions: { production: string }[]) => {
+      const payload = JSON.stringify({ editorial_line: {}, briefing: { contributions } });
+      const response = requestBody(payload, config());
+      return (response.text.format.schema as {
+        properties: { productions: { maxItems: number; items: { properties: {
+          production_id: { enum?: string[] };
+        } } } };
+      }).properties.productions;
+    };
+    expect(productionSchema([]).maxItems).toBe(0);
+    expect(productionSchema([{ production: "wheat" }]).items.properties.production_id.enum).toEqual(["wheat"]);
+  });
+
+  it("builds a titled fallback with referentially valid contrasting facts", () => {
+    const draft = editorialFallback(b, []);
+    expect(draft.headline.text).not.toBe(fallbackDraft(b).headline.text);
+    expect(draft.lead.text).toContain("secours");
+    expect(validateDraft(draft, b).errors).toEqual([]);
+  });
+});
+
+it("reads bounded memory only when EDIT-11 is enabled", async () => {
+  const { configuredEditorialMemory } = await import("./supabase-store");
+  const fetcher = vi.fn(async () => Response.json([]));
+  vi.stubGlobal("fetch", fetcher);
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://editorial.invalid");
+  vi.stubEnv("SUPABASE_SECRET_KEY", "fixture");
+  try {
+    vi.stubEnv("AGRICLIMAX_EDIT11_ENABLED", "false");
+    expect(configuredEditorialMemory(b.edition_date)).toBeUndefined();
+    expect(fetcher).not.toHaveBeenCalled();
+    vi.stubEnv("AGRICLIMAX_EDIT11_ENABLED", "true");
+    expect(await configuredEditorialMemory(b.edition_date)).toEqual([]);
+    expect(fetcher).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ pathname: "/rest/v1/rpc/agriclimax_editorial_memory" }),
+      expect.objectContaining({ body: JSON.stringify({ p_action: "recent", p_payload: { edition_date: b.edition_date } }) }),
+    );
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
 });

@@ -62,6 +62,7 @@ export interface BriefingInput {
   contributions?: Contribution[];
   news?: NewsContext;
   previous_topic_keys?: string[];
+  editorial_line?: boolean;
   previous_seasonal_ids?: string[];
   territorial_watch?: Situation[];
   agro_field?: EditorialFieldSummary[];
@@ -247,7 +248,7 @@ export function buildBriefing(input: BriefingInput) {
         nature: e.nature,
         period: e.period,
         evidence_ids: e.fact_ids,
-        temporal_ids: changes.slice(-1).map((c) => c.id),
+        temporal_ids: (input.editorial_line ? changes : changes.slice(-1)).map((c) => c.id),
         seasonal_window_ids: windows.map((w) => w.id),
         news_ids: links.map((l) => l.publication_id),
         qualification: "proposal_requires_editorial_review",
@@ -371,7 +372,7 @@ export function buildBriefing(input: BriefingInput) {
     national: {
       facts: bundleFacts as SupportedFact[],
       comparisons: comparisonSummary,
-      horizon_diagnostics: ([3, 7, 14, 30] as const).map((horizon) => ({
+      horizon_diagnostics: (input.editorial_line ? [1, 3, 7, 14, 30] : [3, 7, 14, 30]).map((horizon) => ({
         horizon,
         comparable: input.comparisons.filter(
           (c) => c.horizon === horizon && c.kind === "historical_evolution",
