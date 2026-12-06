@@ -649,17 +649,19 @@ describe("EDIT-11 bounded editorial request and fallback", () => {
   });
 });
 
-it("reads bounded memory only when EDIT-11 is enabled", async () => {
+it.each([undefined, "", "true", "false"])("uses EDIT-11 unless explicitly disabled (%j)", async (flag) => {
   const { configuredEditorialMemory } = await import("./supabase-store");
   const fetcher = vi.fn(async () => Response.json([]));
   vi.stubGlobal("fetch", fetcher);
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://editorial.invalid");
   vi.stubEnv("SUPABASE_SECRET_KEY", "fixture");
   try {
-    vi.stubEnv("AGRICLIMAX_EDIT11_ENABLED", "false");
-    expect(configuredEditorialMemory(b.edition_date)).toBeUndefined();
-    expect(fetcher).not.toHaveBeenCalled();
-    vi.stubEnv("AGRICLIMAX_EDIT11_ENABLED", "true");
+    vi.stubEnv("AGRICLIMAX_EDIT11_ENABLED", flag);
+    if (flag === "false") {
+      expect(configuredEditorialMemory(b.edition_date)).toBeUndefined();
+      expect(fetcher).not.toHaveBeenCalled();
+      return;
+    }
     expect(await configuredEditorialMemory(b.edition_date)).toEqual([]);
     expect(fetcher).toHaveBeenCalledExactlyOnceWith(
       expect.objectContaining({ pathname: "/rest/v1/rpc/agriclimax_editorial_memory" }),
