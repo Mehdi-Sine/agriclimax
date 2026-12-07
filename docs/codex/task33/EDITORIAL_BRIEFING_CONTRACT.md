@@ -4,7 +4,7 @@ Schéma canonique strict : `contracts/jsonschema/editorial-briefing-1.schema.jso
 
 Identité : date éditoriale Europe/Paris, timestamp de génération/replay, versions moteur et Almanach, SHA du maître, empreinte complète des lignes climatiques qualifiées, mémoire d'épisodes, édition T31 éventuelle, lot T34, contributions, contexte de nouveauté et pont de signaux. La génération par défaut utilise le dernier timestamp des entrées pour être reproductible ; elle n'antidate pas l'acquisition à la date historique analysée.
 
-Sections : validity ; national (faits, comparaisons retenues, diagnostics des quatre horizons, mémoire référencée et couverture) ; candidates ; contributions (IDs de faits agricoles) ; seasonal (fenêtres, URLs sources, repères, mobiles non résolus, questions de fond) ; documentary (publications et liens complets/faibles séparés) ; journal_proposals ; limitations.
+Le dossier contient la validité, les faits et comparaisons retenus, la mémoire référencée, la couverture et les diagnostics nationaux. Les diagnostics couvrent J3, J7, J14 et J30, avec J1 en mode EDIT-11. Les autres sections regroupent les candidats, les références aux faits agricoles, l’Almanach, les publications et liens documentaires, les propositions de rédaction et les limites scientifiques.
 
 Chaque fait transporte unité, période, règle, provenance, qualité et fraîcheur. Les séries PRA et observations d'épisodes restent dans l'archive annexe, pas dans le dossier IA. Le dossier référence l'empreinte de cette mémoire et les IDs vérifiables. Le payload brut de toutes les données n'est jamais transmis à un futur modèle.
 

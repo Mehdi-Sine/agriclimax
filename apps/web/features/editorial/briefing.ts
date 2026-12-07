@@ -14,6 +14,7 @@ import {
 } from "./almanac";
 import {
   hash,
+  historicalHorizons,
   TEMPORAL_VERSION,
   type DailyEvidence,
   type ClimateEpisode,
@@ -372,7 +373,7 @@ export function buildBriefing(input: BriefingInput) {
     national: {
       facts: bundleFacts as SupportedFact[],
       comparisons: comparisonSummary,
-      horizon_diagnostics: (input.editorial_line ? [1, 3, 7, 14, 30] : [3, 7, 14, 30]).map((horizon) => ({
+      horizon_diagnostics: historicalHorizons(input.editorial_line).map((horizon) => ({
         horizon,
         comparable: input.comparisons.filter(
           (c) => c.horizon === horizon && c.kind === "historical_evolution",

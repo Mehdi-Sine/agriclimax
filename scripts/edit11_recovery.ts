@@ -10,10 +10,11 @@ async function main() {
   const stage = process.argv.includes("--stage-reviewed");
   const [, , date, id, checksum, directory, localFile, ...extra] =
     process.argv.filter(argument => argument !== "--stage-reviewed");
-  if (!/^2026-12-0[2-5]$/.test(date ?? "") || !/^[a-f0-9]{64}$/.test(id ?? "") ||
+  if (!/^2026-12-0[2-6]$/.test(date ?? "") || !/^[a-f0-9]{64}$/.test(id ?? "") ||
       !/^[a-f0-9]{64}$/.test(checksum ?? "") || !directory || extra.length) {
     throw Error("Usage: edit11_recovery.ts DATE ID CHECKSUM LOCAL_OUTPUT_DIRECTORY [LOCAL_ARCHIVE] [--stage-reviewed]");
   }
+  if (date === "2026-12-06" && stage) throw Error("EDIT11_RECOVERY_DATE_NOT_STAGEABLE");
   const original = localFile ? JSON.parse(readFileSync(localFile, "utf8")) as Archive : await new SupabaseEditorialStore("").read(id);
   if (original) verifyArchive(original, false);
   if (!original || original.date !== date || original.checksum !== checksum ||

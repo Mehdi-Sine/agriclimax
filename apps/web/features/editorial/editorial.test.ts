@@ -22,7 +22,7 @@ import {
 } from "./temporal";
 import { buildBriefing } from "./briefing";
 import { enrichWithAgronomy } from "./agronomic-enrichment";
-import { assertBriefing } from "./validate";
+import { assertBriefing, BriefingContractError, BRIEFING_MAX_BYTES } from "./validate";
 import {
   legacyHistoryDay,
   legacyHistoryDates,
@@ -230,6 +230,60 @@ describe("qualified temporal evidence", () => {
   });
 });
 describe("T35 evidence briefing", () => {
+  it("preserves each historical horizon in EDIT-11 and rejects overflow", () => {
+    const input = bundleInput();
+    const comparisons = compareHistory(input.history, input.history_cutoff, places, true);
+    const legacy = buildBriefing(input);
+    const bundle = buildBriefing({ ...input, comparisons, editorial_line: true });
+    assertBriefing(legacy);
+    assertBriefing(bundle);
+    expect(legacy.national.horizon_diagnostics.map(row => row.horizon)).toEqual([3, 7, 14, 30]);
+    expect(bundle.national.horizon_diagnostics.map(row => row.horizon)).toEqual([1, 3, 7, 14, 30]);
+    for (const row of bundle.national.horizon_diagnostics) {
+      expect(row.comparable + row.not_comparable + row.insufficient_history).toBe(
+        comparisons.filter(comparison => comparison.horizon === row.horizon).length,
+      );
+    }
+    bundle.national.horizon_diagnostics.push(bundle.national.horizon_diagnostics[0]);
+    expect(() => assertBriefing(bundle)).toThrow(
+      new BriefingContractError([{ path: "/national/horizon_diagnostics", keyword: "maxItems" }]),
+    );
+  });
+  it("admits exactly 96 KiB of compact UTF-8 and rejects one additional byte", () => {
+    const bundle = buildBriefing(bundleInput());
+    const remaining = BRIEFING_MAX_BYTES - Buffer.byteLength(JSON.stringify(bundle)) - 3;
+    bundle.limitations.push("é".repeat(Math.floor(remaining / 2)) + "x".repeat(remaining % 2));
+    bundle.bundle_id = hash({ ...bundle, bundle_id: undefined });
+    expect(Buffer.byteLength(JSON.stringify(bundle))).toBe(BRIEFING_MAX_BYTES);
+    assertBriefing(bundle);
+    bundle.limitations[bundle.limitations.length - 1] += "x";
+    expect(() => assertBriefing(bundle)).toThrow("EDITORIAL_BRIEFING_BUDGET");
+  });
+  it("checks fact and comparison capacity without breaking proof references", () => {
+    const bundle = buildBriefing(bundleInput());
+    const [fact] = bundle.national.facts;
+    const input = bundleInput();
+    const [comparison] = buildBriefing({
+      ...input, comparisons: compareHistory(input.history, input.history_cutoff, places, true), editorial_line: true,
+    }).national.comparisons;
+    while (bundle.national.facts.length < 60) {
+      bundle.national.facts.push({ ...fact, id: `test-fact-${bundle.national.facts.length}` });
+    }
+    while (bundle.national.comparisons.length < 64) {
+      bundle.national.comparisons.push({ ...comparison, id: `test-comparison-${bundle.national.comparisons.length}` });
+    }
+    bundle.bundle_id = hash({ ...bundle, bundle_id: undefined });
+    assertBriefing(bundle);
+    bundle.national.facts.push({ ...fact, id: "extra-fact" });
+    expect(() => assertBriefing(bundle)).toThrow(
+      new BriefingContractError([{ path: "/national/facts", keyword: "maxItems" }]),
+    );
+    bundle.national.facts.pop();
+    bundle.national.comparisons.push({ ...comparison, id: "extra-comparison" });
+    expect(() => assertBriefing(bundle)).toThrow(
+      new BriefingContractError([{ path: "/national/comparisons", keyword: "maxItems" }]),
+    );
+  });
   it("is reproducible, bounded and referentially valid", () => {
     const input = bundleInput(),
       a = buildBriefing(input),
