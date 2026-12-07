@@ -129,7 +129,9 @@ async function main() {
   const config = operationalConfig(process.env.AGRICLIMAX_EDITORIAL_MODEL??"gpt-6.1-terra");
   const store = new SupabaseEditorialStore(snapshot.id,date);
   if(command==="preflight"||command==="qualify") {
+    phase="editorial_memory";
     const memory=await configuredEditorialMemory(date);
+    phase="request_admission";
     const request=operationalPayload(snapshot.briefing,config,undefined,memory,skillManifest.enabled);
     const editorial_line=memory ? {
       enabled:true, memory_editions:memory.length,
@@ -210,13 +212,15 @@ async function main() {
     archive=await generateOperational({briefing:snapshot.briefing,config,store,provider:openAIProvider(key!),manualRetry:false,memory,useSkill:skillManifest.enabled,
       prepareSelection:process.env.AGRICLIMAX_EDITORIAL_MAP_SELECTION==="false"?undefined:id=>prepareDailySelection(snapshot,id)});
   }
-  const run=await store.readRun(archive.edition_id);
+  const rejectedSource = archive.mode==="fallback" ? archive.supersedes : null;
+  const run=await store.readRun(rejectedSource ?? archive.edition_id);
   consultableEdition(archive);
   if(!generationOnly)publishExperimentalMaps(archive);
   const live=archive.mode==="live"&&!!archive.receipt&&run?.state==="completed"&&archive.validation.status!=="rejected";
   output({id:archive.edition_id,mode:archive.mode,status:generationOnly?(live?"awaiting_review":"live_generation_failed"):"consultable",
     prompt_version:archive.prompt_version,map_selection_mode:archive.map_selection?.mode??null,
-    validation_status:archive.status,provider_receipt_archived:!!archive.receipt,checksum:archive.checksum,run_state:run?.state,fallback_reason:fallbackReason,
+    validation_status:archive.status,provider_receipt_archived:!!archive.receipt || !!rejectedSource,checksum:archive.checksum,run_state:run?.state,
+    fallback_reason:fallbackReason ?? (rejectedSource ? "draft_rejected" : null),
     error:run?.error??null,actual_eur:run?.actual_eur??null});
   if(generationOnly&&!live)process.exitCode=1;
   // Archiving makes an experimental edition consultable. Certification/promotion remains explicit.

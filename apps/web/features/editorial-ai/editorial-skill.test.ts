@@ -20,6 +20,7 @@ describe("EDIT-12", () => {
     expect(next.skill?.version).toBe(skillManifest.version);
     const wire = requestBody(next.payload!, config);
     expect(wire.instructions).toMatch(/conférence de rédaction/);
+    expect(wire.instructions).toContain("sans nommer les régions absentes de ces preuves");
     expect(wire.input[0].role).toBe("user");
     expect(wire.store).toBe(false);
     expect(wire.text).toEqual(requestBody(old.payload!, config).text);

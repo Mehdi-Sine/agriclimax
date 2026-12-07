@@ -77,6 +77,19 @@ describe("request correlation, archive and conservative HTTP failure accounting"
 describe("independent checks across the entire rendered edition", () => {
   it("accepts the real T33 replay with explicit semantic review", () =>
     expect(validateDraft(d(), b).status).toBe("needs_editorial_review"));
+  it("admits editorial continuity without an unsupported geographical claim", () => {
+    const draft = d();
+    draft.decision = {...draft.decision, kind:"context", text:"Retenir ce sujet pour renouveler la couverture éditoriale."};
+    expect(validateDraft(draft,b).errors).toEqual([]);
+  });
+  it.each([
+    "Retenir ce sujet après plusieurs éditions consacrées au gel en Bretagne.",
+    "Retenir ce sujet car le gel est prévu en Bretagne.",
+  ])("rejects a region absent from the cited facts in decision: %s", text => {
+    const draft = d();
+    draft.decision = {...draft.decision, kind:"context", text};
+    expect(validateDraft(draft,b).errors).toContain("TEXT_REGION");
+  });
   it.each([
     "Aucune moyenne régionale ne peut être déduite de ce signal.",
     "Les dénombrements portent sur les PRA évaluables, pas sur les hectares agricoles. Les extrêmes territoriaux sont locaux : aucune moyenne régionale ne peut être déduite. Les températures sont échantillonnées et la représentativité littorale doit être qualifiée.",
