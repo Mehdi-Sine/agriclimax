@@ -35,7 +35,8 @@ describe("editorial store timeouts", () => {
   });
 
   it("checks a timed-out archive write by reading the exact committed archive", async () => {
-    const {checksum: _checksum, ...body} = simulated as unknown as Archive;
+    const {checksum, ...body} = simulated as unknown as Archive;
+    expect(checksum).toMatch(/^[a-f0-9]{64}$/);
     const archive = sealArchive(body);
     const fetcher = transport().mockRejectedValueOnce(timeout()).mockResolvedValueOnce(Response.json(JSON.stringify(archive)));
     await expect(new SupabaseEditorialStore("").save(archive)).resolves.toBeUndefined();
