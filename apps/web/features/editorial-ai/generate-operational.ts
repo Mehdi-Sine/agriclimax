@@ -116,6 +116,12 @@ export async function generateOperational(o:{briefing:EditorialBriefingBundle;co
  } catch(error) {
   run.error=error instanceof ProviderFailure?error.code:
     error instanceof Error&&error.message==="AGRO09_EDITION_COST_BOUND"?error.message:`GENERATION_${phase}_FAILED`;
+  if(archiving) {
+   await o.store.diagnostic(hash([run.id,"archive-error"]),{
+    kind:"archive_error",run_id:run.id,original_saved:!!original,
+    error_type:error instanceof Error?error.name:"UnknownError",
+   }).catch(()=>console.warn("ARCHIVE_ERROR_DIAGNOSTIC_FAILED"));
+  }
   if(error instanceof ProviderFailure) {
    await o.store.diagnostic(hash([run.id,"error"]),{kind:"provider_error",run_id:run.id,code:error.code,diagnostic:error.diagnostic??null,evidence:error.evidence??null})
     .catch(()=>console.warn("PROVIDER_ERROR_DIAGNOSTIC_FAILED"));

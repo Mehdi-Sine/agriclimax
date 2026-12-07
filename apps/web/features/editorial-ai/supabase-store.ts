@@ -16,11 +16,21 @@ export async function editorialRPC<T>(action: string, payload: unknown = {}): Pr
     ["edition_context","fallback_save"].includes(action) ? "agriclimax_editorial_ops08b" :
     ["attempt_claim","attempt_write"].includes(action) ? "agriclimax_editorial_attempt" : "agriclimax_editorial";
   url.pathname = "/rest/v1/rpc/"+rpc;
-  const response = await fetch(url, { method: "POST", redirect: "error", cache: "no-store",
-    signal: AbortSignal.timeout(12000), headers: { apikey: key, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_action: action.replace(/^admin_report:/,""), p_payload: payload }) });
-  if (!response.ok) throw Error("EDITORIAL_RPC_FAILED");
-  const raw = await response.text();
+  const read = async () => {
+    const response = await fetch(url, { method: "POST", redirect: "error", cache: "no-store",
+      signal: AbortSignal.timeout(12000), headers: { apikey: key, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_action: action.replace(/^admin_report:/,""), p_payload: payload }) });
+    if (!response.ok) throw Error("EDITORIAL_RPC_FAILED");
+    return response.text();
+  };
+  let raw: string;
+  try {
+    raw = await read();
+  } catch (error) {
+    // These reads are side-effect free even when the previous response was lost.
+    if (!["snapshot_read", "archive_read"].includes(action) || !isStoreTimeout(error)) throw error;
+    raw = await read();
+  }
   if (Buffer.byteLength(raw) > 16 * 1024 ** 2) throw Error("EDITORIAL_RESPONSE_BUDGET");
   const value:unknown=JSON.parse(raw);
   // JSONB changes object key order. Immutable documents are transported as exact JSON text.
@@ -29,6 +39,9 @@ export async function editorialRPC<T>(action: string, payload: unknown = {}): Pr
   if(["published","private_editions"].includes(action) && Array.isArray(value))
     return value.map(v=>typeof v==="string"?JSON.parse(v):v) as T;
   return value as T;
+}
+function isStoreTimeout(error: unknown) {
+  return error instanceof Error && error.name === "TimeoutError";
 }
 export class SupabaseEditorialStore implements GenerationStore {
   constructor(readonly snapshotId: string, readonly editionDate?: string) {}
@@ -47,7 +60,13 @@ export class SupabaseEditorialStore implements GenerationStore {
   }
   async save(archive: Archive) {
     verifyArchive(archive);
-    await editorialRPC("archive_save", { id: archive.edition_id, archive, archive_json:JSON.stringify(archive) });
+    try {
+      await editorialRPC("archive_save", { id: archive.edition_id, archive, archive_json:JSON.stringify(archive) });
+    } catch (error) {
+      // The write may already have committed. Confirm it without resending the mutation.
+      if (!isStoreTimeout(error) || (await this.read(archive.edition_id))?.checksum !== archive.checksum) throw error;
+      return;
+    }
     const restored = await this.read(archive.edition_id);
     if (!restored || restored.checksum !== archive.checksum) throw Error("ARCHIVE_READBACK_FAILED");
   }

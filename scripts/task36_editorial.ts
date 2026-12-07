@@ -210,7 +210,7 @@ async function main() {
     archive=await generateOperational({briefing:snapshot.briefing,config,store,provider:openAIProvider(key!),manualRetry:false,memory,useSkill:skillManifest.enabled,
       prepareSelection:process.env.AGRICLIMAX_EDITORIAL_MAP_SELECTION==="false"?undefined:id=>prepareDailySelection(snapshot,id)});
   }
-  const run=await store.readRun(archive.edition_id);
+  const run=await store.readRun(archive.mode==="fallback" && archive.supersedes ? archive.supersedes : archive.edition_id);
   consultableEdition(archive);
   if(!generationOnly)publishExperimentalMaps(archive);
   const live=archive.mode==="live"&&!!archive.receipt&&run?.state==="completed"&&archive.validation.status!=="rejected";
