@@ -47,6 +47,8 @@ Le rejeu utilise un fournisseur simulé et un registre en mémoire. Le chemin de
 
 Les deux profils ont validé une archive à relire, 10 cartes candidates, une projection de 53 883 octets et 6 vignettes. Relancer la génération via le même registre local a réutilisé l'archive sans appel supplémentaire. Le plafond de 0,105873 € laisse 0,003574 € de marge au profil EDIT-12. La simulation utilise une réponse factuelle locale. Le coût des appels réels de la recette est nul.
 
+Sur les dossiers reconstruits des 4, 5 et 6 décembre, le profil EDIT-11 avec tous les détails temporels et sans proposition de cartes atteignait respectivement 0,127189 €, 0,128074 € et 0,123345 €. Le nouveau repli s'applique quand ce profil dépasse déjà le plafond. Il conserve au plus une comparaison qualifiée par candidat, en privilégiant une évolution étayée sur la proportion de support commun la plus large, puis l'horizon le plus court. Il essaie 6, 3 puis 0 comparaisons selon la place disponible. Le dossier transmis indique la réduction et retire les références devenues orphelines. Les faits, limites et données de support de chaque preuve conservée restent accessibles, et le briefing complet reste la référence d'archive. Une requête qui dépasse encore le plafond reste refusée par le chemin habituel.
+
 ## Brouillon du 6 décembre
 
 La source `772d3668c1e4e414476879f3b4313dc8ca114dc067e1e161a881a901b5484a4e` (checksum `1da9308aa0e483e2c2db8a73906953099413bf84b52779e5ec1ecc5c6dda71cb`) porte le reçu existant de 0,040466 €. Le retrait de deux blocs suffit.
@@ -79,6 +81,6 @@ Le watchdog a déjà consommé son rattrapage du 7. Le SQL OPS-08B borne ce ratt
 
 ## Vérification et décision
 
-Les suites TypeScript ciblées passent (310 tests), ainsi que les huit tests Python éditoriaux et le contrôle de contrats. Les tests couvrent les quatre et cinq horizons, le rejet du sixième, les plafonds de faits et de comparaisons, le dépassement d'un octet et les références. Les jobs Quality et Security audits et la Preview Vercel restent des contrôles de la PR. Le domaine public répond HTTP 200 pour les deux dates, et l'API d'état expose encore le secours du 6 au moment de la recette. [Journal public](https://agriclimax.vercel.app/journal?date=2026-12-07)
+Les suites TypeScript ciblées et les huit tests Python éditoriaux couvrent les quatre et cinq horizons, le rejet du sixième, les plafonds de faits et de comparaisons, le dépassement d'un octet, les références et le repli sous contrainte de budget. Les jobs Quality et Security audits et la Preview Vercel restent des contrôles de la PR. Le domaine public répond HTTP 200 pour les deux dates, et l'API d'état expose encore le secours du 6 au moment de la recette. [Journal public](https://agriclimax.vercel.app/journal?date=2026-12-07)
 
 **GO technique pour la recette du correctif et la préparation supervisée du 7. NO-GO pour lancer la génération ou fusionner tant que les contrôles de PR et la validation du propriétaire sont en attente.** Le texte récupéré du 6 est prêt pour la revue, avec publication en attente de l'autorisation de reprise du registre.

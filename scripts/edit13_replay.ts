@@ -42,6 +42,7 @@ async function main() {
     let simulatedCalls = 0;
     let requestBound = 0;
     let wireBytes = 0;
+    let comparisonCount = 0;
     let preparationError: string | null = null;
     let mapMode = false;
     let mapResponse: DailySelection["response"] | undefined;
@@ -73,6 +74,8 @@ async function main() {
       },
       async provider(payload, providerConfig) {
         simulatedCalls += 1;
+        const context = JSON.parse(payload) as { briefing: { national: { comparisons: unknown[] } } };
+        comparisonCount = context.briefing.national.comparisons.length;
         if (cost(inputTokenBound(payload, providerConfig), providerConfig.max_output_tokens, providerConfig.pricing) !== requestBound ||
             requestBound > 0.105873 || (useSkill && !skill)) throw Error("SIMULATION_BUDGET_OR_PROFILE");
         return { model: config.model, response_id: "local-simulation", usage: null,
@@ -94,7 +97,7 @@ async function main() {
       insert: async () => { throw Error("SIMULATION_WRITE_FORBIDDEN"); },
     }, false).finally(() => process.chdir(cwd));
     profiles.push({ useSkill, skill, map_request: mapMode, selection: archive.map_selection.mode,
-      request_bytes: wireBytes, bound_eur: requestBound, simulated_calls: simulatedCalls,
+      request_bytes: wireBytes, comparisons_sent: comparisonCount, bound_eur: requestBound, simulated_calls: simulatedCalls,
       validation: archive.status, maps: maps.maps.length, projection_bytes: "index_bytes" in projection ? projection.index_bytes : null,
       thumbnails: projection.thumbnails });
   }

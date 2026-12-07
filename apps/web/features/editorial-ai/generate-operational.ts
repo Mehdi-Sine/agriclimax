@@ -38,6 +38,9 @@ export function operationalPayload(briefing: EditorialBriefingBundle, config: AI
  const combined=editorialPayload(briefing,[],proposal,memory);
  if(!memory && !briefing.agronomic_selection?.situations.length) return {payload:combined,map_request_included:!!proposal};
  const fits=(payload:string)=>cost(inputTokenBound(payload,config),config.max_output_tokens,config.pricing)<=(memory ? Math.min(config.max_edition_eur, EDITION_CAP_EUR) : config.max_edition_eur);
+ const editorial=editorialPayload(briefing,[],undefined,memory);
+ const temporalLimits = memory && !fits(editorial) && briefing.national.comparisons.some(row =>
+  row.kind === "historical_evolution" || row.kind === "forecast_revision") ? [6, 3, 0] : [];
  if (useSkill && memory) {
   try {
    const {agronomy, territory} = selectSkillKnowledge(briefing, memory);
@@ -50,14 +53,23 @@ export function operationalPayload(briefing: EditorialBriefingBundle, config: AI
     const payload = editorialPayload(briefing, [], profile.maps, memory, skill);
     if (fits(payload)) return {payload, map_request_included: !!profile.maps, skill};
    }
+   for (const limit of temporalLimits) {
+    const skill = {version: skillManifest.version, agronomy: agronomy.slice(0, 3), territory: territory.slice(0, 1)};
+    const payload = editorialPayload(briefing, [], undefined, memory, skill, limit);
+    if (fits(payload)) return {payload, map_request_included: false, skill};
+   }
    console.warn("EDIT12_CONTEXT_OVER_BUDGET");
   } catch {
    console.warn("EDIT12_CONTEXT_UNAVAILABLE");
   }
  }
  if(fits(combined)) return {payload:combined,map_request_included:!!proposal};
- const editorial=editorialPayload(briefing,[],undefined,memory);
- return {payload:fits(editorial)?editorial:null,map_request_included:false};
+ if(fits(editorial)) return {payload:editorial,map_request_included:false};
+ for (const limit of temporalLimits) {
+  const payload = editorialPayload(briefing, [], undefined, memory, undefined, limit);
+  if (fits(payload)) return {payload, map_request_included: false};
+ }
+ return {payload:null,map_request_included:false};
 }
 export async function generateOperational(o:{briefing:EditorialBriefingBundle;config:AIConfig;store:AttemptStore;provider:Provider;manualRetry:boolean;memory?:EditorialMemory[];useSkill?:boolean;mapSelection?:DailySelection;prepareSelection?:(id:string)=>Promise<DailySelection>}) {
  const b=o.briefing,c=o.config;assertBriefing(b);
