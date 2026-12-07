@@ -163,6 +163,9 @@ export interface TemporalComparison {
   previous_period: [string, string];
   provenance: string[];
 }
+export function historicalHorizons(includeDaily = false): readonly Change["horizon"][] {
+  return includeDaily ? [1, 3, 7, 14, 30] : [3, 7, 14, 30];
+}
 /** Wrap the T31 comparator, preserving its scientific compatibility gates. */
 export function qualifiedCompare(
   current: Snapshot,
@@ -200,7 +203,7 @@ export function compareHistory(
   );
   const availableDates = new Set(evidence.map((e) => e.date));
   const output: TemporalComparison[] = [];
-  const horizons: Change["horizon"][] = includeDaily ? [1, 3, 7, 14, 30] : [3, 7, 14, 30];
+  const horizons = historicalHorizons(includeDaily);
   for (const region of [...new Set(places.map((p) => p.region))].sort())
     for (const p of descriptors)
       for (const h of horizons) {

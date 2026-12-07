@@ -21,6 +21,20 @@ def test_cross_runtime_real_briefing() -> None:
     assert len(bundle['contributions']) == 10
 
 
+def test_five_horizons_and_overflow() -> None:
+    payload = json.loads(EXAMPLE.read_bytes())
+    diagnostics = payload['national']['horizon_diagnostics']
+    assert [row['horizon'] for row in diagnostics] == [3, 7, 14, 30]
+    diagnostics.insert(0, {'horizon': 1, 'comparable': 0, 'not_comparable': 0,
+                           'insufficient_history': 1})
+    read_briefing(json.dumps(payload).encode(), SCHEMA)
+    diagnostics.append(diagnostics[0])
+    with pytest.raises(ValidationError) as error:
+        read_briefing(json.dumps(payload).encode(), SCHEMA)
+    assert error.value.validator == 'maxItems'
+    assert list(error.value.path) == ['national', 'horizon_diagnostics']
+
+
 def test_unknown_fields_rejected() -> None:
     payload = json.loads(EXAMPLE.read_bytes())
     payload['unsourced_article'] = 'invented'

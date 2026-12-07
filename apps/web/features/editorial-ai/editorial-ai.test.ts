@@ -627,6 +627,41 @@ describe("EDIT-11 bounded editorial request and fallback", () => {
     expect(operationalPayload(b, { ...c, max_edition_eur: 0.0001 }, undefined, []).payload).toBeNull();
   });
 
+  it("reduces temporal context only under budget pressure and preserves the retained proofs", () => {
+    const config = operationalConfig("gpt-6.1-terra");
+    const template = b.national.comparisons.find(row => row.kind === "historical_evolution")!;
+    const comparisons = Array.from({ length: 64 }, (_, i) => ({
+      ...template, id: hash(["comparison", i]),
+    }));
+    const briefing = {
+      ...b,
+      national: { ...b.national, comparisons },
+      candidates: b.candidates.map((candidate, i) => ({
+        ...candidate, temporal_ids: comparisons.slice(i * 5, i * 5 + 5).map(row => row.id),
+      })),
+    };
+    const result = operationalPayload(briefing, config, undefined, []);
+    expect(result.payload).not.toBeNull();
+    expect(result).toEqual(operationalPayload(briefing, config, undefined, []));
+    const context = JSON.parse(result.payload!).briefing;
+    expect(context.national.comparisons.length).toBeGreaterThan(0);
+    expect(context.national.comparisons.length).toBeLessThanOrEqual(6);
+    expect(context.national.coverage).toEqual(b.national.coverage);
+    expect(context.national.facts.map((fact: { id: string }) => fact.id))
+      .toEqual(b.national.facts.map(fact => fact.id));
+    for (const row of context.national.comparisons) {
+      expect(row).toEqual(comparisons.find(original => original.id === row.id));
+    }
+    expect(new Set(context.candidates.flatMap((candidate: { temporal_ids: string[] }) => candidate.temporal_ids)))
+      .toEqual(new Set(context.national.comparisons.map((row: { id: string }) => row.id)));
+    expect(context.limitations.at(-1)).toContain("Contexte temporel réduit");
+    expect(briefing.national.comparisons).toHaveLength(64);
+    const bound = cost(inputTokenBound(result.payload!, config), config.max_output_tokens, config.pricing);
+    expect(bound).toBeLessThanOrEqual(EDITION_CAP_EUR);
+    const noRoom = { ...config, max_edition_eur: 0.0001 };
+    expect(operationalPayload(briefing, noRoom, undefined, []).payload).toBeNull();
+  });
+
   it("restricts provider production references to concrete contributions", () => {
     const productionSchema = (contributions: { production: string }[]) => {
       const payload = JSON.stringify({ editorial_line: {}, briefing: { contributions } });

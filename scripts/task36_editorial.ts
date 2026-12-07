@@ -57,6 +57,7 @@ function output(value: unknown) {
 async function prepare() {
  const newsPath=process.argv.indexOf("--news");
  return (await prepareDossier({date,out,readOnly:command==="prepare-offline",recover:process.argv.includes("--recover"),
+   operationalContext:process.argv.includes("--operational-context"),
    newsPath:newsPath>=0?process.argv[newsPath+1]:undefined,phase:value=>{phase=value;}})).snapshot;
 }
 

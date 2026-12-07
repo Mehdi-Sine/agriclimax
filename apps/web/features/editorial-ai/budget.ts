@@ -11,9 +11,10 @@ export function editorialPayload(
   mapSelection?: unknown,
   memory?: EditorialMemory[],
   skill?: {version: string; agronomy: unknown[]; territory: unknown[]},
+  comparisonLimit?: number,
 ) {
   return JSON.stringify({
-    briefing: memory ? compactBriefing(briefing) : briefing,
+    briefing: memory ? compactBriefing(briefing, comparisonLimit) : briefing,
     ...(memory ? { editorial_line: {
       memory,
       ranking: rankEditorialEvents(briefing, memory).map(({ candidate, score, factors }) =>
@@ -30,23 +31,36 @@ export function editorialPayload(
 }
 // Only the provider request is compacted. The archive and independent validator
 // retain the complete original evidence, provenance, admission and diagnostics.
-function compactBriefing(b: EditorialBriefingBundle) {
+function compactBriefing(b: EditorialBriefingBundle, comparisonLimit?: number) {
   const ag = b.agronomic_selection;
   const linkedNews = new Set(b.candidates.flatMap(candidate => candidate.news_ids));
+  const qualified = b.national.comparisons.filter(row =>
+    row.kind === "historical_evolution" || row.kind === "forecast_revision");
+  const byId = new Map(qualified.map(row => [row.id, row]));
+  const comparisons = comparisonLimit === undefined ? qualified : [...new Set(b.candidates.flatMap(candidate => {
+    const options = candidate.temporal_ids.flatMap(id => byId.get(id) ?? []);
+    const best = options.sort((a, b) =>
+      Number(a.change.status === "maintained") - Number(b.change.status === "maintained") ||
+      b.support_count * (a.support_count + a.excluded_count) - a.support_count * (b.support_count + b.excluded_count) ||
+      a.horizon - b.horizon || a.id.localeCompare(b.id))[0];
+    return best ? [best] : [];
+  }))].slice(0, comparisonLimit);
+  const retained = new Set(comparisons.map(row => row.id));
+  const shortened = comparisons.length < qualified.length;
   return {
     bundle_id: b.bundle_id,
     edition_date: b.edition_date,
     validity: b.validity,
     national: {
       coverage: b.national.coverage,
-      comparisons: b.national.comparisons.filter(row =>
-        row.kind === "historical_evolution" || row.kind === "forecast_revision"),
+      comparisons,
       facts: b.national.facts.map(({ id, text, value, unit, period, weather_support, quality_flags }) =>
         ({ id, text, value, unit, period, weather_support, quality_flags })),
     },
     candidates: b.candidates.map(({ id, title, topic_key, nature, period, evidence_ids, temporal_ids,
       regions, phenomenon, seasonal_window_ids, news_ids }) =>
-      ({ id, title, topic_key, nature, period, evidence_ids, temporal_ids,
+      ({ id, title, topic_key, nature, period, evidence_ids,
+        temporal_ids: shortened ? temporal_ids.filter(id => retained.has(id)) : temporal_ids,
         regions, phenomenon, seasonal_window_ids, news_ids })),
     contributions: b.contributions,
     seasonal: b.seasonal,
@@ -56,7 +70,10 @@ function compactBriefing(b: EditorialBriefingBundle) {
       links: b.documentary.links.filter(row => linkedNews.has(row.publication_id)),
     },
     agronomic_selection: ag && { situations: ag.situations.map(({ weatherFactId }) => ({ weatherFactId })) },
-    limitations: b.limitations,
+    limitations: shortened ? [
+      ...b.limitations,
+      "Contexte temporel réduit pour respecter le budget. Toute évolution citée doit être étayée par une comparaison transmise.",
+    ] : b.limitations,
   };
 }
 

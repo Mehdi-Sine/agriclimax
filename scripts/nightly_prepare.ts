@@ -21,7 +21,7 @@ import geography from "../apps/web/data/operational/pra-watch-places.json";
 import type { Archive } from "../apps/web/features/editorial-ai/model";
 import type { Contribution } from "../apps/web/features/journal/registry";
 export interface PreparationOptions {
- date:string; out:string; readOnly:boolean; testOnly?:boolean; persistInputs?:boolean; recover?:boolean; now?:string; newsPath?:string;
+ date:string; out:string; readOnly:boolean; operationalContext?:boolean; testOnly?:boolean; persistInputs?:boolean; recover?:boolean; now?:string; newsPath?:string;
  extraWeather?:{entry:ArchiveEntry;document:NationalWeatherDocument}; extraHistory?:ArchivedDaily[]; contributions?:Contribution[]; calculate?:(rows:ArchivedDaily[],document:NationalWeatherDocument|null)=>Promise<Contribution[]>; phase?:(value:string)=>void;
 }
 export async function prepareDossier(options:PreparationOptions) {
@@ -30,9 +30,10 @@ export async function prepareDossier(options:PreparationOptions) {
   const began=performance.now();
   const now = options.now??new Date().toISOString();
   const cutoff = options.recover&&parisDate(now)===date?now:cutoffUTC(date);
+  const operationalContext = !options.readOnly || options.operationalContext;
   phase("previous_editions");
-  const memory=options.readOnly ? undefined : await configuredEditorialMemory(date);
-  const previous:Archive[]=options.readOnly||memory?[]:await publishedEditions();
+  const memory=operationalContext ? await configuredEditorialMemory(date) : undefined;
+  const previous:Archive[]=operationalContext&&!memory?await publishedEditions():[];
   const prior=previous.filter(a=>a.date<date).sort((a,b)=>b.date.localeCompare(a.date))[0];
   const previousTopicKeys=memory ? [...new Set(memory.flatMap(row=>row.topic_key ? [row.topic_key] : []))] : prior?.briefing.candidates.filter(c=>[prior.draft.main_candidate_id,...prior.draft.secondary_candidate_ids].includes(c.id)).map(c=>c.topic_key)??[];
   const previousSeasonalIds = [...new Set(memory?.[0]?.seasonal_ids ?? prior?.draft.article.flatMap(block => block.seasonal_ids) ?? [])].slice(0, 16);
@@ -65,7 +66,7 @@ export async function prepareDossier(options:PreparationOptions) {
   const comparisons = compareHistory(history,historyCutoff,geography.places,!!memory);
   const episodes = reconstructEpisodes(history,historyCutoff);
   phase("acquisition_report");
-  const report=options.readOnly ? {acquisitions:[]} : await editorialRPC<{acquisitions:{source:string;state:string;edition_date:string;checkpoint:{report?:NewsContext}}[]}>("edition_context",{edition_date:date});
+  const report=operationalContext ? await editorialRPC<{acquisitions:{source:string;state:string;edition_date:string;checkpoint:{report?:NewsContext}}[]}>("edition_context",{edition_date:date}) : {acquisitions:[]};
   phase("forecast");
   const candidates = [...(options.extraWeather?[options.extraWeather.entry]:[]),...catalogue.weather].sort((a,b)=>(b.run_at??b.run_date!).localeCompare(a.run_at??a.run_date!));
   let forecast: {doc: NonNullable<Awaited<ReturnType<typeof nationalWeatherDocument>>>; entry: typeof candidates[number]; cycles: Cycle[]} | undefined;
@@ -103,7 +104,7 @@ export async function prepareDossier(options:PreparationOptions) {
     break;
   }
   // Experimental territorial enrichment must never load during daily publication.
-  const territorialWatch = options.readOnly && process.env.AGRICLIMAX_AGRO04_PREVIEW === "true"
+  const territorialWatch = !operationalContext && process.env.AGRICLIMAX_AGRO04_PREVIEW === "true"
     ? await (await import("../apps/web/lib/server/agro-territorial"))
       .prepareTerritorialWatch(date, historyCutoff, history, forecast?.doc, geography.places)
     : undefined;
@@ -182,13 +183,13 @@ export async function prepareDossier(options:PreparationOptions) {
       },
       ...context,
     };
-    const archive = options.readOnly ? inline : manifest;
+    const archive = operationalContext ? manifest : inline;
     phase("snapshot");
     const snapshot = freezeSnapshot(date,cycles,briefing,now,historyQuality,cutoff,options.testOnly || !!territorialWatch);
     if (agronomy) snapshot.agronomy = agronomy;
     phase("input_archive");
     let encoded;
-    if(!options.readOnly || historical_cartography) {
+    if(operationalContext || historical_cartography) {
       encoded=encodeFrozenInputs(historical_cartography?{...archive,historical_cartography}:archive);
       if(historical_cartography&&(encoded.metrics.decoded_bytes>96*1024**2||encoded.metrics.exceeded)){
         console.warn(JSON.stringify({warning:"COUV06_HISTORICAL_SUPPORT_BUDGET_ORIGINAL_MAPS_PRESERVED",...encoded.metrics}));
