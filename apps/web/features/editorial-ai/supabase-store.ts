@@ -16,20 +16,27 @@ export async function editorialRPC<T>(action: string, payload: unknown = {}): Pr
     ["edition_context","fallback_save"].includes(action) ? "agriclimax_editorial_ops08b" :
     ["attempt_claim","attempt_write"].includes(action) ? "agriclimax_editorial_attempt" : "agriclimax_editorial";
   url.pathname = "/rest/v1/rpc/"+rpc;
-  const read = async () => {
+  const retryableRead = ["snapshot_read", "archive_read", "recent"].includes(action);
+  const request = async () => {
     const response = await fetch(url, { method: "POST", redirect: "error", cache: "no-store",
       signal: AbortSignal.timeout(12000), headers: { apikey: key, "Content-Type": "application/json" },
       body: JSON.stringify({ p_action: action.replace(/^admin_report:/,""), p_payload: payload }) });
-    if (!response.ok) throw Error("EDITORIAL_RPC_FAILED");
+    if (!response.ok) {
+      if (retryableRead && response.status === 500) {
+        const error: {code?: string} | null = await response.json().catch(() => null);
+        if (error?.code === "57014") throw new DOMException("EDITORIAL_RPC_STATEMENT_TIMEOUT", "TimeoutError");
+      }
+      throw Error("EDITORIAL_RPC_FAILED");
+    }
     return response.text();
   };
   let raw: string;
   try {
-    raw = await read();
+    raw = await request();
   } catch (error) {
     // These reads are side-effect free even when the previous response was lost.
-    if (!["snapshot_read", "archive_read"].includes(action) || !isStoreTimeout(error)) throw error;
-    raw = await read();
+    if (!retryableRead || !isStoreTimeout(error)) throw error;
+    raw = await request();
   }
   if (Buffer.byteLength(raw) > 16 * 1024 ** 2) throw Error("EDITORIAL_RESPONSE_BUDGET");
   const value:unknown=JSON.parse(raw);

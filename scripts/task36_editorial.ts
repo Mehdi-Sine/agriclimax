@@ -129,7 +129,9 @@ async function main() {
   const config = operationalConfig(process.env.AGRICLIMAX_EDITORIAL_MODEL??"gpt-6.1-terra");
   const store = new SupabaseEditorialStore(snapshot.id,date);
   if(command==="preflight"||command==="qualify") {
+    phase="editorial_memory";
     const memory=await configuredEditorialMemory(date);
+    phase="request_admission";
     const request=operationalPayload(snapshot.briefing,config,undefined,memory,skillManifest.enabled);
     const editorial_line=memory ? {
       enabled:true, memory_editions:memory.length,

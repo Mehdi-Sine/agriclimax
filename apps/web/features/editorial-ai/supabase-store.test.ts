@@ -28,6 +28,13 @@ describe("editorial store timeouts", () => {
     expect(fetcher).toHaveBeenCalledTimes(2);
   });
 
+  it("retries editorial memory once after a database statement timeout", async () => {
+    const fetcher = transport().mockResolvedValueOnce(Response.json({code:"57014"}, {status:500}))
+      .mockResolvedValueOnce(Response.json([]));
+    await expect(editorialRPC("recent", {edition_date:"2026-12-07"})).resolves.toEqual([]);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
   it("never resends an attempt mutation after a timeout", async () => {
     const fetcher = transport().mockRejectedValue(timeout());
     await expect(editorialRPC("attempt_claim")).rejects.toThrow("timeout");
