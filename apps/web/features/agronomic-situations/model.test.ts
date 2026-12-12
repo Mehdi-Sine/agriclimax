@@ -1,3 +1,11 @@
+import { resolveLocalFigureReferences } from "../editorial-ai/local-figure";
+import example from "../../../../docs/codex/task33/evidence/briefing-example.json";
+import type { EditorialBriefingBundle } from "../editorial/briefing";
+import { hash } from "../editorial/temporal";
+import { localCandidates, proposeAgro10 } from "../editorial-ai/agro10";
+import { fallbackDraft } from "../editorial-ai/fallback";
+import { validateDraft } from "../editorial-ai/validate";
+
 import Ajv2020 from "ajv/dist/2020";
 import addFormats from "ajv-formats";
 import selectionSchema from "../../../../contracts/jsonschema/agronomic-selection-2.schema.json";
@@ -188,4 +196,57 @@ it("reuses an existing compatible fact and constructs a stable fallback only fro
     compatibleFacts: 1,
   });
   expect(bindAgronomicFacts([evaluate({ ...weather, value: 0 })], []).newFacts).toEqual([]);
+});
+
+function agriculturalFixture() {
+  const b = structuredClone(example) as unknown as EditorialBriefingBundle;
+  const day = b.validity.history_cutoff;
+  const rule = ANALYSIS_RULES.find(r => r.id === period.indicator)!;
+  const situation = evaluateSituation(plan, { ...pra, label: "VALLEE DE LA SAONE - 01" },
+    { ...period, start: day, end: day, version: rule.version },
+    { ...weather, rule_version: rule.version, data_freshness: [day] }, dataset, dataset.rows[0]);
+  const { selection, newFacts } = bindAgronomicFacts([situation], []);
+  b.agronomic_selection = selection;
+  b.national.facts.push(...newFacts);
+  b.bundle_id = hash({ ...b, bundle_id: undefined });
+  return b;
+}
+
+describe("AGRO-10", () => {
+  it("abstention sans preuve et refus d’une liaison altérée", () => {
+    const empty = example as unknown as EditorialBriefingBundle;
+    expect(proposeAgro10(empty, [])).toBe(empty);
+    const b = agriculturalFixture();
+    expect(localCandidates(b)).toHaveLength(1);
+    b.agronomic_selection!.situations[0].pra = "pra:33128";
+    b.bundle_id = hash({ ...b, bundle_id: undefined });
+    expect(() => localCandidates(b)).toThrow();
+  });
+  it("conserve un sujet admissible dans douze candidats sans modifier la source", () => {
+    const b = agriculturalFixture();
+    const [local] = localCandidates(b);
+    const next = proposeAgro10(b, []);
+    expect(next.candidates).toHaveLength(12);
+    expect(next.candidates).toContainEqual(local);
+    expect(b.candidates).not.toContainEqual(local);
+    expect(next.journal_proposals.headline_candidate_ids).not.toContain(local.id);
+    expect(proposeAgro10(next, [])).toEqual(next);
+  });
+  it("sélection secondaire sans citation puis question locale et contrôle du territoire", () => {
+    const b = proposeAgro10(agriculturalFixture(), []);
+    const [c] = localCandidates(b);
+    const draft = fallbackDraft(b);
+    draft.secondary_candidate_ids = [c.id];
+    expect(draft.article.some(block => block.evidence_ids.includes(c.evidence_ids[0]))).toBe(false);
+    expect(validateDraft(draft, b).errors).not.toContain("CANDIDATE_REFERENCE");
+    const cited = resolveLocalFigureReferences({
+      ...draft, key_figures: [{ local_fact_id: c.evidence_ids[0] }],
+    }, b);
+    expect(cited).toMatchObject({ key_figures: [{ fact_id: c.evidence_ids[0], pra_id: pra.pra }] });
+    expect(validateDraft(cited, b).errors).toEqual([]);
+    draft.article.push({ kind: "question", text: c.question, evidence_ids: c.evidence_ids, seasonal_ids: [] });
+    expect(validateDraft(draft, b).errors).toEqual([]);
+    draft.article.at(-1)!.text = "Que vérifier ailleurs ?";
+    expect(validateDraft(draft, b).errors).toContain("AGRONOMIC_QUESTION_SCOPE");
+  });
 });
