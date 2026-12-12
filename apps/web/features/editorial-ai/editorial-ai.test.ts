@@ -91,6 +91,10 @@ describe("independent checks across the entire rendered edition", () => {
     expect(validateDraft(draft,b).errors).toContain("TEXT_REGION");
   });
   it.each([
+    "Aucune moyenne régionale ne peut être déduite de ce décompte.",
+    "Aucune moyenne régionale ne peut être déduite ; aucun dommage agricole n’est évalué.",
+    "Le décompte porte sur des territoires évaluables, non sur des hectares agricoles.",
+    "Ces décomptes portent sur des petites régions agricoles, non sur des hectares ou des animaux. Ils restent locaux.",
     "Aucune moyenne régionale ne peut être déduite de ce signal.",
     "Les dénombrements portent sur les PRA évaluables, pas sur les hectares agricoles. Les extrêmes territoriaux sont locaux : aucune moyenne régionale ne peut être déduite. Les températures sont échantillonnées et la représentativité littorale doit être qualifiée.",
     "Le minimum territorial prévu est une valeur locale, pas une température représentative de toute la région. Aucun dommage agricole n’a été évalué.",
@@ -102,6 +106,16 @@ describe("independent checks across the entire rendered edition", () => {
   });
   it("still rejects an extrapolation in a sentence following the archived limitation",()=>{
     const draft=d();draft.article.push({kind:"context",text:"Le minimum territorial prévu est une valeur locale, pas une température représentative de toute la région. Toute la région est affectée.",evidence_ids:[b.national.facts[0].id],seasonal_ids:[]});
+    expect(validateDraft(draft,b).errors).toContain("REGIONAL_EXTRAPOLATION");
+  });
+  it.each([
+    "Le décompte porte sur des hectares agricoles.",
+    "Ce sont des territoires, non sur des hectares agricoles touchés.",
+    "Toute la région est affectée, non sur des hectares agricoles.",
+    "Ce sont des territoires, non sur des hectares ou des animaux. Des hectares sont touchés.",
+  ])("rejects assertions beyond the terminal denial: %s", text => {
+    const draft = d();
+    draft.article.push({kind:"limitation", text, evidence_ids:[b.national.facts[0].id], seasonal_ids:[]});
     expect(validateDraft(draft,b).errors).toContain("REGIONAL_EXTRAPOLATION");
   });
   it("retains hectare assertions outside the scoped denial",()=>{

@@ -1,0 +1,30 @@
+[
+  {
+    "status": "revalidation_ready",
+    "id": "a42607ec0869ad1a28d70a1f8f111d55e51248e3cf5df2fd65733a19fdd60116",
+    "checksum": "efd8c5d6dfebb8b9535f1506140579a8951a52f134a5af6cf7db1cd00667526c",
+    "supersedes": "d252d4b3094f37c12f30f473702d6549b2e2a1b69c51209b2a0d012be8da4c97",
+    "validation": {
+      "status": "needs_editorial_review",
+      "errors": [],
+      "review": [
+        "SEMANTIC_REVIEW_REQUIRED"
+      ]
+    },
+    "paid_calls": 0
+  },
+  {
+    "status": "revalidation_ready",
+    "id": "8f3cb179ec601d320a29da4c98e61eb0adf17daf8a20de7d647937802cf64bc4",
+    "checksum": "eee7feaf8e2cf44f36723b3c1ad908b16a3d73b6e0d537fdd045107ecc20078f",
+    "supersedes": "da989ff612d03ee221f5ab14718fd9ba365fe747e462dd48b3a6ee50998eeb3f",
+    "validation": {
+      "status": "needs_editorial_review",
+      "errors": [],
+      "review": [
+        "SEMANTIC_REVIEW_REQUIRED"
+      ]
+    },
+    "paid_calls": 0
+  }
+]
